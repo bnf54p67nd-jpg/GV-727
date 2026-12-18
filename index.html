@@ -10,7 +10,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#0f2c4c" />
   <link rel="apple-touch-icon" href="IMG_1523.jpeg" />
-  <title>MoMo Tools (v12.20 補丁)</title>
+  <title>MoMo Tools (v12.21 補丁)</title>
   <style>
     :root {
       --navy: #0f2c4c;
@@ -2385,7 +2385,7 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <h1>MoMo Tools (v12.20 補丁)</h1>
+        <h1>MoMo Tools (v12.21 補丁)</h1>
         <p>@排單路線優化 → 電話已打變灰防重覆 → 錄音轉約客時間（12:00-12:30）→ SR/ASA 免點貨 → 上貨／落貨 → 拖動排序</p>
       </div>
       <div class="badges-row">
@@ -7858,10 +7858,10 @@ el.viewCardsBtn.addEventListener("click", () => { state.viewMode = "cards"; appl
       if (!state.baseModel) return;
       const box = getActiveListContainer();
       const firstCard = box.querySelector('[data-stop-card="1"]:not(.is-done-card)') || box.querySelector('[data-stop-card="1"]') || el.previewRoot;
-      const doneBar = document.querySelector(".done-tools");
-      const targetTop = doneBar
-        ? Math.max(0, Math.round(doneBar.getBoundingClientRect().top + window.scrollY - 14))
-        : Math.max(0, Math.round(firstCard.getBoundingClientRect().top + window.scrollY - 68));
+      const toolbar = document.querySelector(".view-toolbar");
+      const anchorEl = toolbar || document.querySelector(".done-tools") || firstCard;
+      const offset = toolbar ? 4 : 14;
+      const targetTop = Math.max(0, Math.round(anchorEl.getBoundingClientRect().top + window.scrollY - offset));
       window.scrollTo({ top: targetTop, behavior: "smooth" });
       firstCard.classList.remove("jump-flash");
       void firstCard.offsetWidth;
