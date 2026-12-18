@@ -9,8 +9,9 @@
   <meta name="apple-mobile-web-app-title" content="MoMo Tools" />
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#0f2c4c" />
+  <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" href="IMG_1523.jpeg" />
-  <title>MoMo Tools (v12.25 補丁)</title>
+  <title>MoMo Tools (v12.27 補丁)</title>
   <style>
     :root {
       --navy: #0f2c4c;
@@ -233,6 +234,29 @@
     .status-msg.show { display: block; }
     .status-msg.error { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
     .status-msg.info { background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; }
+
+    .wa-relay-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 10px 0 0;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #f0fdf4;
+      border: 1.5px solid #22c55e;
+      color: #14532d;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .btn-wa {
+      background: #16a34a;
+      color: #ffffff;
+      border-color: #15803d;
+    }
+    .btn-wa:hover { background: #15803d; }
+
 
     /* Truck Picker */
     .truck-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; margin-bottom: 10px; }
@@ -2457,7 +2481,7 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <h1>MoMo Tools (v12.25 補丁)</h1>
+        <h1>MoMo Tools (v12.27 補丁)</h1>
         <p>@排單路線優化 → 電話已打變灰防重覆 → 錄音轉約客時間（12:00-12:30）→ SR/ASA 免點貨 → 上貨／落貨 → 拖動排序</p>
       </div>
       <div class="badges-row">
@@ -2494,6 +2518,7 @@
         </div>
       </div>
       <div id="statusMsg" class="status-msg"></div>
+      <div id="waIncomingBanner" class="wa-relay-banner hidden"></div>
 
       <details class="ios-guide">
         <summary>📱 操作貼士（拖動排單・完成鎖定・iPhone 開啟）</summary>
@@ -2543,6 +2568,7 @@
       <div class="summary-bar">
         <div class="kpis" id="kpiStrip"></div>
         <div class="export-group">
+          <button id="waShareBtn" type="button" class="btn btn-wa">💬 WhatsApp 一鍵轉發</button>
           <button id="shareOneBtn" type="button" class="btn btn-green hidden">↗ 分享 / 儲存 Excel</button>
           <button id="exportOneBtn" type="button" class="btn btn-primary">⬇ 下載本車 Excel</button>
           <button id="exportAllBtn" type="button" class="btn btn-navy">📚 全車隊（每車一分頁）</button>
@@ -2640,6 +2666,7 @@
   </div>
 
   <div id="stickyBar" class="sticky-bar hidden">
+    <button id="stickyWaBtn" type="button" class="btn btn-wa">💬 WhatsApp</button>
     <button id="stickyShareBtn" type="button" class="btn btn-green btn-share hidden">↗ 分享 / 存檔</button>
     <button id="stickyExportBtn" type="button" class="btn btn-primary">⬇ 下載 Excel</button>
     <button id="stickyCopyBtn" type="button" class="btn btn-outline">複製摘要</button>
@@ -7973,6 +8000,135 @@
       } catch (err) { setStatus("全車隊匯出失敗：" + (err.message || err), "error"); }
       finally { el.exportAllBtn.disabled = false; el.exportAllBtn.textContent = origTxt; }
     }
+
+
+    async function forwardExcelViaWhatsApp() {
+      if (!state.baseModel) { showToast("請先揀選車號"); return; }
+      const { display: orderedStops } = getDisplayStops(state.baseModel, state.orderedKeys, state.doneSet);
+      const datePart = state.baseModel.serviceDate ? "_" + state.baseModel.serviceDate.replace(/-/g, "") : "";
+      const fname = sanitizeFilename(`${state.baseModel.truck}${datePart}_排單分卡版.xlsx`);
+      const summary = `${state.baseModel.truck}${state.baseModel.serviceDate ? " (" + state.baseModel.serviceDate + ")" : ""} 排單表（${state.baseModel.totalStops}站/${state.baseModel.totalOrders}單/總安裝:${state.baseModel.totalAsmT}）`;
+      try {
+        const blob = await buildXlsxBlob([{ baseModel: state.baseModel, orderedStops, doneSet: state.doneSet, apptMap: state.apptMap }], fname);
+        if (navigator.share && navigator.canShare && typeof File !== "undefined") {
+          const file = new File([blob], fname, { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+          if (navigator.canShare({ files: [file] })) {
+            await navigator.share({ title: fname, text: summary, files: [file] });
+            showToast("已開啟系統分享，揀 WhatsApp 即可轉發");
+            return;
+          }
+        }
+        triggerBlobDownload(blob, fname);
+        const waUrl = `https://wa.me/?text=${encodeURIComponent(summary + "（已下載 Excel：" + fname + "，請於 WhatsApp 附加檔案傳送）")}`;
+        window.open(waUrl, "_blank", "noopener");
+        showToast("已下載 Excel 並開啟 WhatsApp 摘要");
+      } catch (err) {
+        if (err && err.name === "AbortError") return;
+        setStatus("WhatsApp 轉發失敗：" + (err.message || err), "error");
+      }
+    }
+
+    async function importExcelFromUrl(urlStr, suggestedName = "whatsapp_dispatch.xlsx") {
+      if (!urlStr) return;
+      el.waIncomingBanner.className = "wa-relay-banner";
+      el.waIncomingBanner.innerHTML = `<span>💬 偵測到外部 Excel 連結，正在免儲存直接匯入…</span>`;
+      el.waIncomingBanner.classList.remove("hidden");
+      try {
+        const resp = await fetch(urlStr, { mode: "cors" });
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        const ab = await resp.arrayBuffer();
+        const disp = resp.headers.get("content-disposition") || "";
+        const mName = disp.match(/filename\*?=(?:UTF-8'')?["']?([^"';]+)["']?/i);
+        const fname = (mName && decodeURIComponent(mName[1])) || suggestedName;
+        const file = new File([ab], fname, { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+        await handleFile(file);
+        el.waIncomingBanner.innerHTML = `<span>✅ 已免儲存直接匯入 WhatsApp/外部 Excel：${htmlEsc(fname)}</span>`;
+      } catch (_err) {
+        el.waIncomingBanner.innerHTML =
+          `<span>💬 WhatsApp 檔案受跨網域限制未能自動拉取：請於 WhatsApp 點 Excel →「分享」→ 揀本頁（支援 LaunchQueue），或點右側直接匯入</span>` +
+          `<button type="button" class="btn btn-wa btn-sm" id="waPickDirectBtn">直接揀選檔案</button>`;
+        const b = document.getElementById("waPickDirectBtn");
+        if (b) b.addEventListener("click", () => el.fileInput.click());
+      }
+    }
+
+    // Web Launch Queue API (Chromium / PWA / Share Target)
+    if ("launchQueue" in window && typeof window.launchQueue.setConsumer === "function") {
+      window.launchQueue.setConsumer(async (launchParams) => {
+        const files = launchParams && launchParams.files ? launchParams.files : [];
+        if (!files.length) return;
+        try {
+          const file = await files[0].getFile();
+          el.waIncomingBanner.className = "wa-relay-banner";
+          el.waIncomingBanner.innerHTML = `<span>💬 已透過分享直接接收 Excel：${htmlEsc(file.name)}</span>`;
+          el.waIncomingBanner.classList.remove("hidden");
+          await handleFile(file);
+        } catch (err) {
+          setStatus("直接接收檔案失敗：" + (err.message || err), "error");
+        }
+      });
+    }
+
+
+    // Register Service Worker for PWA Share Target (GitHub Pages HTTPS compatible)
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(() => {});
+      });
+    }
+
+    // Consume Excel received via PWA share_target POST (cached by sw.js)
+    async function consumeSharedExcelFromSw() {
+      try {
+        const sp = new URLSearchParams(window.location.search || "");
+        const sharedFlag = sp.get("shared");
+        if (!sharedFlag) return;
+        if (sharedFlag === "err") {
+          el.waIncomingBanner.className = "wa-relay-banner";
+          el.waIncomingBanner.innerHTML = `<span>⚠️ 透過分享接收檔案時發生錯誤，請點右側直接揀選檔案</span><button type="button" class="btn btn-wa btn-sm" id="waPickDirectBtn">直接揀選檔案</button>`;
+          el.waIncomingBanner.classList.remove("hidden");
+          const b = document.getElementById("waPickDirectBtn");
+          if (b) b.addEventListener("click", () => el.fileInput.click());
+          return;
+        }
+        if (!("caches" in window)) return;
+        const cache = await caches.open("momo-shared-excel-v1");
+        const resp = await cache.match("./__shared_excel_latest__");
+        if (!resp) return;
+        const ab = await resp.arrayBuffer();
+        const rawName = resp.headers.get("X-Shared-Filename") || "";
+        const fname = rawName ? decodeURIComponent(rawName) : "whatsapp_dispatch.xlsx";
+        const file = new File([ab], fname, {
+          type: resp.headers.get("Content-Type") || "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        });
+        await cache.delete("./__shared_excel_latest__");
+        el.waIncomingBanner.className = "wa-relay-banner";
+        el.waIncomingBanner.innerHTML = `<span>✅ 已透過分享直接接收 Excel：${htmlEsc(fname)}</span>`;
+        el.waIncomingBanner.classList.remove("hidden");
+        await handleFile(file);
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState({}, document.title, window.location.pathname);
+        }
+      } catch (err) {
+        setStatus("讀取分享檔案失敗：" + (err.message || err), "error");
+      }
+    }
+    consumeSharedExcelFromSw();
+
+    // Query param auto-import (?excel=... or ?file_url=...)
+    (() => {
+      try {
+        const sp = new URLSearchParams(window.location.search || "");
+        const u = sp.get("excel") || sp.get("file_url") || sp.get("excel_url") || "";
+        const n = sp.get("filename") || "whatsapp_dispatch.xlsx";
+        if (u) importExcelFromUrl(u, n);
+      } catch (_e) {}
+    })();
+
+    const waShareBtn = document.getElementById("waShareBtn");
+    const stickyWaBtn = document.getElementById("stickyWaBtn");
+    if (waShareBtn) waShareBtn.addEventListener("click", forwardExcelViaWhatsApp);
+    if (stickyWaBtn) stickyWaBtn.addEventListener("click", forwardExcelViaWhatsApp);
 
     // Event bindings
     el.dropzone.addEventListener("click", (e) => { if (!e.target.closest(".file-actions")) el.fileInput.click(); });
