@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="IKEA速查" />
+  <meta name="theme-color" content="#0058A3" />
+  <title>IKEA 師傅常用資料速查工具</title>
+  <style>
+    :root {
+      --blue: #0058A3;
+      --blue-dark: #00417a;
+      --blue-soft: #eff6ff;
+      --yellow: #FFDB00;
+      --yellow-dark: #eab308;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --line: #cbd5e1;
+      --green: #16a34a;
+      --green-soft: #dcfce7;
+      --red: #dc2626;
+      --red-soft: #fee2e2;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --radius: 12px;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang HK", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding-bottom: calc(28px + var(--safe-bottom));
+    }
+    .header {
+      position: relative;
+      z-index: 40;
+      background: var(--blue);
+      color: #fff;
+      padding: calc(10px + var(--safe-top)) calc(12px + var(--safe-right)) 10px calc(12px + var(--safe-left));
+      box-shadow: 0 2px 10px rgba(0, 40, 80, 0.18);
+      border-bottom: 3px solid var(--yellow);
+    }
+    .header-top {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .ikea-pill {
+      background: var(--yellow);
+      color: var(--blue);
+      font-weight: 900;
+      font-size: 13px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      letter-spacing: 0.5px;
+      flex-shrink: 0;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .calc-pill-btn {
+      font-family: inherit;
+      background: rgba(255,255,255,0.16);
+      color: #fff;
+      border: 1.5px solid rgba(255,255,255,0.4);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+    .calc-pill-btn.has-items {
+      background: var(--yellow);
+      color: #0f172a;
+      border-color: var(--yellow-dark);
+    }
+    .search-bar {
+      max-width: 1040px;
+      margin: 9px auto 0;
+      display: flex;
+      gap: 7px;
+    }
+    .search-wrap {
+      position: relative;
+      flex: 1;
+    }
+    .search-input {
+      width: 100%;
+      min-height: 42px;
+      padding: 8px 36px 8px 13px;
+      border-radius: 10px;
+      border: none;
+      background: #fff;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 600;
+      outline: none;
+      box-shadow: inset 0 1px 3px rgba(15,23,42,0.12);
+    }
+    .search-clear {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 28px;
+      height: 28px;
+      border: none;
+      border-radius: 50%;
+      background: #e2e8f0;
+      color: #334155;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: none;
+    }
+    .search-clear.show { display: inline-flex; align-items: center; justify-content: center; }
+
+    .tabs-bar {
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 35;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+    }
+    .tabs-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      gap: 6px;
+      padding: 8px calc(12px + var(--safe-right)) 8px calc(12px + var(--safe-left));
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .tabs-inner::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      font-family: inherit;
+      flex: 0 0 auto;
+      min-height: 36px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      border: 1.5px solid var(--line);
+      background: #fff;
+      color: #334155;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      touch-action: manipulation;
+    }
+    .tab-btn.active {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #fff;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 12px auto 0;
+      padding: 0 calc(12px + var(--safe-right)) 0 calc(12px + var(--safe-left));
+    }
+    .pane { display: none; }
+    .pane.active { display: block; }
+
+    .panel {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid #e2e8f0;
+      padding: 12px;
+      margin-bottom: 10px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    .panel-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--blue);
+      margin: 0 0 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .hint {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+      margin: 4px 0 0;
+    }
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+      align-items: center;
+    }
+    .chip {
+      font-family: inherit;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: #334155;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      touch-action: manipulation;
+    }
+    .chip.active {
+      background: var(--blue-soft);
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+    .chip.yes.active { background: var(--green-soft); border-color: var(--green); color: #166534; }
+    .chip.no.active { background: var(--red-soft); border-color: var(--red); color: #991b1b; }
+
+    .room-checker {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+      background: var(--blue-soft);
+      border: 1.5px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 9px 10px;
+      margin-bottom: 10px;
+    }
+    .room-checker label { font-size: 12.5px; font-weight: 800; color: #1e3a8a; }
+    .num-input {
+      width: 78px;
+      min-height: 36px;
+      padding: 4px 8px;
+      border-radius: 8px;
+      border: 1px solid #93c5fd;
+      background: #fff;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .btn {
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      touch-action: manipulation;
+    }
+    .btn-blue { background: var(--blue); color: #fff; }
+    .btn-yellow { background: var(--yellow); color: #0f172a; border-color: var(--yellow-dark); }
+    .btn-green { background: var(--green); color: #fff; }
+    .btn-red { background: var(--red); color: #fff; }
+    .btn-outline { background: #fff; color: #0f172a; border-color: var(--line); }
+    .btn-sm { min-height: 30px; padding: 3px 9px; font-size: 12px; }
+    .btn:active { transform: scale(0.96); }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .b-blue { background: var(--blue-soft); color: #1d4ed8; border: 1px solid #bfdbfe; }
+    .b-red { background: var(--red-soft); color: #b91c1c; border: 1px solid #fca5a5; }
+    .b-green { background: var(--green-soft); color: #15803d; border: 1px solid #86efac; }
+    .b-amber { background: var(--amber-soft); color: #92400e; border: 1px solid #fcd34d; }
+    .b-grey { background: #e2e8f0; color: #334155; }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 9px;
+    }
+    .item-card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 11px;
+      padding: 10px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .item-card.fit-ok { border: 1.5px solid var(--green); background: #f0fdf4; }
+    .item-card.fit-no { border: 1.5px solid var(--red); background: #fef2f2; }
+    .item-card.is-p1 { border-left: 4px solid var(--red); }
+    .item-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 7px;
+    }
+    .item-title { font-size: 14.5px; font-weight: 800; color: #0f172a; line-height: 1.3; word-break: break-word; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+    .space-val { font-size: 13.5px; font-weight: 800; color: var(--blue); }
+    .sub-line { font-size: 12px; color: #475569; }
+
+    .series-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .series-chip {
+      font-family: inherit;
+      padding: 5px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: #0f172a;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .series-chip.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .series-chip .cnt { font-size: 10.5px; opacity: 0.78; font-weight: 700; }
+
+    .verdict-banner {
+      border-radius: 11px;
+      padding: 11px 13px;
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      display: none;
+    }
+    .verdict-banner.show { display: block; }
+    .verdict-banner.hit { background: var(--red-soft); color: #991b1b; border: 1.5px solid #f87171; }
+    .verdict-banner.miss { background: var(--green-soft); color: #166534; border: 1.5px solid #86efac; }
+
+    .list-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 9px;
+      padding: 9px 10px;
+      border-top: 1px solid #e2e8f0;
+    }
+    .list-row:first-child { border-top: none; }
+    .list-main { flex: 1; min-width: 0; }
+    .list-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .time-pill {
+      font-size: 13.5px;
+      font-weight: 900;
+      color: var(--blue);
+      background: var(--blue-soft);
+      border: 1px solid #bfdbfe;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .calc-box {
+      background: #fffbeb;
+      border: 1.5px solid #fcd34d;
+      border-radius: 11px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+    .calc-total {
+      font-size: 19px;
+      font-weight: 900;
+      color: #92400e;
+      font-variant-numeric: tabular-nums;
+    }
+    .calc-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 0;
+      border-top: 1px dashed #fde68a;
+      font-size: 12.5px;
+    }
+    .qty-ctrl { display: inline-flex; align-items: center; gap: 4px; }
+    .qty-btn {
+      width: 26px; height: 26px;
+      border-radius: 6px;
+      border: 1px solid #d97706;
+      background: #fff;
+      color: #92400e;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td { padding: 7px 8px; border: 1px solid #cbd5e1; text-align: left; vertical-align: top; }
+    th { background: #eff6ff; color: var(--blue); font-weight: 800; }
+
+    .link-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 8px;
+    }
+    .link-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid #bfdbfe;
+      background: var(--blue-soft);
+      color: var(--blue-dark);
+      font-weight: 800;
+      font-size: 13px;
+      text-decoration: none;
+    }
+    .link-card small { display: block; font-size: 11px; color: var(--muted); font-weight: 600; }
+
+    .empty-msg { text-align: center; color: var(--muted); padding: 26px 10px; font-weight: 700; font-size: 13.5px; }
+    .toast {
+      position: fixed;
+      bottom: calc(20px + var(--safe-bottom));
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      background: rgba(15, 23, 42, 0.94);
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s, transform 0.18s;
+      z-index: 999;
+      max-width: 92vw;
+      text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-top">
+      <div class="brand">
+        <span class="ikea-pill">IKEA</span>
+        <h1>師傅常用資料速查工具</h1>
+      </div>
+      <button id="headerCalcBtn" type="button" class="calc-pill-btn">⏱ 工時 0 分鐘</button>
+    </div>
+    <div class="search-bar">
+      <div class="search-wrap">
+        <input id="globalSearch" class="search-input" type="search" inputmode="search" placeholder="搜尋系列名、8位貨號、屋苑（如 PAX / 00245960 / 康怡）" autocomplete="off" autocorrect="off" />
+        <button id="clearSearchBtn" type="button" class="search-clear" aria-label="清除搜尋">✕</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs-bar" aria-label="資料分頁">
+    <div class="tabs-inner">
+      <button type="button" class="tab-btn active" data-tab="series">🔤 系列速查</button>
+      <button type="button" class="tab-btn" data-tab="space">📐 安裝空間</button>
+      <button type="button" class="tab-btn" data-tab="p1">⚠️ 必須 P1</button>
+      <button type="button" class="tab-btn" data-tab="freecap">⏱ Free Cap</button>
+      <button type="button" class="tab-btn" data-tab="estates">🏢 屋苑加簽</button>
+      <button type="button" class="tab-btn" data-tab="rules">📋 棄置與準則</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- TAB 1: 系列聚合速查 -->
+    <section id="pane-series" class="pane active">
+      <div class="panel">
+        <div class="panel-title">
+          <span>IKEA 系列 A–Z 聚合速查</span>
+          <span id="seriesCountTag" class="badge b-blue"></span>
+        </div>
+        <div class="hint">自動忽略瑞典變音符號（Å/Ä/Ö），並支援官方簡寫互通：<strong>GO↔GODMORGON</strong>、<strong>ME↔METOD</strong>、<strong>LIL↔LILLÅNGEN</strong>、<strong>ELV↔ELVARLI</strong>。</div>
+        <div id="seriesChips" class="series-grid" style="margin-top:9px;"></div>
+      </div>
+      <div id="seriesDetail"></div>
+    </section>
+
+    <!-- TAB 2: 安裝空間 + 房間檢測 -->
+    <section id="pane-space" class="pane">
+      <div class="panel">
+        <div class="panel-title">
+          <span>衣櫃及床架安裝空間（2025/10/28・共 125 款）</span>
+          <span id="spaceMatchTag" class="badge b-blue">125 款</span>
+        </div>
+        <div class="room-checker">
+          <label>🏠 房間檢測：</label>
+          <input id="roomW" type="number" inputmode="decimal" class="num-input" placeholder="闊 cm" />
+          <span style="font-weight:800;color:#1e3a8a;">×</span>
+          <input id="roomL" type="number" inputmode="decimal" class="num-input" placeholder="長 cm" />
+          <button id="roomClearBtn" type="button" class="btn btn-outline btn-sm">重設</button>
+          <span class="hint" style="margin:0;width:100%;">輸入客人房間「闊 × 長 (cm)」，自動同時檢查橫放／直放是否夠位安裝。</span>
+        </div>
+        <div class="filter-row" id="spaceCatChips">
+          <button type="button" class="chip active" data-scat="ALL">全部 (125)</button>
+          <button type="button" class="chip" data-scat="衣櫃">衣櫃 (18)</button>
+          <button type="button" class="chip" data-scat="單人床架">單人床架 (33)</button>
+          <button type="button" class="chip" data-scat="雙人床架">雙人床架 (74)</button>
+        </div>
+        <div id="spaceResults" class="cards-grid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: 必須 P1 貨品 -->
+    <section id="pane-p1" class="pane">
+      <div class="panel">
+        <div class="panel-title">
+          <span>必須 P1 貨品清單（共 368 款）</span>
+          <span id="p1MatchTag" class="badge b-red">368 款</span>
+        </div>
+        <div class="hint">輸入 8 位貨號（可忽略點號或前導 0）或系列名，即刻判斷是否必須上牆固定。</div>
+        <div id="p1Verdict" class="verdict-banner" style="margin-top:9px;"></div>
+        <div id="p1Results" style="margin-top:6px;"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: Free Cap 工時計算器 + 匯入 -->
+    <section id="pane-freecap" class="pane">
+      <div class="calc-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <div>
+            <div style="font-size:12px;font-weight:800;color:#92400e;">本單 Free Cap 總工時</div>
+            <div id="calcTotalVal" class="calc-total">0 分鐘</div>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button id="addDismBtn" type="button" class="btn btn-yellow btn-sm">＋ 拆卸舊傢俬 30 分鐘</button>
+            <button id="calcClearBtn" type="button" class="btn btn-outline btn-sm">清空</button>
+          </div>
+        </div>
+        <div id="calcList" style="margin-top:6px;"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">
+          <span>Free Cap 20260731 資料庫</span>
+          <span id="fcSourceTag" class="badge b-blue"></span>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-bottom:8px;">
+          <input id="fcImportInput" type="file" accept=".xlsx,.xls,.csv" class="hidden" />
+          <button id="fcImportBtn" type="button" class="btn btn-blue btn-sm">📂 匯入完整 Excel (.xlsx/.csv)</button>
+          <button id="fcResetDbBtn" type="button" class="btn btn-outline btn-sm hidden">重設回內置樣本</button>
+        </div>
+        <div class="hint" style="margin-bottom:8px;">內置已提取 136 行樣本；如想離線搜尋全部 <strong>28,360 行</strong>，只需下載原表 <code>Free cap 20260731.xlsx</code> 並匯入一次，即會永久緩存於本機 IndexedDB（下次打開自動讀取）。</div>
+        <div id="fcResults"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: 香港屋苑加簽 -->
+    <section id="pane-estates" class="pane">
+      <div class="panel">
+        <div class="panel-title">
+          <span>香港屋苑加簽抬路資料（2024/06）</span>
+          <span id="estateMatchTag" class="badge b-blue"></span>
+        </div>
+        <div class="hint" style="margin-bottom:8px;">內置：<strong>港島區（完整 57 條）</strong>、<strong>九龍區（完整 2 條）</strong>、<strong>新界東（已提取前 66 條）</strong>、<strong>新界西（已提取前 66 條）</strong>。完整新界東／西 800+ 屋苑可於「棄置與準則」分頁開啟原 Google 試算表。</div>
+        <div class="filter-row" id="estRegionChips">
+          <button type="button" class="chip active" data-er="ALL">全部</button>
+          <button type="button" class="chip" data-er="HKI">港島 HKI</button>
+          <button type="button" class="chip" data-er="KLN">九龍 KLN</button>
+          <button type="button" class="chip" data-er="NTE">新界東 NTE</button>
+          <button type="button" class="chip" data-er="NTW">新界西 NTW</button>
+        </div>
+        <div class="filter-row" id="estSignChips">
+          <button type="button" class="chip active" data-ey="ALL">全部狀態</button>
+          <button type="button" class="chip yes" data-ey="Y">✅ 可加簽 (Y)</button>
+          <button type="button" class="chip no" data-ey="N">❌ 不可加簽 (N)</button>
+        </div>
+        <div id="estateResults"></div>
+      </div>
+    </section>
+
+    <!-- TAB 6: 棄置規範 + 工作準則 + 雲端連結 -->
+    <section id="pane-rules" class="pane">
+      <div class="panel">
+        <div class="panel-title"><span>🔗 師傅常用雲端原檔連結</span></div>
+        <div class="link-grid">
+          <a class="link-card" target="_blank" rel="noopener" href="https://drive.google.com/drive/folders/1JqjMR-XzShxEWYrsJAHOwss9Dqgi8gsk?usp=drive_link"><span>📐 新貨安裝圖<small>Google Drive 資料夾</small></span><span>↗</span></a>
+          <a class="link-card" target="_blank" rel="noopener" href="https://docs.google.com/spreadsheets/d/13cazJFLGeOJEi9EA-KwTai-Wuo5_m4H5DISiiBeuBx4/edit#gid=0"><span>📏 安裝空間表<small>已更新 2025/10/28</small></span><span>↗</span></a>
+          <a class="link-card" target="_blank" rel="noopener" href="https://docs.google.com/spreadsheets/d/1nbtLkOpIoJOUD64HR9HCOoPphYXI4K6KQtYjroO2drI/edit?usp=drive_link"><span>⏱ Free Cap 完整表<small>已更新 2026/07/31（28,360 行）</small></span><span>↗</span></a>
+          <a class="link-card" target="_blank" rel="noopener" href="https://docs.google.com/spreadsheets/d/1hCUW6CQYFCmt1VVmV0lrDFql3HcjcXaJ/edit?usp=drive_link&ouid=114540647286975100335&rtpof=true&sd=true"><span>⚠️ 必須 P1 貨品<small>Google 試算表</small></span><span>↗</span></a>
+          <a class="link-card" target="_blank" rel="noopener" href="https://drive.google.com/file/d/1OzA7pDjDZ6eo966X3k-qjlcm5YDc8sCF/view?usp=drive_link"><span>♻️ 棄置舊傢俬服務<small>指引 PDF</small></span><span>↗</span></a>
+          <a class="link-card" target="_blank" rel="noopener" href="https://docs.google.com/spreadsheets/d/1UIrjdWF7LpomO48MF6Qa0EUe3edhH5bxy1UnRRtykDE/edit?usp=drive_link"><span>🏢 香港屋苑完整資料<small>Google 試算表（含全 NTE/NTW）</small></span><span>↗</span></a>
+          <a class="link-card" target="_blank" rel="noopener" href="https://drive.google.com/file/d/1nKcLE6scIVvz8zrOltQUwkzg7qf6VtNY/view?usp=drive_link"><span>🔧 多元組裝標準<small>詳細指引</small></span><span>↗</span></a>
+          <a class="link-card" target="_blank" rel="noopener" href="https://drive.google.com/file/d/1PFqq3SnhxE-vDViHjgnD6XFhZp5sVw8Q/view?usp=sharing"><span>🪛 拆卸舊傢俬標準<small>詳細指引</small></span><span>↗</span></a>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title"><span>♻️ 棄置舊傢俬服務規範（2021/09/15 生效）</span></div>
+        <ul style="margin:0;padding-left:18px;font-size:13px;line-height:1.6;">
+          <li>棄置相同種類及數量；組合貨品以「每組」計算。</li>
+          <li><strong>買 1 件棄 1 件、買 1 組棄 1 組</strong>，按擺放位置計算。</li>
+          <li>棄置數量<strong>不可多於購買數量</strong>。</li>
+          <li>標準棄置<strong>不含拆卸或拆件服務</strong>。</li>
+          <li><strong>石英石可以棄置</strong>；<strong>天然石材（雲石）不可棄置</strong>。</li>
+          <li><strong>按摩椅</strong>屬於「梳化」類別。</li>
+        </ul>
+        <div class="table-wrap" style="margin-top:10px;">
+          <table>
+            <thead><tr><th>分類</th><th>包含項目</th></tr></thead>
+            <tbody>
+              <tr><td><strong>1. 床架</strong></td><td>單人床、雙人床、嬰兒床、兒童床、日間床*、梳化床*、高架床、碌架床、油壓床、床褥架、子母床（計 1 件）；<strong>#70454040 SMÅSTAD 高架床連書檯及貯物組合屬於床架類</strong></td></tr>
+              <tr><td><strong>2. 床褥</strong></td><td>床褥、床褥墊</td></tr>
+              <tr><td><strong>3. 梳化</strong></td><td>單座／雙人梳化、梳化連躺椅、日間床*、梳化床*、腳凳、扶手椅、按摩椅*</td></tr>
+              <tr><td><strong>4. 貯物櫃</strong></td><td>電視櫃、貯物櫃、書櫃、飾櫃、衣物貯物櫃</td></tr>
+              <tr><td><strong>5. 枱及椅</strong></td><td>餐枱、餐椅、吧枱、長凳、兒童餐椅、工作枱、工作椅、會議枱</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="panel" style="background:#fef2f2;border-color:#fca5a5;margin:10px 0 0;padding:10px;">
+          <div style="font-weight:800;color:#991b1b;font-size:13.5px;margin-bottom:4px;">📞 客人強烈要求即場拆件流程（CSC）</div>
+          <ol style="margin:0;padding-left:18px;font-size:12.5px;color:#7f1d1d;line-height:1.55;">
+            <li>師傅即場衡量工具、時間及 CCAA 風險，決定能否提供拆件。</li>
+            <li>若未能提供 → 轉 <strong>After delivery day sad flow</strong>。</li>
+            <li>若能提供 → <strong>先聯絡 702</strong>：① 每件收費 <strong>$300</strong>（件數等同棄置計法）；② 車隊自行衡量資源風險；③ 收費後<strong>提供收據予客人</strong>；④ <strong>不設額外收費</strong>（如隧道、泊車等）。</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title"><span>🛠 現場送貨、組裝與影相準則</span></div>
+        <ul style="margin:0;padding-left:18px;font-size:13px;line-height:1.65;">
+          <li><strong>BJORKSTA 畫框 (P2)</strong>：HD 師傅負責「框架組合」＋「上牆」（掛牆後拍照上載 FMS）；「畫布嵌入及剪布」交客人自理，避免衍生 ASO。</li>
+          <li><strong>多元組裝服務標準</strong>：服務地區為 HKI/KLN/NTE/NTW（<strong>包括長洲／南丫島</strong>）。涵蓋窗檯桌、可移動茶几、牆架作櫃檯面板、PAX 拉出式多用途掛架、BILLY 改門柄／斜層板／加高、BESTA 疊高、PLATSA 曬衣架裝 MALM、SKADIS 配不同櫃、PAX 236 配 195 門等。</li>
+          <li><strong>拆卸舊傢俬服務標準</strong>：HKI/KLN/NTE/NTW（<strong>不包括長洲／南丫島</strong>）；時段 10:00–14:00 / 14:00–18:00；每件固定 <strong>30 分鐘 (Free Cap)</strong>；頂板離地<strong>不超過 285cm</strong>。</li>
+          <li><strong>大單送貨影相準則</strong>：① 須於客人家中拍攝；② 清楚影到<strong>貨品編號及貨品四邊</strong>；③ 多角度影全景；④ 數量不必多但須齊重點。</li>
+          <li><strong>WMP2 上牆最高高度</strong>：由櫃頂板計至地面，統一口徑；如師傅現場可提供更高空間，可與客人夾高度（具體數值圖表請於原網站查閱）。</li>
+          <li><strong>櫃內燈具安裝（第 3 階段）</strong>：已擴展至吊櫃類，包括 BESTA、EKET、PLATSA、KALLAX。</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+  (() => {
+    "use strict";
+
+    // ==================== Embedded Verified Data ====================
+    const SPACE_DATA = [{"cat":"衣櫃","name":"BRUKSVARA","space":"地面安裝空間: 95cm x 221cm","size":"闊80cm x 深57cm x 高201cm","note":"","rw":95.0,"rl":221.0},{"cat":"衣櫃","name":"BRIMNES","space":"地面安裝空間: 108cm x 220cm","size":"闊78cm x 深50cm x 高190cm","note":"","rw":108.0,"rl":220.0},{"cat":"衣櫃","name":"BRIMNES","space":"地面安裝空間: 147cm x 220cm","size":"闊117cm x 深50cm x 高190cm","note":"","rw":147.0,"rl":220.0},{"cat":"衣櫃","name":"GURSKEN","space":"地面安裝空間: 79cm x 206cm","size":"闊55cm x 深49.4cm x 高185.7cm","note":"","rw":79.0,"rl":206.0},{"cat":"衣櫃","name":"HAUGA","space":"地面安裝空間: 148cm x 229cm","size":"闊118cm x 深55cm x 高199cm","note":"","rw":148.0,"rl":229.0},{"cat":"衣櫃","name":"IDANÄS","space":"地面安裝空間: 151cm x 241cm","size":"闊121cm x 深59cm x 高211cm","note":"","rw":151.0,"rl":241.0},{"cat":"衣櫃","name":"KLEPPSTAD","space":"地面安裝空間: 109cm x 206cm","size":"闊79cm x 深55cm x 高176cm","note":"","rw":109.0,"rl":206.0},{"cat":"衣櫃","name":"KLEPPSTAD","space":"地面安裝空間: 147cm x 206cm","size":"闊117cm x 深55cm x 高176cm","note":"","rw":147.0,"rl":206.0},{"cat":"衣櫃","name":"MUSKEN","space":"地面安裝空間: 154cm x 230cm","size":"闊124cm x 深60cm x 高200cm","note":"","rw":154.0,"rl":230.0},{"cat":"衣櫃","name":"NODELAND","space":"地面安裝空間: 150cm x 232cm","size":"闊120cm x 深51cm x 高202cm","note":"","rw":150.0,"rl":232.0},{"cat":"衣櫃","name":"RAKKESTAD","space":"地面安裝空間: 109cm x 206cm","size":"闊79cm x 深55cm x 高176cm","note":"","rw":109.0,"rl":206.0},{"cat":"衣櫃","name":"RAKKESTAD","space":"地面安裝空間: 147cm x 206cm","size":"闊117cm x 深55cm x 高176cm","note":"","rw":147.0,"rl":206.0},{"cat":"衣櫃","name":"RAKKESTAD","space":"地面安裝空間: 147cm x 206cm","size":"闊117cm x 深55cm x 高176cm","note":"","rw":147.0,"rl":206.0},{"cat":"衣櫃","name":"SONGESAND","space":"地面安裝空間: 145cm x 221cm","size":"闊120cm x 深60cm x 高191cm","note":"","rw":145.0,"rl":221.0},{"cat":"衣櫃","name":"TYSSEDAL","space":"地面安裝空間: 145cm x 251cm","size":"闊120cm x 深60cm x 高191cm","note":"","rw":145.0,"rl":251.0},{"cat":"衣櫃","name":"VIHALS","space":"地面安裝空間: 125cm x 225cm","size":"闊105cm x 深57cm x 高200cm","note":"","rw":125.0,"rl":225.0},{"cat":"衣櫃","name":"VILHATTEN","space":"地面安裝空間: 130cm x 230cm","size":"闊98cm x 深57cm x 高190cm","note":"","rw":130.0,"rl":230.0},{"cat":"衣櫃","name":"VISTHUS","space":"地面安裝空間: 147cm x 306cm","size":"闊122cm x 深59cm x 高216cm","note":"","rw":147.0,"rl":306.0},{"cat":"單人床架","name":"BLAKULLEN","space":"預留: 闊104 X 長206厘米","size":"闊96 X 長196厘米","note":"單人","rw":104.0,"rl":206.0},{"cat":"單人床架","name":"BRIMNES","space":"預留: 闊188 X 長205厘米","size":"闊98 X 長195厘米","note":"單人","rw":188.0,"rl":205.0},{"cat":"單人床架","name":"BRUKSVARA","space":"預留: 闊122 X 長215厘米","size":"闊97 X 長195厘米","note":"單人","rw":122.0,"rl":215.0},{"cat":"單人床架","name":"FLEKKE","space":"預留: 闊190 X 長207厘米","size":"闊100 X 長197厘米","note":"單人","rw":190.0,"rl":207.0},{"cat":"單人床架","name":"FYRESDAL","space":"預留: 闊190 X 長207厘米","size":"闊100 X 長197厘米","note":"單人","rw":190.0,"rl":207.0},{"cat":"單人床架","name":"GLAMBERGET","space":"預留: 闊189 X 長211厘米","size":"闊99-186 X 長201厘米","note":"單人","rw":189.0,"rl":211.0},{"cat":"單人床架","name":"GRIMSBU","space":"預留: 闊100 X 長199厘米","size":"闊93 X 長192厘米","note":"單人","rw":100.0,"rl":199.0},{"cat":"單人床架","name":"HEMNES","space":"預留: 闊190 X 長209厘米","size":"闊100 X 長199厘米","note":"單人","rw":190.0,"rl":209.0},{"cat":"單人床架","name":"HEMNES","space":"預留: 闊111 X 長208厘米","size":"闊104 X 長201厘米","note":"單人","rw":111.0,"rl":208.0},{"cat":"單人床架","name":"KURA","space":"預留: 闊130 X 長214厘米","size":"闊100 X 長199厘米","note":"單人","rw":130.0,"rl":214.0},{"cat":"單人床架","name":"LYNGÖR","space":"預留: 闊95 X 長194厘米","size":"闊92 X 長189厘米","note":"單人","rw":95.0,"rl":194.0},{"cat":"單人床架","name":"MYDAL","space":"預留: 闊129 X 長206厘米","size":"闊99 X 長196厘米","note":"單人","rw":129.0,"rl":206.0},{"cat":"單人床架","name":"NORDLI","space":"預留: 闊142 X 長209厘米","size":"闊92 X 長202厘米","note":"單人","rw":142.0,"rl":209.0},{"cat":"單人床架","name":"RAMNEFJALL","space":"預留: 闊106 X 長205厘米","size":"闊101 X 長200厘米","note":"單人","rw":106.0,"rl":205.0},{"cat":"單人床架","name":"SAGSTUA","space":"預留: 闊107 X 長205厘米","size":"闊100 X 長198厘米","note":"單人","rw":107.0,"rl":205.0},{"cat":"單人床架","name":"SONGESAND","space":"預留: 闊111 X 長203厘米","size":"闊104 X 長196厘米","note":"單人","rw":111.0,"rl":203.0},{"cat":"單人床架","name":"SLÄKT","space":"預留: 闊148 X 長206厘米","size":"闊98 X 長196厘米","note":"單人","rw":148.0,"rl":206.0},{"cat":"單人床架","name":"SLÄKT","space":"預留: 闊148 X 長207厘米","size":"闊98 X 長197厘米","note":"單人","rw":148.0,"rl":207.0},{"cat":"單人床架","name":"SLÄKT","space":"預留: 闊190 X 長207厘米","size":"闊100 X 長197厘米","note":"單人","rw":190.0,"rl":207.0},{"cat":"單人床架","name":"SLATTUM","space":"預留: 闊99 X 長216厘米","size":"闊94 X 長206厘米","note":"單人","rw":99.0,"rl":216.0},{"cat":"單人床架","name":"SMÅSTAD","space":"預留: 闊139 X 長217厘米","size":"闊109 X 長197厘米","note":"單人","rw":139.0,"rl":217.0},{"cat":"單人床架","name":"SMÅSTAD","space":"預留: 闊139 X 長250厘米","size":"闊109 X 長197厘米","note":"單人","rw":139.0,"rl":250.0},{"cat":"單人床架","name":"SMÅSTAD","space":"預留: 闊161 X 長217厘米","size":"闊109 X 長197厘米","note":"單人","rw":161.0,"rl":217.0},{"cat":"單人床架","name":"SMÅSTAD","space":"預留: 闊161 X 長250厘米","size":"闊109 X 長197厘米","note":"單人","rw":161.0,"rl":250.0},{"cat":"單人床架","name":"SMYGA","space":"預留: 闊203 X 長208厘米","size":"闊98 X 長198厘米","note":"單人","rw":203.0,"rl":208.0},{"cat":"單人床架","name":"STJARNO","space":"預留: 闊105 X 長204厘米","size":"闊100 X 長199厘米","note":"單人","rw":105.0,"rl":204.0},{"cat":"單人床架","name":"TARVA","space":"預留: 闊109 X 長209厘米","size":"闊99 X 長199厘米","note":"單人","rw":109.0,"rl":209.0},{"cat":"單人床架","name":"TUFFING","space":"預留: 闊128 X 長217厘米","size":"闊98 X 長197厘米","note":"單人","rw":128.0,"rl":217.0},{"cat":"單人床架","name":"UTÅKER","space":"預留: 闊102 X 長202厘米","size":"闊95 X 長195厘米","note":"單人","rw":102.0,"rl":202.0},{"cat":"單人床架","name":"VEVELSTAD","space":"預留: 闊108 X 長207厘米","size":"闊97 X 長197厘米","note":"單人","rw":108.0,"rl":207.0},{"cat":"單人床架","name":"VITVAL","space":"預留: 闊128 X 長207厘米","size":"闊98 X 長197厘米","note":"單人","rw":128.0,"rl":207.0},{"cat":"單人床架","name":"VITVAL","space":"預留: 闊185 X 長197厘米","size":"闊95 X 長187厘米","note":"單人","rw":185.0,"rl":197.0},{"cat":"單人床架","name":"VITVAL","space":"預留: 闊145 X 長207厘米","size":"闊98 X 長197厘米","note":"單人","rw":145.0,"rl":207.0},{"cat":"雙人床架","name":"ASKVOLL","space":"預留: 闊148 X 長205厘米","size":"闊141 X 長198厘米","note":"雙人","rw":148.0,"rl":205.0},{"cat":"雙人床架","name":"ASKVOLL","space":"預留: 闊164 X 長215厘米","size":"闊157 X 長208厘米","note":"特大雙人","rw":164.0,"rl":215.0},{"cat":"雙人床架","name":"BJORKSNAS","space":"預留: 闊163 X 長212厘米","size":"闊155 X 長204厘米","note":"雙人","rw":163.0,"rl":212.0},{"cat":"雙人床架","name":"BJORKSNAS","space":"預留: 闊178 X 長222厘米","size":"闊170 X 長214厘米","note":"特大雙人","rw":178.0,"rl":222.0},{"cat":"雙人床架","name":"BRIMNES","space":"預留: 闊191 X 長203厘米","size":"闊141 X 長196厘米","note":"雙人","rw":191.0,"rl":203.0},{"cat":"雙人床架","name":"BRIMNES","space":"預留: 闊208 X 長213厘米","size":"闊158 X 長206厘米","note":"特大雙人","rw":208.0,"rl":213.0},{"cat":"雙人床架","name":"BRUKSVARA","space":"預留: 闊141 X 長208厘米","size":"闊126 X 長188厘米","note":"標準雙人","rw":141.0,"rl":208.0},{"cat":"雙人床架","name":"BRUKSVARA","space":"預留: 闊155 X 長215厘米","size":"闊140 X 長195厘米","note":"雙人","rw":155.0,"rl":215.0},{"cat":"雙人床架","name":"GLADSTAD","space":"預留: 闊148 X 長208厘米","size":"闊142 X 長202厘米","note":"雙人","rw":148.0,"rl":208.0},{"cat":"雙人床架","name":"GLADSTAD","space":"預留: 闊163 X 長218厘米","size":"闊157 X 長212厘米","note":"特大雙人","rw":163.0,"rl":218.0},{"cat":"雙人床架","name":"GRIMSBU","space":"預留: 闊144 X 長199厘米","size":"闊137 X 長192厘米","note":"雙人","rw":144.0,"rl":199.0},{"cat":"雙人床架","name":"GJORA","space":"預留: 闊160 X 長210厘米","size":"闊153 X 長203厘米","note":"雙人","rw":160.0,"rl":210.0},{"cat":"雙人床架","name":"GJORA","space":"預留: 闊175 X 長220厘米","size":"闊168 X 長213厘米","note":"特大雙人","rw":175.0,"rl":220.0},{"cat":"雙人床架","name":"GURSKEN","space":"預留: 闊161 X 長213厘米","size":"闊153 X 長203厘米","note":"雙人","rw":161.0,"rl":213.0},{"cat":"雙人床架","name":"HAUGA","space":"預留: 闊149 X 長206厘米","size":"闊144 X 長201厘米","note":"雙人","rw":149.0,"rl":206.0},{"cat":"雙人床架","name":"HAUGA","space":"預留: 闊164 X 長216厘米","size":"闊159 X 長211厘米","note":"特大雙人","rw":164.0,"rl":216.0},{"cat":"雙人床架","name":"HEMNES","space":"預留: 闊156 X 長208厘米","size":"闊149 X 長201厘米","note":"雙人","rw":156.0,"rl":208.0},{"cat":"雙人床架","name":"HEMNES","space":"預留: 闊174 X 長218厘米","size":"闊167 X 長211厘米","note":"特大雙人","rw":174.0,"rl":218.0},{"cat":"雙人床架","name":"HEMNES","space":"預留: 闊201 X 長218厘米","size":"闊194 X 長211厘米","note":"加特大雙人","rw":201.0,"rl":218.0},{"cat":"雙人床架","name":"IDANAS","space":"預留: 闊155 X 長208厘米","size":"闊145 X 長198厘米","note":"雙人","rw":155.0,"rl":208.0},{"cat":"雙人床架","name":"IDANAS","space":"預留: 闊171 X 長217厘米","size":"闊161 X 長207厘米","note":"特大雙人","rw":171.0,"rl":217.0},{"cat":"雙人床架","name":"IDANAS","space":"預留: 闊195 X 長243厘米","size":"闊145 X 長213厘米","note":"雙人・貯物床架","rw":195.0,"rl":243.0},{"cat":"雙人床架","name":"IDANAS","space":"預留: 闊210 X 長253厘米","size":"闊160 X 長223厘米","note":"特大雙人・貯物床架","rw":210.0,"rl":253.0},{"cat":"雙人床架","name":"IDANAS","space":"預留: 闊190 X 長254厘米","size":"闊160 X 長224厘米","note":"特大雙人・油壓床架","rw":190.0,"rl":254.0},{"cat":"雙人床架","name":"KLEPPSTAD","space":"預留: 闊149 X 長207厘米","size":"闊141 X 長197厘米","note":"雙人","rw":149.0,"rl":207.0},{"cat":"雙人床架","name":"KLEPPSTAD","space":"預留: 闊164 X 長217厘米","size":"闊156 X 長207厘米","note":"特大雙人","rw":164.0,"rl":217.0},{"cat":"雙人床架","name":"KORTG","space":"預留: 闊153 X 長211厘米","size":"闊129.5 X 長206厘米","note":"標準雙人","rw":153.0,"rl":211.0},{"cat":"雙人床架","name":"KORTG","space":"預留: 闊168 X 長217厘米","size":"闊144.5 X 長212厘米","note":"雙人","rw":168.0,"rl":217.0},{"cat":"雙人床架","name":"KORTG","space":"預留: 闊158 X 長208厘米","size":"闊128 X 長203厘米","note":"標準雙人","rw":158.0,"rl":208.0},{"cat":"雙人床架","name":"LYNGÖR","space":"預留: 闊140 X 長194厘米","size":"闊135 X 長189厘米","note":"雙人","rw":140.0,"rl":194.0},{"cat":"雙人床架","name":"LYNGÖR","space":"預留: 闊155 X 長205厘米","size":"闊150 X 長200厘米","note":"特大雙人","rw":155.0,"rl":205.0},{"cat":"雙人床架","name":"LYNGÖR","space":"預留: 闊185 X 長205厘米","size":"闊180 X 長200厘米","note":"加特大雙人","rw":185.0,"rl":205.0},{"cat":"雙人床架","name":"TONSTAD","space":"預留: 闊189 X 長204厘米","size":"闊144 X 長199厘米","note":"雙人","rw":189.0,"rl":204.0},{"cat":"雙人床架","name":"TONSTAD","space":"預留: 闊210 X 長214厘米","size":"闊159 X 長209厘米","note":"特大雙人","rw":210.0,"rl":214.0},{"cat":"雙人床架","name":"TYSSEDAL","space":"預留: 闊168 X 長218厘米","size":"闊158 X 長210厘米","note":"特大雙人","rw":168.0,"rl":218.0},{"cat":"雙人床架","name":"MALM","space":"預留: 闊150 X 長209厘米","size":"闊150 X 長199厘米","note":"雙人","rw":150.0,"rl":209.0},{"cat":"雙人床架","name":"MALM","space":"預留: 闊166 X 長219厘米","size":"闊166 X 長209厘米","note":"特大雙人","rw":166.0,"rl":219.0},{"cat":"雙人床架","name":"MALM","space":"預留: 闊196 X 長219厘米","size":"闊196 X 長209厘米","note":"加特大雙人","rw":196.0,"rl":219.0},{"cat":"雙人床架","name":"MALM","space":"預留: 闊170 X 長230厘米","size":"闊150 X 長200厘米","note":"雙人","rw":170.0,"rl":230.0},{"cat":"雙人床架","name":"MALM","space":"預留: 闊186 X 長239厘米","size":"闊166 X 長209厘米","note":"特大雙人","rw":186.0,"rl":239.0},{"cat":"雙人床架","name":"MALM","space":"預留: 闊216 X 長239厘米","size":"闊196 X 長209厘米","note":"加特大雙人","rw":216.0,"rl":239.0},{"cat":"雙人床架","name":"NESTTUN","space":"預留: 闊133 X 長197厘米","size":"闊126 X 長190厘米","note":"標準雙人","rw":133.0,"rl":197.0},{"cat":"雙人床架","name":"NESTTUN","space":"預留: 闊163 X 長214厘米","size":"闊156 X 長207厘米","note":"特大雙人","rw":163.0,"rl":214.0},{"cat":"雙人床架","name":"NORDLI","space":"預留: 闊170 X 長192厘米","size":"闊120 X 長185厘米","note":"標準雙人","rw":170.0,"rl":192.0},{"cat":"雙人床架","name":"NORDLI","space":"預留: 闊190 X 長209厘米","size":"闊140 X 長202厘米","note":"雙人","rw":190.0,"rl":209.0},{"cat":"雙人床架","name":"NORDLI","space":"預留: 闊210 X 長209厘米","size":"闊160 X 長202厘米","note":"特大雙人","rw":210.0,"rl":209.0},{"cat":"雙人床架","name":"RÅDMANSÖ","space":"預留: 闊152 X 長230厘米","size":"闊142 X 長210厘米","note":"雙人","rw":152.0,"rl":230.0},{"cat":"雙人床架","name":"RÅDMANSÖ","space":"預留: 闊168 X 長240厘米","size":"闊158 X 長220厘米","note":"特大雙人","rw":168.0,"rl":240.0},{"cat":"雙人床架","name":"RAMNEFJALL","space":"預留: 闊149 X 長205厘米","size":"闊144 X 長200厘米","note":"雙人","rw":149.0,"rl":205.0},{"cat":"雙人床架","name":"RAMNEFJALL","space":"預留: 闊165 X 長215厘米","size":"闊160 X 長210厘米","note":"特大雙人","rw":165.0,"rl":215.0},{"cat":"雙人床架","name":"SAGESUND","space":"預留: 闊146 X 長210厘米","size":"闊141 X 長205厘米","note":"雙人","rw":146.0,"rl":210.0},{"cat":"雙人床架","name":"SAGESUND","space":"預留: 闊161 X 長220厘米","size":"闊156 X 長215厘米","note":"特大雙人","rw":161.0,"rl":220.0},{"cat":"雙人床架","name":"SAGSTUA","space":"預留: 闊150 X 長205厘米","size":"闊143 X 長198厘米","note":"雙人","rw":150.0,"rl":205.0},{"cat":"雙人床架","name":"SAGSTUA","space":"預留: 闊165 X 長215厘米","size":"闊158 X 長208厘米","note":"特大雙人","rw":165.0,"rl":215.0},{"cat":"雙人床架","name":"SLATTUM","space":"預留: 闊129 X 長199厘米","size":"闊124 X 長189厘米","note":"標準雙人","rw":129.0,"rl":199.0},{"cat":"雙人床架","name":"SLATTUM","space":"預留: 闊144 X 長206厘米","size":"闊139 X 長196厘米","note":"雙人","rw":144.0,"rl":206.0},{"cat":"雙人床架","name":"SLATTUM","space":"預留: 闊159 X 長216厘米","size":"闊154 X 長206厘米","note":"特大雙人","rw":159.0,"rl":216.0},{"cat":"雙人床架","name":"STJARNO","space":"預留: 闊148 X 長204厘米","size":"闊143 X 長199厘米","note":"雙人","rw":148.0,"rl":204.0},{"cat":"雙人床架","name":"STJARNO","space":"預留: 闊163 X 長214厘米","size":"闊158 X 長209厘米","note":"特大雙人","rw":163.0,"rl":214.0},{"cat":"雙人床架","name":"SONGESAND","space":"預留: 闊154 X 長203厘米","size":"闊147 X 長196厘米 (床頭板高95厘米)","note":"雙人","rw":154.0,"rl":203.0},{"cat":"雙人床架","name":"SONGESAND","space":"預留: 闊170 X 長214厘米","size":"闊163 X 長207厘米 (床頭板高95厘米)","note":"特大雙人","rw":170.0,"rl":214.0},{"cat":"雙人床架","name":"TARNKULLEN","space":"預留: 闊165 X 長215厘米","size":"闊155 X 長200厘米 (床頭板高111厘米)","note":"雙人","rw":165.0,"rl":215.0},{"cat":"雙人床架","name":"TARNKULLEN","space":"預留: 闊180 X 長225厘米","size":"闊170 X 長210厘米 (床頭板高111厘米)","note":"特大雙人","rw":180.0,"rl":225.0},{"cat":"雙人床架","name":"TARVA","space":"預留: 闊154 X 長209厘米","size":"闊144 X 長199厘米","note":"雙人","rw":154.0,"rl":209.0},{"cat":"雙人床架","name":"TARVA","space":"預留: 闊168 X 長219厘米","size":"闊158 X 長209厘米","note":"特大雙人","rw":168.0,"rl":219.0},{"cat":"雙人床架","name":"TALLASEN","space":"預留: 闊154 X 長210厘米","size":"闊149 X 長203厘米","note":"雙人","rw":154.0,"rl":210.0},{"cat":"雙人床架","name":"TALLASEN","space":"預留: 闊170 X 長220厘米","size":"闊165 X 長213厘米","note":"特大雙人","rw":170.0,"rl":220.0},{"cat":"雙人床架","name":"TONSTAD","space":"預留: 闊194 X 長206厘米","size":"闊144 X 長199厘米","note":"雙人","rw":194.0,"rl":206.0},{"cat":"雙人床架","name":"TONSTAD","space":"預留: 闊209 X 長216厘米","size":"闊159 X 長209厘米","note":"特大雙人","rw":209.0,"rl":216.0},{"cat":"雙人床架","name":"TUFJORD","space":"預留: 闊163 X 長223厘米","size":"闊159 X 長213厘米","note":"雙人","rw":163.0,"rl":223.0},{"cat":"雙人床架","name":"TUFJORD","space":"預留: 闊179 X 長233厘米","size":"闊174 X 長223厘米","note":"特大雙人","rw":179.0,"rl":233.0},{"cat":"雙人床架","name":"VEVELSTAD","space":"預留: 闊149 X 長207厘米","size":"闊141 X 長197厘米","note":"雙人","rw":149.0,"rl":207.0},{"cat":"雙人床架","name":"VEVELSTAD","space":"預留: 闊164 X 長217厘米","size":"闊156 X 長207厘米","note":"特大雙人","rw":164.0,"rl":217.0},{"cat":"雙人床架","name":"VITARNA","space":"預留: 闊151 X 長217厘米","size":"闊141 X 長197厘米","note":"雙人","rw":151.0,"rl":217.0}];
+    const P1_DATA = [{"no":"60204928","desc":"APPLARO WALL PANEL OUT 80X158 BROWN STAINED AP CN"},{"no":"60321022","desc":"ASKHOLMEN N TABLE F WALL OUT 70X44 FOLD GR-BR APJP"},{"no":"30258668","desc":"ASKHOLMEN PLANT STAND GREY-BROWN STAINED AP JP"},{"no":"10483880","desc":"BAGGEBO bookcs 50x25x160 white AP"},{"no":"70483882","desc":"BAGGEBO cabinet w door 50x30x80 white AP"},{"no":"80472703","desc":"BERGIG book dsply w stor white AP"},{"no":"20531654","desc":"BERGLARKA ufrm f tbl top 100 AP"},{"no":"40245958","desc":"BESTA FRAME 60X20X38 BLACK-BROWN AP CN"},{"no":"70538592","desc":"BESTA frame 60x20x38 dark grey AP"},{"no":"80245918","desc":"BESTA FRAME 60X20X38 WHITE AP CN"},{"no":"00247412","desc":"BESTA FRAME 60X20X38 WHITE STAINED OAK EFF AP CN"},{"no":"00245960","desc":"BESTA FRAME 60X20X64 BLACK-BROWN AP CN"},{"no":"30538594","desc":"BESTA frame 60x20x64 dark grey AP"},{"no":"40245920","desc":"BESTA FRAME 60X20X64 WHITE AP CN"},{"no":"10247416","desc":"BESTA FRAME 60X20X64 WHITE STAINED OAK EFF AP CN"},{"no":"70245947","desc":"BESTA FRAME 60X40X192 BLACK-BROWN AP CN"},{"no":"40538598","desc":"BESTA frame 60x40x192 dark grey AP"},{"no":"80245843","desc":"BESTA FRAME 60X40X192 WHITE AP CN"},{"no":"80248375","desc":"BESTA FRAME 60X40X192 WHITE STAINED OAK EFF AP CN"},{"no":"20466267","desc":"BILLY bookcs/gl-sdrs 80x30x202 grytrq/whst oakv AP"},{"no":"70351508","desc":"BILLY BOOKCS/GLASS-DRS 80X30X202 BEIGE AP"},{"no":"60385617","desc":"BILLY BOOKCS/GLASS-DRS 80X30X202 DARK RED AP"},{"no":"80415604","desc":"BILLY bookcs/glass-drs 80x30x202 gry/metall eff AP"},{"no":"40477359","desc":"BILLY ht ext ut 40x28x35 black oak effect AP"},{"no":"80351536","desc":"BILLY HT EXT UT 40X28X35 BROWN ASH VENEER AP"},{"no":"70508665","desc":"BILLY ht ext ut 40x28x35 brown walnut effect AP"},{"no":"10492827","desc":"BILLY ht ext ut 40x28x35 oak effect AP"},{"no":"60404277","desc":"BILLY ht ext ut 40x28x35 wh st oak ven AP"},{"no":"80477362","desc":"BILLY ht ext ut 80x28x35 black oak effect AP"},{"no":"60351537","desc":"BILLY HT EXT UT 80X28X35 BROWN ASH VENEER AP"},{"no":"10508668","desc":"BILLY ht ext ut 80x28x35 brown walnut effect AP"},{"no":"70492834","desc":"BILLY ht ext ut 80x28x35 oak effect AP"},{"no":"20404279","desc":"BILLY ht ext ut 80x28x35 wh st oak ven AP"},{"no":"20525276","desc":"BILLY N4 ht ext ut 40x28x35 white AP"},{"no":"60525279","desc":"BILLY N4 ht ext ut 80x28x35 white AP"},{"no":"50351585","desc":"BILLY NNN HT EXT UT 40X28X35 BLACK-BROWN AP"},{"no":"40351562","desc":"BILLY NNN HT EXT UT 40X28X35 WHITE AP"},{"no":"30351586","desc":"BILLY NNN HT EXT UT 80X28X35 BLACK-BROWN AP"},{"no":"00351564","desc":"BILLY NNN HT EXT UT 80X28X35 WHITE AP"},{"no":"50530257","desc":"BISSA N shoe cab 2comp 49x28x93 white AP"},{"no":"90530260","desc":"BISSA N shoe cab 3comp 49x28x135 white AP"},{"no":"50530219","desc":"BISSA shoe cab 2comp 49x28x93 oak effect AP"},{"no":"80256450","desc":"BISSA SHOE CAB 2COMP 49X93 BLACK/BROWN AP CN"},{"no":"30242738","desc":"BISSA SHOE CAB 2COMP 49X93 WHITE AP CN"},{"no":"30256179","desc":"BISSA SHOE CAB 3COMP 49X135 BLACK/BROWN AP CN"},{"no":"90242740","desc":"BISSA SHOE CAB 3COMP 49X135 WHITE AP CN"},{"no":"90530222","desc":"BISSA shoe cab 3comp 49x28x135 oak effect AP"},{"no":"50217525","desc":"BJURSTA WALL-MOUNT DROP-LF TBL 90X50 BROWN-B AP JP"},{"no":"70409887","desc":"BRIMNES gls-dr cb 80x190 black AP"},{"no":"30409889","desc":"BRIMNES gls-dr cb 80x190 white AP"},{"no":"00275928","desc":"BRIMNES HEADBOARD/STOR COMP 150 WHITE N AP CN"},{"no":"20228714","desc":"BRIMNES HEADBOARD/STOR COMP FU/DBL WH N"},{"no":"60480394","desc":"BRUSALI N shoe cab 3comp 61x130 white AP"},{"no":"00267607","desc":"BRUSALI SHOE CAB 3COMP 61X130 BROWN AP CN"},{"no":"40267605","desc":"BRUSALI SHOE CAB 3COMP 61X130 WHITE AP CN"},{"no":"60351349","desc":"BUSUNGE CHEST/2 DRW 80X75 LIGHT PINK AP"},{"no":"00351352","desc":"BUSUNGE CHEST/2 DRW 80X75 WHITE AP"},{"no":"80351353","desc":"BUSUNGE WARDROBE 80X139 LIGHT PINK AP"},{"no":"40351350","desc":"BUSUNGE WARDROBE 80X139 WHITE AP"},{"no":"90528506","desc":"DALRIPA bookcs 60x150 white AP"},{"no":"40319973","desc":"DUKTIG N PLAY KITCHEN 72X40 AP CN"},{"no":"60394221","desc":"DYNAN mirror cabinet 50x13x70 AP CN"},{"no":"90318179","desc":"DYNAN OPEN STORAGE 70X20X189 WHITE AP CN"},{"no":"40323649","desc":"DYNAN WLL SHLF 40X15X40 WHITE AP CN"},{"no":"50373728","desc":"EKET cab w 2 drs/2 shlvs 70x25x70 dark grey AP"},{"no":"10334606","desc":"EKET CAB W 2 DRS/2 SHLVS 70X25X70 WHITE AP"},{"no":"30373734","desc":"EKET cab w dr/2 shlvs 35x25x70 dark grey AP"},{"no":"10332117","desc":"EKET CAB W DR/2 SHLVS 35X25X70 WHITE AP"},{"no":"40334563","desc":"EKET CABINET 35X25X35 DARK GREY AP"},{"no":"30373705","desc":"EKET cabinet 35x25x35 golden-brown AP"},{"no":"90332123","desc":"EKET CABINET 35X25X35 LIGHT GREY AP"},{"no":"60373704","desc":"EKET cabinet 35x25x35 red AP"},{"no":"30332121","desc":"EKET CABINET 35X25X35 WHITE AP"},{"no":"30428840","desc":"EKET cabinet 35x25x35 white stained oak effect AP"},{"no":"20296171","desc":"ELV POST 222-350 WHITE AP"},{"no":"80317533","desc":"ELV SIDE UT 36X216 WHITE AP"},{"no":"60296169","desc":"ELV SIDE UT 51X216 WHITE AP"},{"no":"40476524","desc":"ENHET bs cb f hob 80x60x75 white AP"},{"no":"40440573","desc":"ENHET bs cb f oven w drw 60x60x75 white AP"},{"no":"20440574","desc":"ENHET bs cb f sink 60x60x75 white AP"},{"no":"70440576","desc":"ENHET bs cb w 3 drwrs 40x60x75 white AP"},{"no":"10440579","desc":"ENHET bs cb w 3 drwrs 60x60x75 white AP"},{"no":"30440583","desc":"ENHET bs cb w 3 drwrs 80x60x75 white AP"},{"no":"60440586","desc":"ENHET bs cb w shlf 40x60x75 white AP"},{"no":"40440592","desc":"ENHET bs cb w shlf 60x60x75 white AP"},{"no":"60440572","desc":"ENHET bs cb w shlf 80x60x75 white AP"},{"no":"20481611","desc":"ENHET bs fr w shlvs 40x60x75 anthracite AP"},{"no":"40481610","desc":"ENHET bs fr w shlvs 40x60x75 white AP"},{"no":"40481629","desc":"ENHET bs fr w shlvs 60x60x75 anthracite AP"},{"no":"80481627","desc":"ENHET bs fr w shlvs 60x60x75 red-orange AP"},{"no":"60481628","desc":"ENHET bs fr w shlvs 60x60x75 white AP"},{"no":"00516094","desc":"ENHET frm w shlvs f wash machine 80x30x129 anthrAP"},{"no":"60516091","desc":"ENHET frm w shlvs f wash machine 80x30x129 whi AP"},{"no":"00516008","desc":"ENHET hi cab w 2 shlvs 60x210 white AP"},{"no":"40440629","desc":"ENHET hi cb w 4 shlvs 30x30x180 grey AP"},{"no":"80440632","desc":"ENHET hi cb w 4 shlvs 30x30x180 white AP"},{"no":"90481603","desc":"ENHET hi fr w shlvs 30x30x180 anthracite AP"},{"no":"30481601","desc":"ENHET hi fr w shlvs 30x30x180 white AP"},{"no":"10481616","desc":"ENHET hi fr w shlvs 60x30x180 anthracite AP"},{"no":"30481615","desc":"ENHET hi fr w shlvs 60x30x180 white AP"},{"no":"30516101","desc":"ENHET supp side panel/leg 60x1.8x87.5 anthracit AP"},{"no":"30516097","desc":"ENHET supp side panel/leg 60x1.8x87.5 white AP"},{"no":"80189026","desc":"FULLEN MIRROR W SHELF 50X60 AP CN"},{"no":"20360732","desc":"GNEDBY SHLVG UT 202 BLACK-BROWN AP"},{"no":"00360733","desc":"GNEDBY SHLVG UT 202 BROWN ASH VENEER AP"},{"no":"80360734","desc":"GNEDBY SHLVG UT 202 WHITE AP"},{"no":"90404290","desc":"GNEDBY SHLVG UT 202 WHITE STAINED OAK VENEER AP"},{"no":"70492749","desc":"GO high cabinet 40x32x192 Gillburen dark grey AP"},{"no":"80392278","desc":"GO high cabinet 40x32x192 Kasjon white AP"},{"no":"00392319","desc":"GO MIRROR CAB W 2 DRS 60X14X96 KASJON LGREY AP CN"},{"no":"50392246","desc":"GO MIRROR CAB W 2 DRS 80X14X96 KASJON LGREY AP CN"},{"no":"70392245","desc":"GO mirror cab w 2 drs 80x14x96 Kasjon white AP CN"},{"no":"50344062","desc":"GO N HIGH CABINET 40X32X192 BLACK-BROWN AP"},{"no":"60344066","desc":"GO N HIGH CABINET 40X32X192 HIGH-GLOSS WHITE AP"},{"no":"90344060","desc":"GO N HIGH CABINET 40X32X192 WH ST OAK EFF AP"},{"no":"80344070","desc":"GO N HIGH CABINET 40X32X192 WHITE AP"},{"no":"90230228","desc":"GO N MIRROR CAB W 1 DR 40X14X96 AP CN"},{"no":"70219000","desc":"GO N MIRROR CAB W 2 DRS 60X14X96 AP CN"},{"no":"40304354","desc":"GO NN MIRROR CAB W 2 DRS 100X14X96 AP CN"},{"no":"90304356","desc":"GO NN MIRROR CAB W 2 DRS 80X14X96 AP CN"},{"no":"50492750","desc":"GO open cb 20x45x29 Gillburen dark grey AP"},{"no":"30492751","desc":"GO open cb 20x45x58 Gillburen dark grey AP"},{"no":"00178994","desc":"GO WALL CAB W 1 DR 40X14X96 BLACK-BROWN AP CN"},{"no":"40164909","desc":"GO WALL CAB W 1 DR 40X14X96 HIGH-GLOSS GREY AP CN"},{"no":"70178995","desc":"GO WALL CAB W 1 DR 40X14X96 HIGH-GLOSS WHITE AP CN"},{"no":"70391000","desc":"GO WALL CAB W 1 DR 40X14X96 RESJON WHITE AP"},{"no":"20281099","desc":"GO WALL CAB W 1 DR 40X14X96 WHITE AP CN"},{"no":"50330423","desc":"GO WALL CAB W 1 DR 40X32X58 BLACK-BROWN AP CN"},{"no":"00330425","desc":"GO WALL CAB W 1 DR 40X32X58 HIGH-GLOSS GREY AP CN"},{"no":"60330427","desc":"GO WALL CAB W 1 DR 40X32X58 HIGH-GLOSS WHITE AP CN"},{"no":"40330433","desc":"GO WALL CAB W 1 DR 40X32X58 WH ST OAK EFF AP CN"},{"no":"80330431","desc":"GO WALL CAB W 1 DR 40X32X58 WHITE AP CN"},{"no":"70226185","desc":"GO WALL CB 1DR 40X14X96 WSO AP CN"},{"no":"10492752","desc":"GO wash-stnd w 1 drw 60x47x29 Gillburen dgrey AP"},{"no":"90492753","desc":"GO wash-stnd w 1 drw 80x47x29 Gillburen dgrey AP"},{"no":"20492756","desc":"GO wash-stnd w 2 drws 100x47x58 Gillburen dgrey AP"},{"no":"80492758","desc":"GO wash-stnd w 2 drws 60x47x58 Gillburen dgrey AP"},{"no":"60492759","desc":"GO wash-stnd w 2 drws 80x47x58 Gillburen dgrey AP"},{"no":"60433487","desc":"GODISHUS chest/3 drw 60x64 white AP"},{"no":"30433484","desc":"GODISHUS wardrobe 60x51x178 white AP"},{"no":"80352871","desc":"HEMNES GLS-DR CB W 3 DRW 90X197 LIGHT BROWN AP"},{"no":"10396642","desc":"HEMNES hgh cab w gls dr 42x38x131 white AP"},{"no":"50217686","desc":"HEMNES HIGH CB W MIRR DR 49X31X200 BB STAIN AP CN"},{"no":"10217669","desc":"HEMNES HIGH CB W MIRR DR 49X31X200 WHITE AP CN"},{"no":"80217680","desc":"HEMNES MIRROR CAB 1DR 63X16X98 BB STAIN AP CN"},{"no":"50217672","desc":"HEMNES MIRROR CAB 2DR 83X16X98 BB STAIN AP CN"},{"no":"00217679","desc":"HEMNES MIRROR CAB W 1 DR 63X16X98 WHITE AP CN"},{"no":"60217681","desc":"HEMNES MIRROR CAB W 2 DRS 103X16X98 WHITE AP CN"},{"no":"10217674","desc":"HEMNES MIRROR CAB W 2 DRS 83X16X98 WHITE AP CN"},{"no":"30352883","desc":"HEMNES N GLS-DR CB W 3 DRW 90X197 WHITE STAIN AP"},{"no":"90352903","desc":"HEMNES N WALL/BRIDG SHLF 149X37 LIGHT BROWN AP"},{"no":"70352904","desc":"HEMNES N WALL/BRIDG SHLF 149X37 WHITE STAIN AP"},{"no":"00216905","desc":"HEMNES SHOE CAB 2COMP 89X127 BLACK-BROWN AP CN"},{"no":"00169560","desc":"HEMNES SHOE CAB 2COMP 89X127 WHITE AP CN"},{"no":"40161208","desc":"HEMNES SHOE CAB 4 COMP 107X101 BLACK-BROWN AP CN"},{"no":"20161209","desc":"HEMNES SHOE CAB 4 COMP 107X101 WHITE AP CN"},{"no":"60396649","desc":"HEMNES wll shlf 42x118 white AP"},{"no":"40530253","desc":"HOGBO gls dr 40x97 white AP"},{"no":"70517245","desc":"HOGBO gls dr 40x192 white AP"},{"no":"50214999","desc":"IVAR CABINET 80X30X83 PINE AP CN"},{"no":"60484778","desc":"IVAR cabinet w door 40x160 grey mesh AP"},{"no":"50483982","desc":"IVAR cabinet w doors 80x83 green mesh AP"},{"no":"80484089","desc":"IVAR cabinet w doors 80x83 grey mesh AP"},{"no":"60483986","desc":"IVAR cabinet w doors 80x83 white mesh AP"},{"no":"80319136","desc":"IVAR STORAGE UNIT W FLDBL TABLE 80X30- PI AP CN"},{"no":"90508914","desc":"KLEPPSTAD shoe cb/stor 80x117 white AP"},{"no":"30334281","desc":"KNOXHULT WLL CB/DRRS 120X75 HI-GL/BLUE-TURQ AP"},{"no":"90334278","desc":"KNOXHULT WLL CB/DRRS 120X75 WHITE AP"},{"no":"70334279","desc":"KNOXHULT WLL CB/DRRS 120X75 WOOD EFFECT/GREY AP"},{"no":"70334284","desc":"KNOXHULT WLL CB/DRRS 80X75 HIGH-GLOSS/BLUE-TURQ AP"},{"no":"40334285","desc":"KNOXHULT WLL CB/DRRS 80X75 WHITE AP"},{"no":"20334286","desc":"KNOXHULT WLL CB/DRRS 80X75 WOOD EFFECT/GREY AP"},{"no":"00345634","desc":"KOLBJORN cabinet in/out 90x161 beige AP"},{"no":"40282187","desc":"LACK N WLL SHLF UT 30X190 WHITE AP CN"},{"no":"40430593","desc":"LACK wll shlf ut 30x190 black-brown AP"},{"no":"90430595","desc":"LACK wll shlf ut 30x190 wh st oak eff AP"},{"no":"20361878","desc":"LIATORP WALL/BRIDG SHLF 146X47 WHITE AP"},{"no":"80254880","desc":"LIL END UT 19X19X64 BLACK-BROWN AP CN"},{"no":"70354861","desc":"LIL END UT 19X19X64 GREY AP"},{"no":"60254881","desc":"LIL HIGH CABINET 30X38X179 BLACK-BROWN AP CN"},{"no":"40240673","desc":"LIL HIGH CABINET 30X38X179 WHITE AP CN"},{"no":"30210365","desc":"LIL HIGH CABINET 30X38X179 WHITE/ALUMINIUM AP CN"},{"no":"50254886","desc":"LIL HIGH CB W MIRR DR 30X21X179 BLACK-BROWN AP CN"},{"no":"10210328","desc":"LIL HIGH CB W MIRR DR 30X21X179 WHITE AP CN"},{"no":"40254882","desc":"LIL MIRROR 60X11X78 BLACK-BROWN AP CN"},{"no":"70210354","desc":"LIL MIRROR 60X11X78 WHITE AP CN"},{"no":"20254883","desc":"LIL MIRROR CAB W 1 DR 40X21X64 BLACK-BROWN AP CN"},{"no":"00254884","desc":"LIL MIRROR CAB W 2 DRS 60X21X64 BLACK-BROWN AP CN"},{"no":"90211041","desc":"LIL N END UT 19X19X64 WHITE AP CN"},{"no":"00210343","desc":"LIL N MIRROR CAB W 1 DR 40X21X64 WHITE AP CN"},{"no":"90210334","desc":"LIL N MIRROR CAB W 2 DRS 60X21X64 WHITE AP CN"},{"no":"50396640","desc":"LIL wall cab w 1 dr 30x12x125 black-brown AP"},{"no":"90396638","desc":"LIL wall cab w 1 dr 30x12x125 white AP"},{"no":"80242203","desc":"LIL WLL CB 40X21X64 BLACK-BROWN AP CN"},{"no":"60242204","desc":"LIL WLL CB 40X21X64 WHITE AP CN"},{"no":"00399660","desc":"LIXHULT cabinet 25x25 metal/pink AP"},{"no":"10328672","desc":"LIXHULT CABINET 25X25 METAL/WHITE AP CN"},{"no":"60399662","desc":"LIXHULT cabinet 35x35 metal/dark green AP"},{"no":"40328675","desc":"LIXHULT CABINET 35X35 METAL/ORANGE AP CN"},{"no":"20334757","desc":"MACKAPaR COAT RCK W SHOE STOR UT 78X193 AP CN"},{"no":"80334759","desc":"MACKAPaR SHOE CB/STOR 80X102 AP CN"},{"no":"00334758","desc":"MACKAPÄR shoe org 45x192x30 white AP CN"},{"no":"50270966","desc":"ME FRAME H CB FRD/OV 60X60X200 WHITE AP CN"},{"no":"10270968","desc":"ME FRAME H CB FRD/OV 60X60X220 WHITE AP CN"},{"no":"10270930","desc":"ME FRAME HI CB 40X37X200 WHITE AP CN"},{"no":"90270931","desc":"ME FRAME HI CB 40X37X200 WOOD EFFECT BLACK AP CN"},{"no":"70270932","desc":"ME FRAME HI CB 40X60X200 WHITE AP CN"},{"no":"50270933","desc":"ME FRAME HI CB 40X60X200 WOOD EFFECT BLACK AP CN"},{"no":"30270934","desc":"ME FRAME HI CB 40X60X220 WHITE AP CN"},{"no":"00270935","desc":"ME FRAME HI CB 40X60X220 WOOD EFFECT BLACK AP CN"},{"no":"80270936","desc":"ME FRAME HI CB 60X37X200 WHITE AP CN"},{"no":"60270937","desc":"ME FRAME HI CB 60X37X200 WOOD EFFECT BLACK AP CN"},{"no":"40270938","desc":"ME FRAME HI CB 60X60X200 WHITE AP CN"},{"no":"20270939","desc":"ME FRAME HI CB 60X60X200 WOOD EFFECT BLACK AP CN"},{"no":"00270940","desc":"ME FRAME HI CB 60X60X220 WHITE AP CN"},{"no":"80270941","desc":"ME FRAME HI CB 60X60X220 WOOD EFFECT BLACK AP CN"},{"no":"60270942","desc":"ME FRAME HI CB 80X37X200 WHITE AP CN"},{"no":"40270943","desc":"ME FRAME HI CB 80X37X200 WOOD EFFECT BLACK AP CN"},{"no":"40271004","desc":"ME frm frdg/fr tp 60x60x40 white AP CN"},{"no":"10271005","desc":"ME frm frdg/fr tp 60x60x40 wood effect black AP CN"},{"no":"90270969","desc":"ME FRM H CB FRD/OV 60X60X220 WOOD EFFECT BL AP CN"},{"no":"50271008","desc":"ME FRM WLL CB 20X37X80 WHITE AP CN"},{"no":"30271009","desc":"ME FRM WLL CB 20X37X80 WOOD EFFECT BLACK AP CN"},{"no":"30421056","desc":"ME frm wll cb 30x37x60 white AP"},{"no":"00421067","desc":"ME frm wll cb 30x37x60 wood effect black AP"},{"no":"50417299","desc":"ME frm wll cb 30x37x80 white AP"},{"no":"20417309","desc":"ME frm wll cb 30x37x80 wood effect/black AP"},{"no":"90271011","desc":"ME FRM WLL CB 40X37X40 WHITE AP CN"},{"no":"70271012","desc":"ME FRM WLL CB 40X37X40 WOOD EFFECT BLACK AP CN"},{"no":"50271013","desc":"ME FRM WLL CB 40X37X60 WHITE AP CN"},{"no":"30271014","desc":"ME FRM WLL CB 40X37X60 WOOD EFFECT BLACK AP CN"},{"no":"00271015","desc":"ME FRM WLL CB 40X37X80 WHITE AP CN"},{"no":"80271016","desc":"ME FRM WLL CB 40X37X80 WOOD EFFECT BLACK AP CN"},{"no":"60271017","desc":"ME FRM WLL CB 60X37X40 WHITE AP CN"},{"no":"40271018","desc":"ME FRM WLL CB 60X37X40 WOOD EFFECT BLACK AP CN"},{"no":"20271019","desc":"ME FRM WLL CB 60X37X60 WHITE AP CN"},{"no":"00271020","desc":"ME FRM WLL CB 60X37X60 WOOD EFFECT BLACK AP CN"},{"no":"80271021","desc":"ME FRM WLL CB 60X37X80 WHITE AP CN"},{"no":"60271022","desc":"ME FRM WLL CB 60X37X80 WOOD EFFECT BLACK AP CN"},{"no":"40271023","desc":"ME FRM WLL CB 80X37X40 WHITE AP CN"},{"no":"20271024","desc":"ME FRM WLL CB 80X37X40 WOOD EFFECT BLACK AP CN"},{"no":"90271025","desc":"ME FRM WLL CB 80X37X60 WHITE AP CN"},{"no":"70271026","desc":"ME FRM WLL CB 80X37X60 WOOD EFFECT BLACK AP CN"},{"no":"50271027","desc":"ME FRM WLL CB 80X37X80 WHITE AP CN"},{"no":"30271028","desc":"ME FRM WLL CB 80X37X80 WOOD EFFECT BLACK AP CN"},{"no":"70271031","desc":"ME TP CB 40X60X40 WHITE AP CN"},{"no":"50271032","desc":"ME TP CB 40X60X40 WOOD EFFECT BLACK AP CN"},{"no":"90279738","desc":"MORLIDEN gls dr 40x192 aluminium AP CN"},{"no":"70279758","desc":"MORLIDEN GLS DR 40X97 ALUMINIUM AP CN"},{"no":"80573170","desc":"MOSSJON wc w shlv/gls dr 36x18x102 anthracite AP"},{"no":"40352566","desc":"MOSTORP WLL SHLF 160X27 BEIGE AP"},{"no":"20352567","desc":"MOSTORP WLL SHLF 160X27 WHITE AP"},{"no":"90365793","desc":"NORBERG N wall-mount drop-lf tbl 74x60 white AP"},{"no":"00162097","desc":"NORBO WALL-MOUNT DROP-LF TBL 79X59 BIRCH AP JP"},{"no":"90496478","desc":"NYSJON cab for washing machine 65x190 white AP"},{"no":"40470862","desc":"NYSJON high cabinet 30x190 white AP"},{"no":"70496479","desc":"NYSJON laundry cab 40x190 white AP"},{"no":"90477366","desc":"OXBERG door 40x97 black oak effect AP"},{"no":"00351601","desc":"OXBERG DOOR 40X97 BLACK-BROWN AP"},{"no":"90351588","desc":"OXBERG DOOR 40X97 BROWN ASH VENEER AP"},{"no":"40508676","desc":"OXBERG door 40x97 brown walnut effect AP"},{"no":"50492892","desc":"OXBERG door 40x97 oak effect AP"},{"no":"60275685","desc":"OXBERG DOOR 40X97 WHITE AP CN"},{"no":"70404291","desc":"OXBERG DOOR 40X97 WHITE STAINED OAK VENEER AP"},{"no":"30477369","desc":"OXBERG gls dr 40x192 black oak effect AP"},{"no":"80351602","desc":"OXBERG GLS DR 40X192 BLACK-BROWN AP"},{"no":"30351591","desc":"OXBERG GLS DR 40X192 BROWN ASH VENEER AP"},{"no":"00508701","desc":"OXBERG gls dr 40x192 brown walnut effect AP"},{"no":"60492896","desc":"OXBERG gls dr 40x192 oak effect AP"},{"no":"70275618","desc":"OXBERG GLS DR 40X192 WHITE AP CN"},{"no":"50404292","desc":"OXBERG GLS DR 40X192 WHITE STAINED OAK VENEER AP"},{"no":"70477372","desc":"OXBERG gls dr 40x35 black oak effect AP"},{"no":"60351603","desc":"OXBERG GLS DR 40X35 BLACK-BROWN AP"},{"no":"70351594","desc":"OXBERG GLS DR 40X35 BROWN ASH VENEER AP"},{"no":"40508704","desc":"OXBERG gls dr 40x35 brown walnut effect AP"},{"no":"00492899","desc":"OXBERG gls dr 40x35 oak effect AP"},{"no":"30275620","desc":"OXBERG GLS DR 40X35 WHITE AP CN"},{"no":"30404293","desc":"OXBERG GLS DR 40X35 WHITE STAINED OAK VENEER AP"},{"no":"00477375","desc":"OXBERG panel/gls dr 40x192 black oak effect AP"},{"no":"40351604","desc":"OXBERG PANEL/GLS DR 40X192 BLACK-BROWN AP"},{"no":"60351599","desc":"OXBERG PANEL/GLS DR 40X192 BROWN ASH VENEER AP"},{"no":"10508710","desc":"OXBERG panel/gls dr 40x192 brown walnut effect AP"},{"no":"20492902","desc":"OXBERG panel/gls dr 40x192 oak effect AP"},{"no":"10404294","desc":"OXBERG PANEL/GLS DR 40X192 WH ST OAK VEN AP"},{"no":"30275559","desc":"OXBERG PANEL/GLS DR 40X192 WHITE AP CN"},{"no":"90346945","desc":"PAX add-on crnr ut w 4 shlvs 53x35x201 bb AP"},{"no":"20346939","desc":"PAX add-on crnr ut w 4 shlvs 53x35x201 white AP"},{"no":"40346957","desc":"PAX add-on crnr ut w 4 shlvs 53x35x201 wso eff AP"},{"no":"30346948","desc":"PAX add-on crnr ut w 4 shlvs 53x35x236 bb AP"},{"no":"60346942","desc":"PAX add-on crnr ut w 4 shlvs 53x35x236 white AP"},{"no":"20346963","desc":"PAX add-on crnr ut w 4 shlvs 53x35x236 wso eff AP"},{"no":"20355108","desc":"PAX WRD FRM 100X35X201 BLACK-BROWN AP"},{"no":"00355109","desc":"PAX WRD FRM 100X35X201 WHITE AP"},{"no":"80355110","desc":"PAX WRD FRM 100X35X201 WSO EFF AP"},{"no":"60355111","desc":"PAX WRD FRM 100X35X236 BLACK-BROWN AP"},{"no":"40355112","desc":"PAX WRD FRM 100X35X236 WHITE AP"},{"no":"20355113","desc":"PAX WRD FRM 100X35X236 WSO EFF AP"},{"no":"70355120","desc":"PAX WRD FRM 50X35X201 BLACK-BROWN AP"},{"no":"50355121","desc":"PAX WRD FRM 50X35X201 WHITE AP"},{"no":"30355122","desc":"PAX WRD FRM 50X35X201 WSO EFF AP"},{"no":"10355123","desc":"PAX WRD FRM 50X35X236 BLACK-BROWN AP"},{"no":"90355124","desc":"PAX WRD FRM 50X35X236 WHITE AP"},{"no":"60355125","desc":"PAX WRD FRM 50X35X236 WSO EFF AP"},{"no":"20355132","desc":"PAX WRD FRM 75X35X201 BLACK-BROWN AP"},{"no":"00355133","desc":"PAX WRD FRM 75X35X201 WHITE AP"},{"no":"80355134","desc":"PAX WRD FRM 75X35X201 WSO EFF AP"},{"no":"50355135","desc":"PAX WRD FRM 75X35X236 BLACK-BROWN AP"},{"no":"30355136","desc":"PAX WRD FRM 75X35X236 WHITE AP"},{"no":"10355137","desc":"PAX WRD FRM 75X35X236 WSO EFF AP"},{"no":"20329794","desc":"PINNIG COAT RCK W SHOE STOR BNCH 193 BLACK AP CN"},{"no":"10253068","desc":"RAGRUND SHELV UT 33 BAMBOO AP CN"},{"no":"70454568","desc":"RAVAROR mini-kitchen 112x60x178 black AP"},{"no":"70342081","desc":"REGISSOR N GLS-DR CB 118X203 BROWN AP"},{"no":"50342082","desc":"REGISSOR N GLS-DR CB 118X203 WHITE AP"},{"no":"30192578","desc":"RONNSKAR SHELV UT 42X176 BLACK AP CN"},{"no":"40264013","desc":"SILVERAN HI CB 2DRS 40X25X172 WHITE AP CN"},{"no":"30267998","desc":"SILVERAN HIGH CB W MIRR DR 40X25X172 WHITE AP CN"},{"no":"70268000","desc":"SILVERAN MIRROR CABINET 60X14X68 WHITE AP CN"},{"no":"90268004","desc":"SILVERAN MIRROR W SHELF 36X64 WHITE AP CN"},{"no":"10268003","desc":"SILVERAN MIRROR W SHELF 56X64 WHITE AP CN"},{"no":"90460889","desc":"SMAGORA chang tbl/bookshlf white AP"},{"no":"50465493","desc":"SMAGORA shelf unit 29x88 white AP"},{"no":"30460892","desc":"SMAGORA wardrobe 80x50x187 white AP"},{"no":"20462962","desc":"SMASTAD changing tbl/desk white AP"},{"no":"80433523","desc":"SMÅSTAD wall stor 60x30x60 white AP"},{"no":"90362450","desc":"SOLGUL CHANGING TABLE WHITE AP"},{"no":"90364454","desc":"SOLGUL WARDROBE WHITE AP"},{"no":"20451609","desc":"SOLGUL wll shlf 60x19 white AP"},{"no":"10530264","desc":"STALL N shoe cab 3comp 79x29x148 white AP"},{"no":"40530267","desc":"STALL N shoe cab 4 comp 96x17x90 white AP"},{"no":"30178092","desc":"STALL SHOE CAB 3COMP 79X148 WHITE AP CN"},{"no":"80530227","desc":"STALL shoe cab 3comp 79x29x148 oak veneer AP"},{"no":"20530230","desc":"STALL shoe cab 4 comp 96x17x90 oak veneer AP"},{"no":"30178172","desc":"STALL SHOE CAB 4 COMP 96X90 WHITE AP CN"},{"no":"00248119","desc":"STORJORM MIRR CB 1 DR/B-IN LGHT 40X21X64 WH"},{"no":"20248118","desc":"STORJORM MIRR CB 2 DR/B-IN LGHT 100X14X96 WH"},{"no":"40248122","desc":"STORJORM MIRR CB 2 DR/B-IN LGHT 60X14X96 WH"},{"no":"20248123","desc":"STORJORM MIRR CB 2 DR/B-IN LGHT 80X14X96 WH"},{"no":"70165163","desc":"STUVA FRAME 60X30X64 WHITE AP JP"},{"no":"40165169","desc":"STUVA FRAME 60X50X128 WHITE AP JP"},{"no":"20165165","desc":"STUVA FRAME 60X50X192 WHITE AP JP"},{"no":"20165170","desc":"STUVA FRAME 60X50X64 WHITE AP JP"},{"no":"60386990","desc":"STUVA frm w box on wheels 60x50x64 AP"},{"no":"00349948","desc":"STUVA N CHANGING TBL/DESK WHITE AP"},{"no":"40494028","desc":"SUNDVIK chng tbl/chst of drwrs grey AP"},{"no":"80372223","desc":"SUNDVIK CHNG TBL/CHST OF DRWRS GREY-BROWN AP"},{"no":"60372224","desc":"SUNDVIK CHNG TBL/CHST OF DRWRS WHITE AP"},{"no":"50497333","desc":"SUNDVIK N chng tbl/chst of drwrs white AP"},{"no":"80494267","desc":"SUNDVIK wardrobe 80x50x172 grey AP"},{"no":"40368831","desc":"SUNDVIK WARDROBE 80X50X172 GREY-BROWN AP"},{"no":"20368832","desc":"SUNDVIK WARDROBE 80X50X172 WHITE AP"},{"no":"90322850","desc":"SVALNaS WLL UPRT 176 BAMBOO AP"},{"no":"30322853","desc":"SVALNaS WLL UPRT 93 BAMBOO AP"},{"no":"60351429","desc":"TROFAST FRAME 46X30X145 WHITE AP"},{"no":"40351430","desc":"TROFAST FRAME 46X30X94 BLACK AP"},{"no":"20351431","desc":"TROFAST FRAME 46X30X94 WHITE AP"},{"no":"00351432","desc":"TROFAST FRAME 99X44X94 BLACK AP"},{"no":"80351433","desc":"TROFAST FRAME 99X44X94 WHITE AP"},{"no":"80368834","desc":"TROFAST N FRAME 44X91 LIGHT WHITE STAINED PINE AP"},{"no":"50368835","desc":"TROFAST N FRAME 94X44X91 LGHT WHT ST PI AP"},{"no":"00308702","desc":"TROFAST N WALL STOR 93X30 LGHT WHT ST PI AP JP"},{"no":"20251894","desc":"TROFAST WALL STOR 99X21X30 BLACK AP JP"},{"no":"00182750","desc":"TROFAST WALL STOR 99X30 WHITE AP JP"},{"no":"10550898","desc":"TRONES shoe cb/stor 52x18x39 grey-green 2-p AP"},{"no":"70299450","desc":"TUFFING LOFT BED FRM SI AU"},{"no":"00366117","desc":"VADHOLMA wll shlf black AP"},{"no":"30480376","desc":"VILTO wash-stnd w 1 drw birch AP"},{"no":"70411244","desc":"VITVAL loft bed frm Si white/light grey AU"}];
+    const FC_SAMPLE = [{"no":"30628820","desc":"KOMPISH?NG side tbl 50 red pine AP","t":1.0},{"no":"80628752","desc":"KOMPISH?NG desk 100x55 green pine AP","t":1.0},{"no":"90628761","desc":"KOMPISH?NG stool s2 46 birch AP","t":3.0},{"no":"80622948","desc":"KONSTRUNDA stool 40 pine AP","t":5.0},{"no":"20623719","desc":"KONSTRUNDA stool blue AP","t":7.0},{"no":"60623717","desc":"KONSTRUNDA stool pine AP","t":11.0},{"no":"90582287","desc":"NATTJASMIN dc/2pwc 200x200/50x80 dark grey AP","t":1.0},{"no":"90609475","desc":"GULD?RING frying pan 16 non-stick stnls/blkgrey AP","t":1.0},{"no":"50631949","desc":"FISKT?RNA ov dsh 26 white AP","t":1.0},{"no":"60632929","desc":"H?STAGILLE 2026 ov dsh 54x30 off-white AP","t":1.0},{"no":"30631945","desc":"FISKT?RNA pie dish white 4-p AP","t":1.0},{"no":"00632927","desc":"H?STAGILLE 2026 pie dish 32 off-white AP","t":1.0},{"no":"40632831","desc":"H?STAGILLE 2026 bowl 12 glossy mix col 4-p AP","t":1.0},{"no":"00631517","desc":"FANTASTISK N paper napkin 33x33 brown-red 50-p AP","t":1.0},{"no":"20631540","desc":"H?STAGILLE 2026 pap nap 33x33 patt/Flowers 30-p A","t":1.0},{"no":"90631792","desc":"H?STAGILLE 2026 pap napk 33x33 strip/orang 30-p A","t":1.0},{"no":"60631519","desc":"H?STAGILLE 2026 pap napkin w box 32x16 - 100-p AP","t":1.0},{"no":"70631929","desc":"H?STAGILLE 2026 place mat 45x35 patterned/multi A","t":1.0},{"no":"90631805","desc":"H?STAGILLE 2026 tray 20x28 multicolour AP","t":1.0},{"no":"50633019","desc":"H?STAGILLE mug 50 cl light brown tempered glass A","t":1.0},{"no":"70633018","desc":"H?STAGILLE mug 50 cl light grey tempered glass AP","t":1.0},{"no":"80622929","desc":"KONSTRUNDA deco 18x16x25 green AP","t":1.0},{"no":"40622931","desc":"KONSTRUNDA deco 21x18x28 silver effect AP","t":1.0},{"no":"20622932","desc":"KONSTRUNDA deco 22x21x15 AP","t":1.0},{"no":"00622933","desc":"KONSTRUNDA deco 26x22x10 black AP","t":1.0},{"no":"50622935","desc":"KONSTRUNDA deco 28 AP","t":1.0},{"no":"30622936","desc":"KONSTRUNDA deco 32x19x36 orange AP","t":1.0},{"no":"40622950","desc":"KONSTRUNDA vase 22 white/black AP","t":1.0},{"no":"20622951","desc":"KONSTRUNDA vase 28 black AP","t":1.0},{"no":"00622952","desc":"KONSTRUNDA vase 29 white/black AP","t":1.0},{"no":"70622939","desc":"KONSTRUNDA hanging tapestry 50x160 blue AP","t":1.0},{"no":"60622949","desc":"KONSTRUNDA mirror 60x170 black AP","t":10.0},{"no":"70653271","desc":"DVALA fitt sheet 120x183 white RECY AP","t":1.0},{"no":"10653269","desc":"DVALA N fitt sheet 120x183 beige RECY AP","t":1.0},{"no":"90637039","desc":"ARENBOK dc/2pwc 200x200/50x80 dblu/flr pat RECY AP","t":1.0},{"no":"20637047","desc":"ARENBOK dc/2pwc 240x220/50x80 dblu/flr pat RECY AP","t":1.0},{"no":"30637061","desc":"ARENBOK dc/pwc 150x200/50x80 dblu/flrl pat RECY AP","t":1.0},{"no":"80637803","desc":"BANBJ?RNB?R dc/2pwc 200x200/50x80 dgrn/check AP","t":1.0},{"no":"00637821","desc":"BANBJ?RNB?R dc/pwc 150x200/50x80 dgrn/check AP","t":1.0},{"no":"80639072","desc":"GROVSN?RJA N dc/2pwc 200x200/50x80 grey/melange","t":1.0},{"no":"90639095","desc":"GROVSN?RJA N dc/pwc 150x200/50x80 grey/melange","t":1.0},{"no":"00637642","desc":"KRONBUSKE dc/2pwc 200x200/50x80 lbeige/flrl pat","t":1.0},{"no":"70637648","desc":"KRONBUSKE dc/2pwc 240x220/50x80 lbeige/flrl pat","t":1.0},{"no":"60637658","desc":"KRONBUSKE dc/pwc 150x200/50x80 lbeige/flrl pat","t":1.0},{"no":"40641543","desc":"PEROVSKIA dc/2pwc 200x200/50x80 pale pink/check","t":1.0},{"no":"60641561","desc":"PEROVSKIA dc/pwc 150x200/50x80 pale pink/check AP","t":1.0},{"no":"70636922","desc":"PJ?XE dc/2pwc 200x200/50x80 lbeig/flrl pat RECY AP","t":1.0},{"no":"30636943","desc":"PJ?XE dc/pwc 150x200/50x80 lbeige/flrl pat RECY AP","t":1.0},{"no":"60634495","desc":"STRANDMOLKE N duvet warm 200x200 AP","t":1.0},{"no":"00634506","desc":"STRANDMOLKE N duvet, light warm 150x200 AP","t":1.0},{"no":"40634509","desc":"STRANDMOLKE N duvet, light warm 200x200 AP","t":1.0},{"no":"30629933","desc":"FJ?LLHAVRE N pllw high side/back 50x80 RECY AP","t":1.0},{"no":"10637000","desc":"STRANDMOLKE pllw high side/back 50x80 AP","t":1.0},{"no":"60614483","desc":"GULLDYNA bath towel 70x140 beige RECY AP","t":1.0},{"no":"10614485","desc":"GULLDYNA bath towel 70x140 dark blue RECY AP","t":1.0},{"no":"20614499","desc":"GULLDYNA hand towel 40x70 beige RECY AP","t":1.0},{"no":"50614501","desc":"GULLDYNA hand towel 40x70 dark blue RECY AP","t":1.0},{"no":"40614511","desc":"GULLDYNA wshclth 30x30 beige RECY AP","t":1.0},{"no":"00614513","desc":"GULLDYNA wshclth 30x30 dark blue RECY AP","t":1.0},{"no":"00640526","desc":"KLASESPIREA towel, s4 40x70/70x140cm beige RECY AP","t":1.0},{"no":"20634459","desc":"KLASESPIREA towel, s4 40x70/70x140cm blue RECY AP","t":1.0},{"no":"00634403","desc":"SP?RRKRUSB?R guest twl 30x50 bei/blk 2-p RECY AP","t":1.0},{"no":"80623274","desc":"KALLGATE bath mat 40x60 black/white AP","t":1.0},{"no":"20634440","desc":"KUSTBEVAKARE bath mat 40x60 grey AP","t":1.0},{"no":"40635943","desc":"ROCK?N bath robe L/XL grey RECY AP","t":1.0},{"no":"50635947","desc":"ROCK?N bath robe S/M grey RECY AP","t":1.0},{"no":"40637145","desc":"ALVINE SPETS net crtn 1 pair 145x178 whi/ht AP","t":1.0},{"no":"00637147","desc":"ALVINE SPETS net crtn 1 pair 145x250 whi/ht AP","t":1.0},{"no":"90640923","desc":"ANNAKAJSA rm drk crtns 1pr 145x178 yel-brn/w h","t":1.0},{"no":"20640846","desc":"ANNAKAJSA rm drk crtns 1pr 145x250 yel-brn/w h","t":1.0},{"no":"50640562","desc":"ANNAKAJSA room dark crtns 1 pr 145x178 bei/w h","t":1.0},{"no":"70640924","desc":"ANNAKAJSA room dark crtns 1 pr 145x178 whi/w h","t":1.0},{"no":"40640845","desc":"ANNAKAJSA room dark crtns 1 pr 145x250 whi/w h","t":1.0},{"no":"10643732","desc":"MAISTANGG crt 1pr 145x250 ofwh dgry/str/ht RECY","t":1.0},{"no":"60636244","desc":"VINTERFINT 2026 pre-cut fabr 150x300 flowpt ml","t":1.0},{"no":"50629753","desc":"ARENBOK cushion cvr 50x50 green mul/fl pat RECY","t":1.0},{"no":"00625286","desc":"HALLONBUSKE cushion cvr 48x48 unbleach/flrl pat","t":1.0},{"no":"00639702","desc":"N?TN?VA N cushion cvr 48x48 brown AP","t":1.0},{"no":"10639711","desc":"TORPSPIREA cushion cvr 48x48 pink AP","t":1.0},{"no":"90639712","desc":"TORPSPIREA cushion cvr 48x48 white AP","t":1.0},{"no":"40636320","desc":"VINTERFINT 2026 cush cvr 50x50 Santa Cl patt g","t":1.0},{"no":"50634373","desc":"VINTERFINT 2026 cushion cvr 50x50 check patt r","t":1.0},{"no":"90636308","desc":"VINTERFINT 2026 cushion cvr 50x50 red AP","t":1.0},{"no":"00636322","desc":"VINTERFINT 2026 cushion cvr 50x50 Xmas tree re","t":1.0},{"no":"30633553","desc":"KLIPPOXEL throw 130x170 light blue AP","t":1.0},{"no":"90598660","desc":"LAPPKATTFOT throw 130x170 brown/black AP","t":1.0},{"no":"10621810","desc":"OFELIA throw 130x170 white AP","t":1.0},{"no":"20630423","desc":"ROSTL?NN throw 130x170 anthracite AP","t":1.0},{"no":"50630426","desc":"ROSTL?NN throw 130x170 light pink AP","t":1.0},{"no":"00639716","desc":"TORPSPIREA throw 130x170 white AP","t":1.0},{"no":"70636470","desc":"VINTERFINT 2026 throw 130x170 check patt multi AP","t":1.0},{"no":"50636254","desc":"MALINDA chr pad 40x38x7 anthracite AP","t":1.0},{"no":"50636249","desc":"MALINDA chr pad 40x38x7 grey-beige AP","t":1.0},{"no":"60636908","desc":"TJASSIE chr pad 40x39x7 blue whi/check pattern AP","t":1.0},{"no":"90635158","desc":"VIPP?RT chr pad 38x38x6.5 green AP","t":1.0},{"no":"20632120","desc":"BREVB?RARE rug high pile 160x230 deep brown AP","t":1.0},{"no":"50635952","desc":"ELDF?RKE rug flatwoven 160x230 brown AP","t":1.0},{"no":"30635953","desc":"KANARIEPALM rug low pile 160x230 off-white AP","t":1.0},{"no":"30638715","desc":"V?XELFEL rug low pile 133x195 yellow-brown AP","t":1.0},{"no":"60633698","desc":"VINTERFINT 2026 door m 40x60 co/San Cl pa re/w","t":1.0},{"no":"40633699","desc":"VINTERFINT 2026 door mat 40x60 coir ch pa/re/b","t":1.0},{"no":"90641183","desc":"SJ?INGENJ?R rug low pile 60x90 beige/brown AP","t":1.0},{"no":"20641186","desc":"SJ?INGENJ?R rug low pile 80x150 beige/brown AP","t":1.0},{"no":"10642799","desc":"TOFTLUND N rug 55x85 blue AP","t":1.0},{"no":"50642801","desc":"TOFTLUND N rug 55x85 pink AP","t":1.0},{"no":"90636978","desc":"V?XELFEL rug low pile 80x180 off-white AP","t":1.0},{"no":"50611847","desc":"BRYTNING swivel chr Naggen beige AP","t":11.0},{"no":"80644059","desc":"BRYTNING swivel chr Naggen dark grey AP","t":11.0},{"no":"90619686","desc":"FR?SKEL?S gaming desk 144x71 black AP","t":24.0},{"no":"10619685","desc":"FR?SKEL?S storage unit 63x35x141 black AP","t":8.0},{"no":"10652887","desc":"G?TEHULT carrier bag 45x18x45 cmx36 l patterned AP","t":1.0},{"no":"00609941","desc":"GULLABERG add ut 110x31x12 white AP","t":17.0},{"no":"60609943","desc":"GULLABERG desk 120x65x75 white AP","t":21.0},{"no":"30609949","desc":"GULLABERG gateleg desk 84x41/91x85 white AP","t":21.0},{"no":"60498389","desc":"L?NESPELARE gaming mouse pad 90x40 black AP","t":1.0},{"no":"40629046","desc":"UTKLASSNING gaming chair Gr?sn?s anthracite/bl","t":8.0},{"no":"70632556","desc":"YXSTABY gaming controller disp box 22x12x16 bl","t":10.0},{"no":"60619999","desc":"YXSTABY gaming controller disp box 22x12x16 wh","t":10.0},{"no":"30620008","desc":"YXSTABY gaming D-pad controller platter 33 AP","t":1.0},{"no":"80619998","desc":"YXSTABY gaming D-pad cushion green AP","t":1.0},{"no":"90619993","desc":"YXSTABY gaming laptop sppt w storg 43x27x18 wh","t":1.0},{"no":"20619996","desc":"YXSTABY gaming lounge chr Vissle beige AP","t":10.0},{"no":"70620006","desc":"YXSTABY gaming monitor stand 98x27x16 white AP","t":8.0},{"no":"50620007","desc":"YXSTABY gaming side tbl on castors oak ven/gre","t":13.0},{"no":"90620010","desc":"YXSTABY gaming thumbstick stool black AP","t":2.0},{"no":"60628951","desc":"YXSTABY gaming thumbstick stool green AP","t":2.0},{"no":"00619997","desc":"YXSTABY gaming tv stand on castors black AP","t":13.0},{"no":"20628953","desc":"YXSTABY gaming tv stand on castors white AP","t":13.0},{"no":"50626245","desc":"ANKARUDDEN chest/4 drw 80x48x107 oak effect AP","t":27.0},{"no":"00627148","desc":"ANKARUDDEN chst/6 drw 139x48x87 2 indrw/oak ef","t":39.0},{"no":"40627151","desc":"ANKARUDDEN wrd sldng drs 98x60x190 oak effect AP","t":41.0},{"no":"00630099","desc":"FLISBERGET door 50x195 off-white AP","t":1.0},{"no":"60630100","desc":"FLISBERGET door 50x229 off-white AP","t":1.0},{"no":"20562834","desc":"LILLBERGET chest/5 drw 70x43x108 white AP","t":42.0},{"no":"10559295","desc":"STORKLINTA chest/2 drw 30x50x53 whi/w 2 drwrs AP","t":16.0},{"no":"80365717","desc":"LISABO N TABLE 140X78 ASH VENEER AP","t":5.0}];
+    const ESTATE_DATA = [{"r":"HKI","d":"堅尼地城","n":"盈基花園 (太白臺)","y":"Y","m":"附近沒有5.5停車場/停車位"},{"r":"HKI","d":"堅尼地城","n":"太白居/太白閣/太白樓 (太白臺)","y":"Y","m":"附近沒有5.5停車場/停車位"},{"r":"HKI","d":"堅尼地城","n":"青蓮台/青蓮閣/怡景閣/翠景樓/翠荷苑 (青蓮臺)","y":"Y","m":"附近沒有5.5停車場/停車位"},{"r":"HKI","d":"堅尼地城","n":"雅福台/千禧閣 (山市街)","y":"Y","m":"附近沒有5.5停車場/停車位"},{"r":"HKI","d":"堅尼地城","n":"永泰大樓/文豪花園 (山市街)","y":"Y","m":"附近沒有5.5停車場/停車位"},{"r":"HKI","d":"堅尼地城","n":"山市大廈/海利大廈/寶利大廈 (山市街)","y":"Y","m":"附近沒有5.5停車場/停車位"},{"r":"HKI","d":"堅尼地城","n":"寶樹樓/紫蘭樓 (山市街)","y":"Y","m":"附近沒有5.5停車場/停車位"},{"r":"HKI","d":"堅尼地城","n":"龍輝樓/展鴻閣/寶龍樓/寶華樓 (李寶龍路)","y":"Y","m":"附近沒有5.5停車場/停車位"},{"r":"HKI","d":"半山","n":"宜安閣 (干德道64)","y":"Y","m":"附近沒有5.5停車場/停車位"},{"r":"HKI","d":"半山","n":"健園 (干德道64)","y":"Y","m":"附近沒有5.5停車場/停車位"},{"r":"HKI","d":"半山","n":"瓊峰台 (巴丙頓道)","y":"Y","m":"附近沒有5.5停車場/停車位"},{"r":"HKI","d":"半山","n":"兆忠閣 (巴丙頓道)","y":"Y","m":"附近沒有5.5停車場/停車位"},{"r":"HKI","d":"半山","n":"樂賢閣 (巴丙頓道)","y":"Y","m":"附近沒有5.5停車場/停車位"},{"r":"HKI","d":"半山","n":"松苑 (羅便臣道55)","y":"Y","m":"附近沒有5.5停車場/停車位"},{"r":"HKI","d":"半山","n":"香港花園 (西摩道)","y":"Y","m":"附近沒有5.5停車場/停車位"},{"r":"HKI","d":"半山","n":"大成大廈 (堅道133-138)","y":"Y","m":"附近沒有5.5停車場/停車位"},{"r":"HKI","d":"半山","n":"金谷大廈 (堅道133-138)","y":"Y","m":"附近沒有5.5停車場/停車位"},{"r":"HKI","d":"半山","n":"堅苑大廈 (堅道133-138)","y":"Y","m":"附近沒有5.5停車場/停車位"},{"r":"HKI","d":"半山","n":"嘉年華閣 (堅道133-138)","y":"Y","m":"附近沒有5.5停車場/停車位"},{"r":"HKI","d":"半山","n":"海雅閣 (堅道133-138)","y":"Y","m":"附近沒有5.5停車場/停車位"},{"r":"HKI","d":"半山","n":"萬翠花園 (堅道133-138)","y":"Y","m":"附近沒有5.5停車場/停車位"},{"r":"HKI","d":"半山","n":"寶玉閣 (堅道133-138)","y":"Y","m":"附近沒有5.5停車場/停車位"},{"r":"HKI","d":"半山","n":"寶琳閣 (堅道)","y":"Y","m":"附近沒有5.5停車場/停車位"},{"r":"HKI","d":"半山","n":"百麗花園 (亞畢諾道)","y":"Y","m":"附近沒有5.5停車場/停車位"},{"r":"HKI","d":"半山","n":"惠苑 (麥當勞道)","y":"Y","m":"附近沒有5.5停車場/停車位"},{"r":"HKI","d":"大坑","n":"大坑台 (春暉道5號)","y":"Y","m":"附近沒有5.5停車場/停車位"},{"r":"HKI","d":"跑馬地","n":"山村台31-41號","y":"Y","m":"附近沒有5.5停車場/停車位"},{"r":"HKI","d":"赤柱","n":"赤柱大街 (逢假期封路)","y":"Y","m":"附近沒有5.5停車場/停車位"},{"r":"HKI","d":"北角","n":"High Life Mansion (繼園街12-14)","y":"Y","m":"附近沒有5.5停車場/停車位"},{"r":"HKI","d":"北角","n":"百福花園 (繼園街)","y":"Y","m":"附近沒有5.5停車場/停車位"},{"r":"HKI","d":"北角","n":"吉利洋樓 (繼園街)","y":"Y","m":"附近沒有5.5停車場/停車位"},{"r":"HKI","d":"北角","n":"美景新廈 (繼園街)","y":"Y","m":"附近沒有5.5停車場/停車位"},{"r":"HKI","d":"北角","n":"和景閣 (繼園街)","y":"Y","m":"附近沒有5.5停車場/停車位"},{"r":"HKI","d":"北角","n":"輝濃台 (繼園街)","y":"Y","m":"附近沒有5.5停車場/停車位"},{"r":"HKI","d":"北角","n":"華信花園 (英皇道898)","y":"Y","m":"附近沒有5.5停車場/停車位"},{"r":"HKI","d":"北角","n":"永寶大廈 (堡壘街)","y":"Y","m":"附近沒有5.5停車場/停車位"},{"r":"HKI","d":"北角","n":"怡家大廈 (堡壘街)","y":"Y","m":"附近沒有5.5停車場/停車位"},{"r":"HKI","d":"北角","n":"嘉樂大廈 (堡壘街)","y":"Y","m":"附近沒有5.5停車場/停車位"},{"r":"HKI","d":"北角","n":"寶豐大廈 (堡壘街)","y":"Y","m":"附近沒有5.5停車場/停車位"},{"r":"HKI","d":"北角","n":"怡寶大廈 (堡壘街)","y":"Y","m":"附近沒有5.5停車場/停車位"},{"r":"HKI","d":"北角","n":"寶峰大廈 (堡壘街)","y":"Y","m":"附近沒有5.5停車場/停車位"},{"r":"HKI","d":"北角","n":"百佳大廈 (堡壘街)","y":"Y","m":"附近沒有5.5停車場/停車位"},{"r":"HKI","d":"北角","n":"怡昇大廈 (堡壘街)","y":"Y","m":"附近沒有5.5停車場/停車位"},{"r":"HKI","d":"北角","n":"景興大廈 (堡壘街)","y":"Y","m":"附近沒有5.5停車場/停車位"},{"r":"HKI","d":"北角","n":"怡新大廈 (堡壘街)","y":"Y","m":"附近沒有5.5停車場/停車位"},{"r":"HKI","d":"北角","n":"富澤大廈 (堡壘街)","y":"Y","m":"附近沒有5.5停車場/停車位"},{"r":"HKI","d":"北角","n":"美威大廈 (堡壘街)","y":"Y","m":"附近沒有5.5停車場/停車位"},{"r":"HKI","d":"北角","n":"楓林花園 (建華街)","y":"Y","m":"附近沒有5.5停車場/停車位"},{"r":"HKI","d":"北角","n":"偉明閣 (建華街)","y":"Y","m":"附近沒有5.5停車場/停車位"},{"r":"HKI","d":"北角","n":"威明閣 (建華街)","y":"Y","m":"附近沒有5.5停車場/停車位"},{"r":"HKI","d":"鰂魚涌","n":"新威圍 (英皇道989)","y":"Y","m":"附近沒有5.5停車場/停車位"},{"r":"HKI","d":"鰂魚涌","n":"寶峰園A,B,C座 (英皇道1090)","y":"Y","m":"附近沒有5.5停車場/停車位"},{"r":"HKI","d":"太古","n":"太古城高山台東山閣 (太古城道)","y":"Y","m":"附近沒有5.5停車場/停車位"},{"r":"HKI","d":"太古","n":"太古城高山台南山閣 (太古城道)","y":"Y","m":"附近沒有5.5停車場/停車位"},{"r":"HKI","d":"太古","n":"康怡花園N-R座","y":"Y","m":"附近沒有5.5停車場/停車位"},{"r":"HKI","d":"西灣河","n":"鯉景灣 (安曉,安屏,安澤,安翠,安明)","y":"Y","m":"附近沒有5.5停車場/停車位"},{"r":"HKI","d":"柴灣","n":"高威閣 (康民街)","y":"Y","m":"附近沒有5.5停車場/停車位"},{"r":"KLN","d":"九龍灣","n":"德福花園","y":"Y","m":"只有A至C座可申請加簽"},{"r":"KLN","d":"九龍灣","n":"德寶花園","y":"Y","m":"附近沒有5.5停車場/停車位"},{"r":"NTE","d":"大圍","n":"曉翠山莊","y":"Y","m":"只有1至5座可申請加簽"},{"r":"NTE","d":"大圍","n":"世界花園","y":"Y","m":"除龍柏閤及海棠閤，其他可申請加簽"},{"r":"NTE","d":"火炭","n":"南莊苑","y":"Y","m":"附近沒有5.5停車場/停車位"},{"r":"NTE","d":"火炭","n":"樂翠臺","y":"Y","m":"附近沒有5.5停車場/停車位"},{"r":"NTE","d":"上水","n":"上水中心","y":"N","m":"有5.5貨車停車場"},{"r":"NTE","d":"上水","n":"上水名都","y":"N","m":"有5.5貨車停車場"},{"r":"NTE","d":"上水","n":"天平邨","y":"N","m":"有5.5貨車停車場"},{"r":"NTE","d":"上水","n":"天巒一期","y":"N","m":"有5.5貨車停車場"},{"r":"NTE","d":"上水","n":"天巒二期","y":"N","m":"有5.5貨車停車場"},{"r":"NTE","d":"上水","n":"太平邨","y":"N","m":"有5.5貨車停車場"},{"r":"NTE","d":"上水","n":"安國新邨","y":"N","m":"有5.5貨車停車場"},{"r":"NTE","d":"上水","n":"安盛苑","y":"N","m":"有5.5貨車停車場"},{"r":"NTE","d":"上水","n":"旭埔苑","y":"N","m":"有5.5貨車停車場"},{"r":"NTE","d":"上水","n":"欣翠花園","y":"N","m":"有5.5貨車停車場"},{"r":"NTE","d":"上水","n":"金錢花園別墅","y":"N","m":"有5.5貨車停車場"},{"r":"NTE","d":"上水","n":"奕翠園","y":"N","m":"有5.5貨車停車場"},{"r":"NTE","d":"上水","n":"威尼斯花園","y":"N","m":"有5.5貨車停車場"},{"r":"NTE","d":"上水","n":"皇府山","y":"N","m":"有5.5貨車停車場"},{"r":"NTE","d":"上水","n":"海禧華庭","y":"N","m":"有5.5貨車停車場"},{"r":"NTE","d":"上水","n":"高爾夫御苑","y":"N","m":"有5.5貨車停車場"},{"r":"NTE","d":"上水","n":"高爾夫景園","y":"N","m":"有5.5貨車停車場"},{"r":"NTE","d":"上水","n":"彩園邨","y":"N","m":"有5.5貨車停車場"},{"r":"NTE","d":"上水","n":"彩蒲苑","y":"N","m":"有5.5貨車停車場"},{"r":"NTE","d":"上水","n":"御林皇府","y":"N","m":"有5.5貨車停車場"},{"r":"NTE","d":"上水","n":"御皇庭","y":"N","m":"有5.5貨車停車場"},{"r":"NTE","d":"上水","n":"御景峰","y":"N","m":"有5.5貨車停車場"},{"r":"NTE","d":"上水","n":"清河邨","y":"N","m":"有5.5貨車停車場"},{"r":"NTE","d":"上水","n":"清濤苑","y":"N","m":"有5.5貨車停車場"},{"r":"NTE","d":"上水","n":"祥龍圍邨","y":"N","m":"有5.5貨車停車場"},{"r":"NTE","d":"上水","n":"華慧園","y":"N","m":"有5.5貨車停車場"},{"r":"NTE","d":"上水","n":"順欣花園","y":"N","m":"有5.5貨車停車場"},{"r":"NTE","d":"上水","n":"匯駿山莊","y":"N","m":"有5.5貨車停車場"},{"r":"NTE","d":"上水","n":"新都廣場","y":"N","m":"有5.5貨車停車場"},{"r":"NTE","d":"上水","n":"萬豪居","y":"N","m":"有5.5貨車停車場"},{"r":"NTE","d":"上水","n":"嘉麗山莊","y":"N","m":"有5.5貨車停車場"},{"r":"NTE","d":"上水","n":"維也納花園","y":"N","m":"有5.5貨車停車場"},{"r":"NTE","d":"上水","n":"翠彤苑","y":"N","m":"有5.5貨車停車場"},{"r":"NTE","d":"上水","n":"翠麗花園","y":"N","m":"有5.5貨車停車場"},{"r":"NTE","d":"上水","n":"翡翠園","y":"N","m":"有5.5貨車停車場"},{"r":"NTE","d":"上水","n":"歐意花園","y":"N","m":"有5.5貨車停車場"},{"r":"NTE","d":"上水","n":"蔚翠花園","y":"N","m":"有5.5貨車停車場"},{"r":"NTE","d":"上水","n":"龍豐花園","y":"N","m":"有5.5貨車停車場"},{"r":"NTE","d":"上水","n":"寶石湖邨","y":"N","m":"有5.5貨車停車場"},{"r":"NTE","d":"上水","n":"顯峰","y":"N","m":"有5.5貨車停車場"},{"r":"NTE","d":"上水","n":"海裕苑","y":"N","m":"無5.5貨車停車場但不超過100米推路"},{"r":"NTE","d":"大埔","n":"Silicon Hill","y":"N","m":"有5.5貨車停車場"},{"r":"NTE","d":"大埔","n":"大埔中心","y":"N","m":"有5.5貨車停車場"},{"r":"NTE","d":"大埔","n":"大埔廣場","y":"N","m":"有5.5貨車停車場"},{"r":"NTE","d":"大埔","n":"大埔寶馬山","y":"N","m":"有5.5貨車停車場"},{"r":"NTE","d":"大埔","n":"天鑽","y":"N","m":"有5.5貨車停車場"},{"r":"NTE","d":"大埔","n":"太湖山莊","y":"N","m":"有5.5貨車停車場"},{"r":"NTE","d":"大埔","n":"太湖花園","y":"N","m":"有5.5貨車停車場"},{"r":"NTE","d":"大埔","n":"比華利山別墅","y":"N","m":"有5.5貨車停車場"},{"r":"NTE","d":"大埔","n":"汀雅苑","y":"N","m":"有5.5貨車停車場"},{"r":"NTE","d":"大埔","n":"宏福苑","y":"N","m":"有5.5貨車停車場"},{"r":"NTE","d":"大埔","n":"怡雅苑","y":"N","m":"有5.5貨車停車場"},{"r":"NTE","d":"大埔","n":"承峰","y":"N","m":"有5.5貨車停車場"},{"r":"NTE","d":"大埔","n":"明雅苑","y":"N","m":"有5.5貨車停車場"},{"r":"NTE","d":"大埔","n":"南苑","y":"N","m":"有5.5貨車停車場"},{"r":"NTE","d":"大埔","n":"帝欣苑","y":"N","m":"有5.5貨車停車場"},{"r":"NTE","d":"大埔","n":"倚龍山莊","y":"N","m":"有5.5貨車停車場"},{"r":"NTE","d":"大埔","n":"峰林軒","y":"N","m":"有5.5貨車停車場"},{"r":"NTE","d":"大埔","n":"海景山莊","y":"N","m":"有5.5貨車停車場"},{"r":"NTE","d":"大埔","n":"康樂園","y":"N","m":"有5.5貨車停車場"},{"r":"NTE","d":"大埔","n":"御峰苑","y":"N","m":"有5.5貨車停車場"},{"r":"NTE","d":"大埔","n":"御峰豪園","y":"N","m":"有5.5貨車停車場"},{"r":"NTW","d":"藍地","n":"匯悅豪園","y":"Y","m":"附近沒有5.5停車場/停車位"},{"r":"NTW","d":"藍地","n":"康怡居一期","y":"Y","m":"附近沒有5.5停車場/停車位"},{"r":"NTW","d":"藍地","n":"康怡居二期","y":"Y","m":"附近沒有5.5停車場/停車位"},{"r":"NTW","d":"藍地","n":"康怡居三期","y":"Y","m":"附近沒有5.5停車場/停車位"},{"r":"NTW","d":"藍地","n":"陶苑","y":"Y","m":"附近沒有5.5停車場/停車位"},{"r":"NTW","d":"藍地","n":"詠柏苑","y":"Y","m":"附近沒有5.5停車場/停車位"},{"r":"NTW","d":"藍地","n":"鴻運花園","y":"Y","m":"附近沒有5.5停車場/停車位"},{"r":"NTW","d":"屯門","n":"富豪山莊","y":"Y","m":"附近沒有5.5停車場/停車位"},{"r":"NTW","d":"掃管笏","n":"龍珠島花園","y":"Y","m":"附近沒有5.5停車場/停車位"},{"r":"NTW","d":"掃管笏","n":"龍珠島別墅","y":"Y","m":"附近沒有5.5停車場/停車位"},{"r":"NTW","d":"掃管笏","n":"龍珠花園","y":"Y","m":"附近沒有5.5停車場/停車位"},{"r":"NTW","d":"掃管笏","n":"東座別墅","y":"Y","m":"附近沒有5.5停車場/停車位"},{"r":"NTW","d":"深井","n":"海韻花園","y":"Y","m":"附近沒有5.5停車場/停車位"},{"r":"NTW","d":"米埔","n":"加州花園","y":"N","m":"有5.5貨車停車場"},{"r":"NTW","d":"米埔","n":"加州豪園","y":"N","m":"有5.5貨車停車場"},{"r":"NTW","d":"米埔","n":"錦繡花園","y":"N","m":"有5.5貨車停車場"},{"r":"NTW","d":"米埔","n":"峰景豪園","y":"N","m":"有5.5貨車停車場"},{"r":"NTW","d":"米埔","n":"翠逸雅園","y":"N","m":"有5.5貨車停車場"},{"r":"NTW","d":"米埔","n":"翠逸豪園","y":"N","m":"有5.5貨車停車場"},{"r":"NTW","d":"米埔","n":"意花園","y":"N","m":"有5.5貨車停車場"},{"r":"NTW","d":"米埔","n":"碧豪園","y":"N","m":"有5.5貨車停車場"},{"r":"NTW","d":"米埔","n":"夏威夷花園","y":"N","m":"有5.5貨車停車場"},{"r":"NTW","d":"米埔","n":"翠巒","y":"N","m":"有5.5貨車停車場"},{"r":"NTW","d":"米埔","n":"御葡萄","y":"N","m":"有5.5貨車停車場"},{"r":"NTW","d":"米埔","n":"葡萄園","y":"N","m":"有5.5貨車停車場"},{"r":"NTW","d":"米埔","n":"攸美山莊","y":"N","m":"有5.5貨車停車場"},{"r":"NTW","d":"米埔","n":"加多利園","y":"N","m":"有5.5貨車停車場"},{"r":"NTW","d":"米埔","n":"怡安苑","y":"N","m":"有5.5貨車停車場"},{"r":"NTW","d":"米埔","n":"華安苑","y":"N","m":"有5.5貨車停車場"},{"r":"NTW","d":"米埔","n":"悅富豪園","y":"N","m":"有5.5貨車停車場"},{"r":"NTW","d":"米埔","n":"海錦花園","y":"N","m":"有5.5貨車停車場"},{"r":"NTW","d":"米埔","n":"明珠花園","y":"N","m":"有5.5貨車停車場"},{"r":"NTW","d":"米埔","n":"海錦豪園","y":"N","m":"有5.5貨車停車場"},{"r":"NTW","d":"米埔","n":"維苑","y":"N","m":"有5.5貨車停車場"},{"r":"NTW","d":"米埔","n":"錦宇花園","y":"N","m":"有5.5貨車停車場"},{"r":"NTW","d":"米埔","n":"御翠園","y":"N","m":"有5.5貨車停車場"},{"r":"NTW","d":"米埔","n":"苜譽","y":"N","m":"有5.5貨車停車場"},{"r":"NTW","d":"錦田","n":"PARK YOHO","y":"N","m":"有5.5貨車停車場"},{"r":"NTW","d":"錦田","n":"朗善邨","y":"N","m":"有5.5貨車停車場"},{"r":"NTW","d":"錦田","n":"四季名園","y":"N","m":"有5.5貨車停車場"},{"r":"NTW","d":"錦田","n":"四季雅園","y":"N","m":"有5.5貨車停車場"},{"r":"NTW","d":"錦田","n":"四季豪園","y":"N","m":"有5.5貨車停車場"},{"r":"NTW","d":"錦田","n":"六本木","y":"N","m":"有5.5貨車停車場"},{"r":"NTW","d":"錦田","n":"爾巒","y":"N","m":"有5.5貨車停車場"},{"r":"NTW","d":"錦田","n":"山水盈","y":"N","m":"有5.5貨車停車場"},{"r":"NTW","d":"錦田","n":"麗豪軒","y":"N","m":"有5.5貨車停車場"},{"r":"NTW","d":"錦田","n":"峻巒","y":"N","m":"有5.5貨車停車場"},{"r":"NTW","d":"元朗","n":"YOHO TOWN","y":"N","m":"有5.5貨車停車場"},{"r":"NTW","d":"元朗","n":"YOHO MIDTOWN","y":"N","m":"有5.5貨車停車場"},{"r":"NTW","d":"元朗","n":"GRAND YOHO","y":"N","m":"有5.5貨車停車場"},{"r":"NTW","d":"元朗","n":"新元朗中心","y":"N","m":"有5.5貨車停車場"},{"r":"NTW","d":"元朗","n":"朗怡居","y":"N","m":"有5.5貨車停車場"},{"r":"NTW","d":"元朗","n":"朗晴居","y":"N","m":"有5.5貨車停車場"},{"r":"NTW","d":"元朗","n":"尚悅","y":"N","m":"有5.5貨車停車場"},{"r":"NTW","d":"元朗","n":"蝶翠峰","y":"N","m":"有5.5貨車停車場"},{"r":"NTW","d":"元朗","n":"雍翠豪園","y":"N","m":"有5.5貨車停車場"},{"r":"NTW","d":"元朗","n":"鳳庭園","y":"N","m":"有5.5貨車停車場"},{"r":"NTW","d":"元朗","n":"均樂新邨","y":"N","m":"有5.5貨車停車場"},{"r":"NTW","d":"元朗","n":"尚豪庭","y":"N","m":"有5.5貨車停車場"},{"r":"NTW","d":"元朗","n":"采葉庭","y":"N","m":"有5.5貨車停車場"},{"r":"NTW","d":"元朗","n":"映御","y":"N","m":"有5.5貨車停車場"},{"r":"NTW","d":"元朗","n":"宏富苑","y":"N","m":"有5.5貨車停車場"},{"r":"NTW","d":"元朗","n":"雨後","y":"N","m":"有5.5貨車停車場"},{"r":"NTW","d":"元朗","n":"錦屏8號","y":"N","m":"有5.5貨車停車場"},{"r":"NTW","d":"元朗","n":"朗晴邨","y":"N","m":"有5.5貨車停車場"},{"r":"NTW","d":"元朗","n":"世宙","y":"N","m":"有5.5貨車停車場"}];
+
+    // Official IKEA prefix/abbreviation aliases
+    const ALIAS_MAP = {
+      "GO": "GODMORGON",
+      "ME": "METOD",
+      "LIL": "LILLANGEN",
+      "ELV": "ELVARLI",
+    };
+    const REVERSE_ALIAS = {
+      "GODMORGON": "GO",
+      "METOD": "ME",
+      "LILLANGEN": "LIL",
+      "ELVARLI": "ELV",
+    };
+
+    function foldSeries(raw) {
+      return String(raw || "")
+        .toUpperCase()
+        .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+        .replace(/Å|Ä/g, "A").replace(/Ö/g, "O")
+        .replace(/[^A-Z0-9?]/g, "");
+    }
+
+    function extractSeriesName(descOrName) {
+      const tok = String(descOrName || "").trim().split(/[\s/]+/)[0] || "";
+      const key = foldSeries(tok);
+      return ALIAS_MAP[key] || key;
+    }
+
+    function normCode(raw) {
+      return String(raw || "").replace(/[^0-9]/g, "").replace(/^0+/, "");
+    }
+
+    function esc(s) {
+      return String(s == null ? "" : s)
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    }
+
+    let toastTimer = null;
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 1900);
+    }
+
+    async function copyText(str) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(str);
+          toast("已複製：" + str);
+          return;
+        }
+      } catch (_e) {}
+      const ta = document.createElement("textarea");
+      ta.value = str; ta.setAttribute("readonly", "");
+      ta.style.cssText = "position:fixed;top:0;left:-9999px;font-size:16px;";
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      try { document.execCommand("copy"); toast("已複製：" + str); } catch (_e) { toast("請長按手動複製"); }
+      document.body.removeChild(ta);
+    }
+
+    // ==================== App State ====================
+    const state = {
+      tab: "series",
+      q: "",
+      selectedSeries: "",
+      spaceCat: "ALL",
+      roomW: "",
+      roomL: "",
+      estRegion: "ALL",
+      estSign: "ALL",
+      fcData: FC_SAMPLE.slice(),
+      fcSourceLabel: `內置樣本 ${FC_SAMPLE.length} 筆`,
+      calc: [],
+    };
+
+    // Restore Free Cap calculator from localStorage
+    try {
+      const savedCalc = JSON.parse(localStorage.getItem("ikea_fc_calc_v1") || "[]");
+      if (Array.isArray(savedCalc)) state.calc = savedCalc;
+    } catch (_e) {}
+    function saveCalc() {
+      try { localStorage.setItem("ikea_fc_calc_v1", JSON.stringify(state.calc)); } catch (_e) {}
+    }
+
+    // ==================== IndexedDB Cache for Full Free Cap Excel ====================
+    const IDB_NAME = "ikea_master_tool_db";
+    const IDB_STORE = "kv";
+    function openIdb() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) return reject(new Error("NO_IDB"));
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = () => req.result.createObjectStore(IDB_STORE);
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+    async function idbGet(key) {
+      try {
+        const db = await openIdb();
+        return await new Promise((res, rej) => {
+          const tx = db.transaction(IDB_STORE, "readonly");
+          const r = tx.objectStore(IDB_STORE).get(key);
+          r.onsuccess = () => res(r.result);
+          r.onerror = () => rej(r.error);
+        });
+      } catch (_e) { return null; }
+    }
+    async function idbSet(key, val) {
+      try {
+        const db = await openIdb();
+        return await new Promise((res, rej) => {
+          const tx = db.transaction(IDB_STORE, "readwrite");
+          const r = tx.objectStore(IDB_STORE).put(val, key);
+          r.onsuccess = () => res(true);
+          r.onerror = () => rej(r.error);
+        });
+      } catch (_e) { return false; }
+    }
+    async function idbDel(key) {
+      try {
+        const db = await openIdb();
+        return await new Promise((res, rej) => {
+          const tx = db.transaction(IDB_STORE, "readwrite");
+          const r = tx.objectStore(IDB_STORE).delete(key);
+          r.onsuccess = () => res(true);
+          r.onerror = () => rej(r.error);
+        });
+      } catch (_e) { return false; }
+    }
+
+    // ==================== Build Series Index ====================
+    function buildSeriesMap() {
+      const map = new Map();
+      const ensure = (s) => {
+        if (!s) return null;
+        if (!map.has(s)) map.set(s, { name: s, space: [], p1: [], fc: [] });
+        return map.get(s);
+      };
+      for (const x of SPACE_DATA) { const g = ensure(extractSeriesName(x.name)); if (g) g.space.push(x); }
+      for (const x of P1_DATA) { const g = ensure(extractSeriesName(x.desc)); if (g) g.p1.push(x); }
+      for (const x of state.fcData.slice(0, 5000)) {
+        const g = ensure(extractSeriesName(x.desc));
+        if (g && g.fc.length < 200) g.fc.push(x);
+      }
+      return map;
+    }
+
+    function queryMatchesText(q, text) {
+      if (!q) return true;
+      const ql = q.toLowerCase();
+      const qf = foldSeries(q);
+      const tl = String(text || "").toLowerCase();
+      const tf = foldSeries(text);
+      if (tl.includes(ql)) return true;
+      if (qf && tf.includes(qf)) return true;
+      // Alias expansion
+      if (ALIAS_MAP[qf] && tf.includes(ALIAS_MAP[qf])) return true;
+      if (REVERSE_ALIAS[qf] && tf.includes(REVERSE_ALIAS[qf])) return true;
+      // Article number match ignoring dots & leading zeros
+      const qn = normCode(q);
+      if (qn.length >= 4 && tl.replace(/[^0-9]/g, "").includes(qn)) return true;
+      return false;
+    }
+
+    // ==================== Render Helpers ====================
+    function renderCalc() {
+      const totalMins = Math.round(state.calc.reduce((a, x) => a + x.t * x.qty, 0) * 10) / 10;
+      const totalQty = state.calc.reduce((a, x) => a + x.qty, 0);
+      const btn = document.getElementById("headerCalcBtn");
+      btn.textContent = `⏱ 工時 ${totalMins} 分鐘${totalQty ? ` (${totalQty})` : ""}`;
+      btn.classList.toggle("has-items", totalQty > 0);
+      document.getElementById("calcTotalVal").textContent = `${totalMins} 分鐘（共 ${totalQty} 件）`;
+
+      const listEl = document.getElementById("calcList");
+      if (!state.calc.length) {
+        listEl.innerHTML = `<div class="hint">尚未加入任何項目，於下方搜尋或點「＋ 拆卸舊傢俬 30 分鐘」即可累計。</div>`;
+        return;
+      }
+      listEl.innerHTML = state.calc.map((x, idx) =>
+        `<div class="calc-row">` +
+          `<div style="flex:1;min-width:0;">` +
+            `<div style="font-weight:800;color:#0f172a;word-break:break-word;">${esc(x.desc)}</div>` +
+            `<div class="sub-line mono">${x.no ? esc(x.no) + " · " : ""}單件 ${x.t} 分鐘 · 小計 <strong>${Math.round(x.t * x.qty * 10) / 10}</strong></div>` +
+          `</div>` +
+          `<div class="qty-ctrl">` +
+            `<button type="button" class="qty-btn" data-cdec="${idx}">−</button>` +
+            `<strong style="min-width:18px;text-align:center;">${x.qty}</strong>` +
+            `<button type="button" class="qty-btn" data-cinc="${idx}">+</button>` +
+            `<button type="button" class="qty-btn" style="border-color:#fca5a5;color:#b91c1c;" data-cdel="${idx}">✕</button>` +
+          `</div>` +
+        `</div>`
+      ).join("");
+      listEl.querySelectorAll("[data-cdec]").forEach((b) => b.onclick = () => {
+        const i = +b.dataset.cdec;
+        if (state.calc[i].qty > 1) state.calc[i].qty--; else state.calc.splice(i, 1);
+        saveCalc(); renderCalc();
+      });
+      listEl.querySelectorAll("[data-cinc]").forEach((b) => b.onclick = () => {
+        const i = +b.dataset.cinc; state.calc[i].qty++; saveCalc(); renderCalc();
+      });
+      listEl.querySelectorAll("[data-cdel]").forEach((b) => b.onclick = () => {
+        state.calc.splice(+b.dataset.cdel, 1); saveCalc(); renderCalc();
+      });
+    }
+
+    function addToCalc(item) {
+      const ex = state.calc.find((x) => x.no === item.no && x.desc === item.desc);
+      if (ex) ex.qty++;
+      else state.calc.push({ no: item.no || "", desc: item.desc, t: Number(item.t) || 0, qty: 1 });
+      saveCalc();
+      renderCalc();
+      toast(`已加入：${item.desc.slice(0, 18)} (+${item.t}分)`);
+    }
+
+    function renderSeries() {
+      const map = buildSeriesMap();
+      const q = state.q.trim();
+      let keys = Array.from(map.keys()).sort((a, b) => a.localeCompare(b));
+      if (q) {
+        keys = keys.filter((k) => {
+          const g = map.get(k);
+          if (queryMatchesText(q, k)) return true;
+          if (g.space.some((x) => queryMatchesText(q, x.name) || queryMatchesText(q, x.note))) return true;
+          if (g.p1.some((x) => queryMatchesText(q, x.no) || queryMatchesText(q, x.desc))) return true;
+          if (g.fc.some((x) => queryMatchesText(q, x.no) || queryMatchesText(q, x.desc))) return true;
+          return false;
+        });
+      }
+      document.getElementById("seriesCountTag").textContent = `${keys.length} 個系列`;
+      if (state.selectedSeries && !keys.includes(state.selectedSeries)) state.selectedSeries = "";
+      const activeKey = state.selectedSeries || (q && keys.length ? keys[0] : "");
+
+      document.getElementById("seriesChips").innerHTML = keys.length
+        ? keys.slice(0, 120).map((k) => {
+            const g = map.get(k);
+            const tot = g.space.length + g.p1.length + g.fc.length;
+            const alias = REVERSE_ALIAS[k] ? ` (${REVERSE_ALIAS[k]})` : "";
+            return `<button type="button" class="series-chip${k === activeKey ? " active" : ""}" data-skey="${esc(k)}">${esc(k + alias)} <span class="cnt">${tot}</span></button>`;
+          }).join("")
+        : `<div class="empty-msg">搵唔到相關 IKEA 系列。</div>`;
+
+      document.querySelectorAll("[data-skey]").forEach((b) => {
+        b.onclick = () => { state.selectedSeries = b.dataset.skey; renderSeries(); };
+      });
+
+      const detailEl = document.getElementById("seriesDetail");
+      if (!activeKey || !map.has(activeKey)) {
+        detailEl.innerHTML = keys.length ? `<div class="panel"><div class="empty-msg">👆 點擊上方任何系列名稱，即可同時查看「安裝空間 + 必須 P1 + Free Cap 工時」。</div></div>` : "";
+        return;
+      }
+      const g = map.get(activeKey);
+      const alias = REVERSE_ALIAS[activeKey] ? `（簡寫：${REVERSE_ALIAS[activeKey]}）` : "";
+      let html = `<div class="panel"><div class="panel-title"><span>📌 ${esc(activeKey)}${alias}</span>` +
+        `<div style="display:flex;gap:5px;flex-wrap:wrap;">` +
+        (g.space.length ? `<span class="badge b-blue">空間 ${g.space.length}</span>` : "") +
+        (g.p1.length ? `<span class="badge b-red">P1 ${g.p1.length}</span>` : "") +
+        (g.fc.length ? `<span class="badge b-amber">工時 ${g.fc.length}</span>` : "") +
+        `</div></div>`;
+
+      if (g.space.length) {
+        html += `<div style="font-weight:800;font-size:13px;color:var(--blue);margin:8px 0 6px;">📐 安裝空間</div><div class="cards-grid">` +
+          g.space.map((x) =>
+            `<div class="item-card"><div class="item-card-top"><div class="item-title">${esc(x.name)}</div><span class="badge b-blue">${esc(x.cat)}</span></div>` +
+            `<div class="space-val">${esc(x.space)}</div>` +
+            `<div class="sub-line">產品尺寸：${esc(x.size)}${x.note ? " · " + esc(x.note) : ""}</div></div>`
+          ).join("") + `</div>`;
+      }
+      if (g.p1.length) {
+        html += `<div style="font-weight:800;font-size:13px;color:var(--red);margin:12px 0 4px;">⚠️ 必須 P1 上牆貨號</div><div style="border:1px solid #fecaca;border-radius:10px;overflow:hidden;">` +
+          g.p1.slice(0, 60).map((x) =>
+            `<div class="list-row"><div class="list-main"><div class="mono" style="font-weight:800;color:#b91c1c;">${esc(x.no)}</div><div class="sub-line">${esc(x.desc)}</div></div>` +
+            `<button type="button" class="btn btn-outline btn-sm" data-copy="${esc(x.no)}">複製</button></div>`
+          ).join("") + `</div>`;
+      }
+      if (g.fc.length) {
+        html += `<div style="font-weight:800;font-size:13px;color:#92400e;margin:12px 0 4px;">⏱ Free Cap 安裝工時</div><div style="border:1px solid #fde68a;border-radius:10px;overflow:hidden;">` +
+          g.fc.slice(0, 40).map((x) =>
+            `<div class="list-row"><div class="list-main"><div style="font-weight:700;font-size:13px;">${esc(x.desc)}</div><div class="sub-line mono">${esc(x.no)}</div></div>` +
+            `<div class="list-actions"><span class="time-pill">${x.t}分</span><button type="button" class="btn btn-yellow btn-sm" data-addfc="${esc(x.no)}">＋加入</button></div></div>`
+          ).join("") + `</div>`;
+      }
+      html += `</div>`;
+      detailEl.innerHTML = html;
+      detailEl.querySelectorAll("[data-copy]").forEach((b) => b.onclick = () => copyText(b.dataset.copy));
+      detailEl.querySelectorAll("[data-addfc]").forEach((b) => b.onclick = () => {
+        const found = state.fcData.find((z) => z.no === b.dataset.addfc);
+        if (found) addToCalc(found);
+      });
+    }
+
+    function renderSpace() {
+      const q = state.q.trim();
+      const rw = parseFloat(state.roomW);
+      const rl = parseFloat(state.roomL);
+      const checkRoom = Number.isFinite(rw) && rw > 0 && Number.isFinite(rl) && rl > 0;
+
+      const list = SPACE_DATA.filter((x) => {
+        if (state.spaceCat !== "ALL" && x.cat !== state.spaceCat) return false;
+        return queryMatchesText(q, `${x.name} ${x.cat} ${x.note} ${x.space} ${x.size}`);
+      });
+      document.getElementById("spaceMatchTag").textContent = `${list.length} 款`;
+
+      document.getElementById("spaceResults").innerHTML = list.length
+        ? list.map((x) => {
+            let cls = "", fitBadge = "";
+            if (checkRoom) {
+              const ok = (rw >= x.rw && rl >= x.rl) || (rw >= x.rl && rl >= x.rw);
+              cls = ok ? " fit-ok" : " fit-no";
+              fitBadge = ok
+                ? `<span class="badge b-green">✅ 夠位裝</span>`
+                : `<span class="badge b-red">❌ 唔夠位</span>`;
+            }
+            return `<div class="item-card${cls}">` +
+              `<div class="item-card-top"><div class="item-title">${esc(x.name)}</div><div style="display:flex;gap:4px;">${fitBadge}<span class="badge b-blue">${esc(x.cat)}</span></div></div>` +
+              `<div class="space-val">${esc(x.space)}</div>` +
+              `<div class="sub-line">產品尺寸：${esc(x.size)}</div>` +
+              (x.note ? `<div class="sub-line" style="font-weight:700;color:#475569;">類別：${esc(x.note)}</div>` : "") +
+            `</div>`;
+          }).join("")
+        : `<div class="empty-msg">搵唔到符合條件嘅衣櫃或床架。</div>`;
+    }
+
+    function renderP1() {
+      const q = state.q.trim();
+      const list = P1_DATA.filter((x) => queryMatchesText(q, `${x.no} ${x.desc}`));
+      document.getElementById("p1MatchTag").textContent = `${list.length} 款`;
+
+      const vEl = document.getElementById("p1Verdict");
+      const qDigits = q.replace(/[^0-9]/g, "");
+      if (qDigits.length >= 6) {
+        const exact = P1_DATA.filter((x) => normCode(x.no) === normCode(qDigits));
+        if (exact.length) {
+          vEl.className = "verdict-banner show hit";
+          vEl.textContent = `⚠️ 必須 P1 上牆！命中貨號 ${exact[0].no}（${exact[0].desc}）`;
+        } else {
+          vEl.className = "verdict-banner show miss";
+          vEl.textContent = `✅ 暫未列入必須 P1 清單（查詢：${qDigits}，請留意原表 2023/12/08 更新後新貨）。`;
+        }
+      } else {
+        vEl.className = "verdict-banner";
+      }
+
+      document.getElementById("p1Results").innerHTML = list.length
+        ? list.slice(0, 150).map((x) =>
+            `<div class="list-row" style="border-left:4px solid #dc2626;margin-bottom:4px;background:#fff;border-radius:8px;border:1px solid #fecaca;border-left-width:4px;">` +
+              `<div class="list-main"><div class="mono" style="font-weight:900;color:#b91c1c;font-size:14px;">${esc(x.no)}</div><div class="sub-line">${esc(x.desc)}</div></div>` +
+              `<button type="button" class="btn btn-outline btn-sm" data-copy="${esc(x.no)}">複製</button>` +
+            `</div>`
+          ).join("") + (list.length > 150 ? `<div class="hint" style="text-align:center;">僅顯示首 150 筆，請輸入更精確貨號或系列名。</div>` : "")
+        : `<div class="empty-msg">搵唔到相符嘅 P1 貨品。</div>`;
+
+      document.getElementById("p1Results").querySelectorAll("[data-copy]").forEach((b) => b.onclick = () => copyText(b.dataset.copy));
+    }
+
+    function renderFreeCap() {
+      document.getElementById("fcSourceTag").textContent = state.fcSourceLabel;
+      const q = state.q.trim();
+      const hits = [];
+      for (const x of state.fcData) {
+        if (queryMatchesText(q, `${x.no} ${x.desc}`)) {
+          hits.push(x);
+          if (hits.length >= 120) break;
+        }
+      }
+      document.getElementById("fcResults").innerHTML = hits.length
+        ? hits.map((x, idx) =>
+            `<div class="list-row">` +
+              `<div class="list-main"><div style="font-weight:800;font-size:13px;word-break:break-word;">${esc(x.desc)}</div><div class="sub-line mono">${esc(x.no)}</div></div>` +
+              `<div class="list-actions"><span class="time-pill">${x.t} 分</span><button type="button" class="btn btn-yellow btn-sm" data-fci="${idx}">＋加入</button></div>` +
+            `</div>`
+          ).join("")
+        : `<div class="empty-msg">暫無匹配結果（如貨品唔喺 136 行樣本內，請點擊上方匯入完整 Free cap Excel）。</div>`;
+
+      document.getElementById("fcResults").querySelectorAll("[data-fci]").forEach((b) => {
+        b.onclick = () => addToCalc(hits[+b.dataset.fci]);
+      });
+    }
+
+    function renderEstates() {
+      const q = state.q.trim();
+      const list = ESTATE_DATA.filter((x) => {
+        if (state.estRegion !== "ALL" && x.r !== state.estRegion) return false;
+        if (state.estSign !== "ALL" && x.y !== state.estSign) return false;
+        return queryMatchesText(q, `${x.r} ${x.d} ${x.n} ${x.m}`);
+      });
+      document.getElementById("estateMatchTag").textContent = `${list.length} 個屋苑`;
+      const regName = { HKI: "港島", KLN: "九龍", NTE: "新界東", NTW: "新界西" };
+
+      document.getElementById("estateResults").innerHTML = list.length
+        ? list.map((x) =>
+            `<div class="list-row">` +
+              `<div class="list-main">` +
+                `<div style="font-weight:800;font-size:14px;">${esc(x.n)}</div>` +
+                `<div class="sub-line">${esc(regName[x.r] || x.r)} · ${esc(x.d)} — ${esc(x.m)}</div>` +
+              `</div>` +
+              `<span class="badge ${x.y === "Y" ? "b-green" : "b-grey"}">${x.y === "Y" ? "✅ 可加簽" : "不可加簽"}</span>` +
+            `</div>`
+          ).join("")
+        : `<div class="empty-msg">內置資料搵唔到相符屋苑（完整新界東／西請點「棄置與準則」→「香港屋苑完整資料」原表查詢）。</div>`;
+    }
+
+    function renderActive() {
+      if (state.tab === "series") renderSeries();
+      else if (state.tab === "space") renderSpace();
+      else if (state.tab === "p1") renderP1();
+      else if (state.tab === "freecap") renderFreeCap();
+      else if (state.tab === "estates") renderEstates();
+    }
+
+    // ==================== Minimal XLSX / CSV Reader for Free Cap Import ====================
+    function colRefToIdx(ref) {
+      let c = 0;
+      for (let i = 0; i < ref.length; i++) {
+        const ch = ref.charCodeAt(i);
+        if (ch >= 65 && ch <= 90) c = c * 26 + (ch - 64);
+        else if (ch >= 97 && ch <= 122) c = c * 26 + (ch - 96);
+        else break;
+      }
+      return c - 1;
+    }
+    async function readStreamBytes(s) {
+      const r = s.getReader(), chunks = []; let tot = 0;
+      while (true) { const { done, value } = await r.read(); if (done) break; chunks.push(value); tot += value.length; }
+      const out = new Uint8Array(tot); let o = 0; for (const c of chunks) { out.set(c, o); o += c.length; } return out;
+    }
+    function parseCsvRows(text) {
+      const lines = text.split(/\r?\n/);
+      const out = [];
+      for (const line of lines) {
+        if (!line.trim()) continue;
+        const cells = []; let cur = "", inQ = false;
+        for (let i = 0; i < line.length; i++) {
+          const ch = line[i];
+          if (ch === '"') { if (inQ && line[i+1] === '"') { cur += '"'; i++; } else inQ = !inQ; }
+          else if (ch === ',' && !inQ) { cells.push(cur.trim()); cur = ""; }
+          else cur += ch;
+        }
+        cells.push(cur.trim());
+        out.push(cells);
+      }
+      return out;
+    }
+    async function parseFreeCapFile(file) {
+      const name = file.name.toLowerCase();
+      if (name.endsWith(".csv")) {
+        return rowsToFreeCap(parseCsvRows(await file.text()));
+      }
+      // Try native ZIP + DecompressionStream for .xlsx
+      const ab = await file.arrayBuffer();
+      try {
+        if (typeof DecompressionStream === "undefined") throw new Error("NO_DS");
+        const bytes = new Uint8Array(ab), view = new DataView(ab), dec = new TextDecoder("utf-8");
+        let eocd = -1;
+        for (let i = bytes.length - 22; i >= Math.max(0, bytes.length - 65557); i--) {
+          if (view.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+        }
+        if (eocd < 0) throw new Error("BAD_ZIP");
+        const cnt = view.getUint16(eocd + 10, true), cdOff = view.getUint32(eocd + 16, true);
+        const entries = new Map(); let pos = cdOff;
+        for (let i = 0; i < cnt; i++) {
+          const m = view.getUint16(pos + 10, true), cs = view.getUint32(pos + 20, true);
+          const nl = view.getUint16(pos + 28, true), xl = view.getUint16(pos + 30, true), cl = view.getUint16(pos + 32, true);
+          const lo = view.getUint32(pos + 42, true);
+          entries.set(dec.decode(bytes.subarray(pos + 46, pos + 46 + nl)).replace(/\\/g, "/"), { m, cs, lo });
+          pos += 46 + nl + xl + cl;
+        }
+        const readEntry = async (p) => {
+          const e = entries.get(p); if (!e) return null;
+          const st = e.lo + 30 + view.getUint16(e.lo + 26, true) + view.getUint16(e.lo + 28, true);
+          const sl = bytes.subarray(st, st + e.cs);
+          if (e.m === 0) return dec.decode(sl);
+          if (e.m === 8) return dec.decode(await readStreamBytes(new Blob([sl]).stream().pipeThrough(new DecompressionStream("deflate-raw"))));
+          throw new Error("UNSUP_ZIP");
+        };
+        const dp = new DOMParser();
+        const ss = [];
+        const ssXml = await readEntry("xl/sharedStrings.xml");
+        if (ssXml) {
+          const doc = dp.parseFromString(ssXml, "application/xml");
+          for (const si of doc.getElementsByTagName("si")) {
+            let txt = "";
+            for (const t of si.getElementsByTagName("t")) txt += t.textContent || "";
+            ss.push(txt);
+          }
+        }
+        const wbXml = await readEntry("xl/workbook.xml");
+        const relsXml = await readEntry("xl/_rels/workbook.xml.rels");
+        const wbDoc = dp.parseFromString(wbXml, "application/xml");
+        const relDoc = dp.parseFromString(relsXml, "application/xml");
+        const relMap = new Map();
+        for (const el of relDoc.getElementsByTagName("Relationship")) relMap.set(el.getAttribute("Id"), "xl/" + el.getAttribute("Target").replace(/^\/?xl\//, "").replace(/^\/+/, ""));
+        let bestRows = [];
+        for (const sh of wbDoc.getElementsByTagName("sheet")) {
+          const rid = sh.getAttribute("r:id") || sh.getAttributeNS("http://schemas.openxmlformats.org/officeDocument/2006/relationships", "id");
+          const path = relMap.get(rid);
+          const xml = await readEntry(path);
+          if (!xml) continue;
+          const doc = dp.parseFromString(xml, "application/xml");
+          const rows = [];
+          for (const rEl of doc.getElementsByTagName("row")) {
+            const arr = []; let next = 0;
+            for (const cEl of rEl.children) {
+              if (cEl.localName !== "c") continue;
+              const ref = cEl.getAttribute("r") || "";
+              const idx = ref ? colRefToIdx(ref) : next; next = idx + 1;
+              const t = cEl.getAttribute("t") || "";
+              const vEl = cEl.getElementsByTagName("v")[0];
+              if (t === "s" && vEl) arr[idx] = ss[+vEl.textContent] || "";
+              else if (t === "inlineStr") arr[idx] = cEl.textContent || "";
+              else if (vEl) arr[idx] = vEl.textContent || "";
+            }
+            rows.push(arr);
+          }
+          if (rows.length > bestRows.length) bestRows = rows;
+        }
+        return rowsToFreeCap(bestRows);
+      } catch (_err) {
+        // CDN SheetJS fallback for legacy .xls or older browsers
+        await new Promise((res, rej) => {
+          if (window.XLSX) return res();
+          const sc = document.createElement("script");
+          sc.src = "https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js";
+          sc.onload = res; sc.onerror = () => rej(new Error("需要連網一次以讀取此檔案格式"));
+          document.head.appendChild(sc);
+        });
+        const wb = window.XLSX.read(new Uint8Array(ab), { type: "array", raw: true });
+        let best = [];
+        for (const sn of wb.SheetNames) {
+          const rs = window.XLSX.utils.sheet_to_json(wb.Sheets[sn], { header: 1, raw: true, defval: "" });
+          if (rs.length > best.length) best = rs;
+        }
+        return rowsToFreeCap(best);
+      }
+    }
+
+    function rowsToFreeCap(rows) {
+      if (!rows || !rows.length) return [];
+      let noCol = -1, descCol = -1, timeCol = -1, startIdx = 0;
+      for (let i = 0; i < Math.min(rows.length, 10); i++) {
+        const r = rows[i] || [];
+        for (let c = 0; c < r.length; c++) {
+          const h = String(r[c] || "").trim().toLowerCase();
+          if (h === "no." || h === "no" || h.includes("貨品編號") || h === "item no") noCol = c;
+          if (h.includes("description") || h.includes("名稱")) descCol = c;
+          if (h === "time" || h.includes("free cap") || h.includes("安裝時間")) timeCol = c;
+        }
+        if (noCol >= 0 && descCol >= 0 && timeCol >= 0) { startIdx = i + 1; break; }
+      }
+      if (noCol < 0 || descCol < 0 || timeCol < 0) { noCol = 1; descCol = 2; timeCol = 3; startIdx = 1; }
+      const out = [];
+      for (let i = startIdx; i < rows.length; i++) {
+        const r = rows[i] || [];
+        const rawNo = String(r[noCol] ?? "").replace(/[^0-9]/g, "");
+        const desc = String(r[descCol] ?? "").trim();
+        const t = parseFloat(String(r[timeCol] ?? "").trim());
+        if (!rawNo && !desc) continue;
+        if (!Number.isFinite(t)) continue;
+        out.push({ no: rawNo ? rawNo.padStart(8, "0") : "", desc, t });
+      }
+      return out;
+    }
+
+    // ==================== Event Bindings ====================
+    const searchEl = document.getElementById("globalSearch");
+    const clearBtn = document.getElementById("clearSearchBtn");
+    searchEl.addEventListener("input", () => {
+      state.q = searchEl.value;
+      clearBtn.classList.toggle("show", Boolean(state.q));
+      renderActive();
+    });
+    clearBtn.addEventListener("click", () => {
+      searchEl.value = "";
+      state.q = "";
+      clearBtn.classList.remove("show");
+      renderActive();
+      searchEl.focus();
+    });
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const tab = btn.dataset.tab;
+        state.tab = tab;
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        document.querySelectorAll(".pane").forEach((p) => p.classList.toggle("active", p.id === "pane-" + tab));
+        renderActive();
+      });
+    });
+
+    document.getElementById("headerCalcBtn").addEventListener("click", () => {
+      document.querySelector('.tab-btn[data-tab="freecap"]').click();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    document.getElementById("spaceCatChips").querySelectorAll(".chip").forEach((c) => {
+      c.onclick = () => {
+        state.spaceCat = c.dataset.scat;
+        document.querySelectorAll("#spaceCatChips .chip").forEach((x) => x.classList.toggle("active", x === c));
+        renderSpace();
+      };
+    });
+    document.getElementById("roomW").addEventListener("input", (e) => { state.roomW = e.target.value; renderSpace(); });
+    document.getElementById("roomL").addEventListener("input", (e) => { state.roomL = e.target.value; renderSpace(); });
+    document.getElementById("roomClearBtn").addEventListener("click", () => {
+      state.roomW = ""; state.roomL = "";
+      document.getElementById("roomW").value = "";
+      document.getElementById("roomL").value = "";
+      renderSpace();
+    });
+
+    document.getElementById("estRegionChips").querySelectorAll(".chip").forEach((c) => {
+      c.onclick = () => {
+        state.estRegion = c.dataset.er;
+        document.querySelectorAll("#estRegionChips .chip").forEach((x) => x.classList.toggle("active", x === c));
+        renderEstates();
+      };
+    });
+    document.getElementById("estSignChips").querySelectorAll(".chip").forEach((c) => {
+      c.onclick = () => {
+        state.estSign = c.dataset.ey;
+        document.querySelectorAll("#estSignChips .chip").forEach((x) => x.classList.toggle("active", x === c));
+        renderEstates();
+      };
+    });
+
+    document.getElementById("addDismBtn").onclick = () => addToCalc({ no: "", desc: "拆卸舊傢俬（固定標準）", t: 30 });
+    document.getElementById("calcClearBtn").onclick = () => { state.calc = []; saveCalc(); renderCalc(); toast("已清空工時清單"); };
+
+    document.getElementById("fcImportBtn").onclick = () => document.getElementById("fcImportInput").click();
+    document.getElementById("fcImportInput").addEventListener("change", async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      toast("正在匯入 Free Cap 檔案…");
+      try {
+        const rows = await parseFreeCapFile(file);
+        if (!rows.length) throw new Error("搵唔到有效貨品與時間欄位");
+        state.fcData = rows;
+        state.fcSourceLabel = `已快取 ${rows.length.toLocaleString()} 筆（${file.name}）`;
+        await idbSet("freecap_cache", { name: file.name, rows });
+        document.getElementById("fcResetDbBtn").classList.remove("hidden");
+        renderFreeCap();
+        toast(`成功匯入並快取 ${rows.length.toLocaleString()} 筆！`);
+      } catch (err) {
+        toast("匯入失敗：" + (err.message || err));
+      }
+      e.target.value = "";
+    });
+
+    document.getElementById("fcResetDbBtn").onclick = async () => {
+      await idbDel("freecap_cache");
+      state.fcData = FC_SAMPLE.slice();
+      state.fcSourceLabel = `內置樣本 ${FC_SAMPLE.length} 筆`;
+      document.getElementById("fcResetDbBtn").classList.add("hidden");
+      renderFreeCap();
+      toast("已還原為內置 136 筆樣本");
+    };
+
+    // Initialize: restore IndexedDB Free Cap cache if present
+    (async () => {
+      renderCalc();
+      renderSeries();
+      const cached = await idbGet("freecap_cache");
+      if (cached && Array.isArray(cached.rows) && cached.rows.length) {
+        state.fcData = cached.rows;
+        state.fcSourceLabel = `已快取 ${cached.rows.length.toLocaleString()} 筆（${cached.name || "本機"}）`;
+        document.getElementById("fcResetDbBtn").classList.remove("hidden");
+        if (state.tab === "freecap") renderFreeCap();
+      }
+    })();
+  })();
+  </script>
+</body>
+</html>
