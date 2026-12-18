@@ -10,7 +10,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#0f2c4c" />
   <link rel="apple-touch-icon" href="IMG_1523.jpeg" />
-  <title>MoMo Tools (v12.25 補丁)</title>
+  <title>MoMo Tools (v12.30 補丁)</title>
   <style>
     :root {
       --navy: #0f2c4c;
@@ -1430,24 +1430,27 @@
     }
 
     .svc-state-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 5px;
+      align-items: stretch;
       margin-bottom: 10px;
     }
     .svc-state-chip {
       display: inline-flex;
       align-items: center;
-      min-height: 32px;
-      padding: 3px 9px;
+      justify-content: center;
+      min-height: 30px;
+      padding: 3px 5px;
       border-radius: 8px;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
       background: #f1f5f9;
       color: #475569;
       border: 1px solid #cbd5e1;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .svc-state-chip.wm.is-yes { background: #fef3c7; color: #92400e; border-color: #fcd34d; font-weight: 800; }
     .svc-state-chip.la.is-yes { background: #e0f2fe; color: #0369a1; border-color: #7dd3fc; font-weight: 800; }
@@ -1464,10 +1467,7 @@
     .m-item-no { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #475569; font-size: 12px; font-weight: 600; }
     .m-item-stat { white-space: nowrap; font-weight: 700; color: #1e3a8a; font-size: 12.5px; text-align: right; line-height: 1.35; }
     .m-rem { margin-top: 7px; font-size: 12.5px; color: #334155; background: rgba(15, 23, 42, 0.045); padding: 7px 9px; border-radius: 8px; word-break: break-word; white-space: pre-wrap; }
-
-    .legend-note { margin-top: 10px; font-size: 12px; color: #475569; line-height: 1.5; padding: 4px 2px; }
-
-    /* Sticky bottom bar on iPhone */
+/* Sticky bottom bar on iPhone */
     .sticky-bar {
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 90;
       background: rgba(255, 255, 255, 0.96);
@@ -2443,8 +2443,7 @@
     }
 
     .hidden { display: none !important; }
-    .footer-hint { text-align: center; font-size: 12px; color: #64748b; margin: 12px 0 6px; }
-  </style>
+</style>
 </head>
 <body>
   <noscript>
@@ -2457,7 +2456,7 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <h1>MoMo Tools (v12.25 補丁)</h1>
+        <h1>MoMo Tools (v12.30 補丁)</h1>
         <p>@排單路線優化 → 電話已打變灰防重覆 → 錄音轉約客時間（12:00-12:30）→ SR/ASA 免點貨 → 上貨／落貨 → 拖動排序</p>
       </div>
       <div class="badges-row">
@@ -2570,12 +2569,7 @@
             🔄 拖動單後自動按最快捷路線調整後續站點
           </label>
         </div>
-        <div id="routeEtaStrip" class="route-eta-strip">
-          <span class="eta-pill">⏱ 總需時：<span id="routeEtaVal" class="eta-val">計算中…</span></span>
-          <span id="routeEtaSub" class="eta-sub hidden"></span>
-          <span id="routeEtaCompare" class="eta-compare hidden"></span>
-          <span class="eta-gmaps-note hidden"></span>
-        </div>
+
         <div id="gpsFirstBox" class="gps-first-box">
           <div class="gps-first-main">
             <span>📍 當前定位去 #1 路程需時：<span id="gpsFirstEtaVal" class="gps-first-badge is-idle">待定位</span></span>
@@ -2627,11 +2621,8 @@
         </div>
         <div id="mobileCards" class="mobile-cards"></div>
       </div>
-      <div id="legendNote" class="legend-note"></div>
-    </section>
-
-    <p class="footer-hint">葵涌 ATL Block A 出發 → 按送貨時段及路網自動 @排單 → 上水清河邨收工；全部讀寫與排序均於本機離線完成。</p>
-  </main>
+</section>
+</main>
 
   <!-- Floating Quick-Jump Buttons: ⬆️ Back to #1, ⬇️ Jump to Completed Section -->
   <div id="quickJumpDock" class="quick-jump-dock hidden" aria-label="快速跳轉按鈕">
@@ -7010,23 +7001,25 @@
       const curEta = estimateFullRouteMetrics(etaStops);
       const autoEta = estimateFullRouteMetrics(getOrderedStops(base, base.autoKeys));
       const fastEta = estimateFullRouteMetrics(getOrderedStops(base, base.fastestKeys));
-      el.routeEtaVal.textContent = formatDurationZh(curEta.totalMins);
-      el.routeEtaSub.textContent = `約 ${curEta.totalKm} 公里（共 ${etaStops.length} 站，ATL → 清河邨）`;
+      if (el.routeEtaVal) el.routeEtaVal.textContent = formatDurationZh(curEta.totalMins);
+      if (el.routeEtaSub) el.routeEtaSub.textContent = `約 ${curEta.totalKm} 公里（共 ${etaStops.length} 站，ATL → 清河邨）`;
       const diffFromAuto = curEta.totalMins - autoEta.totalMins;
-      if (state.orderMode === "fastest" && diffFromAuto < 0) {
-        el.routeEtaCompare.textContent = `比跟時段快 ${Math.abs(diffFromAuto)} 分鐘`;
-        el.routeEtaCompare.className = "eta-compare";
-        el.routeEtaCompare.classList.remove("hidden");
-      } else if (state.orderMode === "auto" && fastEta.totalMins < curEta.totalMins) {
-        el.routeEtaCompare.textContent = `若不限時段可省約 ${curEta.totalMins - fastEta.totalMins} 分鐘`;
-        el.routeEtaCompare.className = "eta-compare longer";
-        el.routeEtaCompare.classList.remove("hidden");
-      } else if (diffFromAuto !== 0 && state.orderMode === "custom") {
-        el.routeEtaCompare.textContent = diffFromAuto < 0 ? `比跟時段快 ${Math.abs(diffFromAuto)} 分鐘` : `比跟時段多 ${diffFromAuto} 分鐘`;
-        el.routeEtaCompare.className = diffFromAuto < 0 ? "eta-compare" : "eta-compare longer";
-        el.routeEtaCompare.classList.remove("hidden");
-      } else {
-        el.routeEtaCompare.classList.add("hidden");
+      if (el.routeEtaCompare) {
+        if (state.orderMode === "fastest" && diffFromAuto < 0) {
+          el.routeEtaCompare.textContent = `比跟時段快 ${Math.abs(diffFromAuto)} 分鐘`;
+          el.routeEtaCompare.className = "eta-compare";
+          el.routeEtaCompare.classList.remove("hidden");
+        } else if (state.orderMode === "auto" && fastEta.totalMins < curEta.totalMins) {
+          el.routeEtaCompare.textContent = `若不限時段可省約 ${curEta.totalMins - fastEta.totalMins} 分鐘`;
+          el.routeEtaCompare.className = "eta-compare longer";
+          el.routeEtaCompare.classList.remove("hidden");
+        } else if (diffFromAuto !== 0 && state.orderMode === "custom") {
+          el.routeEtaCompare.textContent = diffFromAuto < 0 ? `比跟時段快 ${Math.abs(diffFromAuto)} 分鐘` : `比跟時段多 ${diffFromAuto} 分鐘`;
+          el.routeEtaCompare.className = diffFromAuto < 0 ? "eta-compare" : "eta-compare longer";
+          el.routeEtaCompare.classList.remove("hidden");
+        } else {
+          el.routeEtaCompare.classList.add("hidden");
+        }
       }
 
 
@@ -7367,9 +7360,10 @@
                 (stop.mapUrl ? `<a class="pin-btn" href="${htmlEsc(stop.mapUrl)}" aria-label="${htmlEsc(stop.geo.label)}"${disAttr}>${MAP_ICON_HTML}</a>` : "") +
                 `<button type="button" class="ikea-tool-btn" data-open-ikea-tool="1" title="開啟 IKEA 師傅速查工具" aria-label="開啟 IKEA 師傅速查工具"${disAttr}>🧸</button>` +
                 `<button type="button" class="hl-pill-btn unload${stop.items.filter(x => state.unloadedSet.has(x.itemKey)).length === stop.items.length ? " all-done" : ""}" data-stop-unloadall="${htmlEsc(stop.key)}"${disAttr}>落貨 ${stop.items.filter(x => state.unloadedSet.has(x.itemKey)).length}/${stop.items.length}</button>` +
-                dispBadge +
               `</div>` +
               `<div class="svc-state-grid">` +
+                `<span class="svc-state-chip disp${stop.hasDispDism ? " is-yes" : ""}" style="${stop.hasDispDism ? "background:#fee2e2;color:#b91c1c;border-color:#fca5a5;font-weight:800;" : ""}">${stop.hasDispDism ? "⚠ " + htmlEsc(stop.dispText.replace("
+", " ")) : "無棄置/拆卸"}</span>` +
                 `<span class="svc-state-chip wm${stop.hasWM ? " is-yes" : ""}">${stop.hasWM ? "⚠ 有 WM" : "無WM"}</span>` +
                 `<span class="svc-state-chip la${stop.hasLA ? " is-yes" : ""}">${stop.hasLA ? "⚠ 有 LA" : "無LA"}</span>` +
                 `<span class="svc-state-chip phd${stop.hasPHD ? " is-yes" : ""}">${stop.hasPHD ? "⚠ 有 PHD" : "無PHD"}</span>` +
@@ -7584,9 +7578,7 @@
           renderResultPanel();
         });
       });
-
-      el.legendNote.textContent = base.legendText;
-      applyViewMode();
+applyViewMode();
       if (state.focusStopKey) renderFocusModal();
       if (state.stockModalOpen) renderStockModal();
     }
@@ -7711,10 +7703,11 @@
               (stop.mapUrl ? `<a class="pin-btn" href="${htmlEsc(stop.mapUrl)}" aria-label="${htmlEsc(stop.geo.label)}"${disAttr}>${MAP_ICON_HTML}</a>` : "") +
               `<button type="button" class="ikea-tool-btn" data-open-ikea-tool="1" title="開啟 IKEA 師傅速查工具" aria-label="開啟 IKEA 師傅速查工具"${disAttr}>🧸</button>` +
               `<button type="button" class="m-pill-btn" id="focusCopyBtn"${disAttr}>複製</button>` +
-              dispBadge +
             `</div>` +
             `<div class="svc-state-grid" style="margin-top:8px;margin-bottom:0;">` +
-              `<span class="svc-state-chip wm${stop.hasWM ? " is-yes" : ""}">${stop.hasWM ? "⚠ 有 WM" : "無WM"}</span>` +
+              `<span class="svc-state-chip disp${stop.hasDispDism ? " is-yes" : ""}" style="${stop.hasDispDism ? "background:#fee2e2;color:#b91c1c;border-color:#fca5a5;font-weight:800;" : ""}">${stop.hasDispDism ? "⚠ " + htmlEsc(stop.dispText.replace("
+", " ")) : "無棄置/拆卸"}</span>` +
+                `<span class="svc-state-chip wm${stop.hasWM ? " is-yes" : ""}">${stop.hasWM ? "⚠ 有 WM" : "無WM"}</span>` +
               `<span class="svc-state-chip la${stop.hasLA ? " is-yes" : ""}">${stop.hasLA ? "⚠ 有 LA" : "無LA"}</span>` +
               `<span class="svc-state-chip phd${stop.hasPHD ? " is-yes" : ""}">${stop.hasPHD ? "⚠ 有 PHD" : "無PHD"}</span>` +
             `</div>` +
