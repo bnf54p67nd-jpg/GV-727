@@ -10,7 +10,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#0f2c4c" />
   <link rel="apple-touch-icon" href="IMG_1523.jpeg" />
-  <title>MoMo Tools (v12.21 補丁)</title>
+  <title>MoMo Tools (v12.25 補丁)</title>
   <style>
     :root {
       --navy: #0f2c4c;
@@ -1062,6 +1062,53 @@
     .kpi.svc-phd { background: #faf5ff; border-color: #d8b4fe; }
     .kpi.svc-phd .kpi-label, .kpi.svc-phd .kpi-val { color: #6b21a8; }
 
+    .kpi.svc-interactive {
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.12s, box-shadow 0.15s, border-color 0.15s;
+    }
+    .kpi.svc-interactive:active { transform: scale(0.96); }
+    .kpi.svc-interactive.is-active-filter {
+      box-shadow: 0 0 0 2.5px #0f2c4c, 0 4px 12px rgba(15, 44, 76, 0.2);
+    }
+    .kpi.svc-interactive::after {
+      content: "";
+      position: absolute;
+      left: 0; bottom: 0;
+      height: 3px;
+      width: 0%;
+      background: currentColor;
+      opacity: 0.75;
+      pointer-events: none;
+    }
+    .kpi.svc-interactive.is-longpressing::after {
+      width: 100%;
+      transition: width 2s linear;
+    }
+    .svc-filter-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 0 0 10px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: #fef2f2;
+      border: 1.5px solid #f87171;
+      color: #991b1b;
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .svc-filter-banner.wm { background: #fffbeb; border-color: #f59e0b; color: #92400e; }
+    .svc-filter-banner.la { background: #f0f9ff; border-color: #38bdf8; color: #0369a1; }
+    .svc-filter-banner.phd { background: #faf5ff; border-color: #c084fc; color: #6b21a8; }
+
+
     .orders-col { display: flex; flex-direction: column; min-width: 0; }
     .order-block {
       display: grid;
@@ -1381,6 +1428,31 @@
       display: inline-flex; align-items: center; min-height: 32px; padding: 3px 9px;
       border-radius: 8px; font-size: 12px; font-weight: 600; background: #f1f5f9; color: #475569;
     }
+
+    .svc-state-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .svc-state-chip {
+      display: inline-flex;
+      align-items: center;
+      min-height: 32px;
+      padding: 3px 9px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid #cbd5e1;
+      white-space: nowrap;
+    }
+    .svc-state-chip.wm.is-yes { background: #fef3c7; color: #92400e; border-color: #fcd34d; font-weight: 800; }
+    .svc-state-chip.la.is-yes { background: #e0f2fe; color: #0369a1; border-color: #7dd3fc; font-weight: 800; }
+    .svc-state-chip.phd.is-yes { background: #f3e8ff; color: #6b21a8; border-color: #d8b4fe; font-weight: 800; }
+
     .m-order { border-top: 2px solid #dc2626; padding-top: 10px; margin-top: 10px; }
     .m-order:first-child { border-top: none; padding-top: 0; margin-top: 0; }
     .m-order.alt-order { background: #fff1f2; margin: 10px -12px 0; padding: 10px 12px 8px; }
@@ -2385,7 +2457,7 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <h1>MoMo Tools (v12.21 補丁)</h1>
+        <h1>MoMo Tools (v12.25 補丁)</h1>
         <p>@排單路線優化 → 電話已打變灰防重覆 → 錄音轉約客時間（12:00-12:30）→ SR/ASA 免點貨 → 上貨／落貨 → 拖動排序</p>
       </div>
       <div class="badges-row">
@@ -2449,6 +2521,18 @@
         <label class="disp-toggle">
           <input id="onlyDispCheck" type="checkbox" />
           只睇有 DISP/DISM（<span id="dispTruckCount">0</span>）
+        </label>
+        <label class="disp-toggle">
+          <input id="onlyWMCheck" type="checkbox" />
+          只睇WM（<span id="wmTruckCount">0</span>）
+        </label>
+        <label class="disp-toggle">
+          <input id="onlyLACheck" type="checkbox" />
+          只睇LA（<span id="laTruckCount">0</span>）
+        </label>
+        <label class="disp-toggle">
+          <input id="onlyPHDCheck" type="checkbox" />
+          只睇PHD（<span id="phdTruckCount">0</span>）
         </label>
       </div>
       <div id="truckChips" class="chips-wrap"></div>
@@ -2519,6 +2603,7 @@
         <div id="routeOmitNote" class="route-omit-note hidden"></div>
       </div>
 
+      <div id="svcFilterBanner" class="svc-filter-banner hidden"></div>
       <div class="view-toolbar">
         <div class="seg-group" id="slotFilters"></div>
         <div class="seg-group">
@@ -3776,7 +3861,11 @@
       delQty: ["delivery qty.", "delivery qty", "del qty", "送貨件數"],
       asmQty: ["assembly qty.", "assembly qty", "asm qty", "安裝件數"],
       asmTime: ["assembly time", "asm time", "安裝時間"],
-      dispQty: ["disposal qty.", "disposal qty", "棄置數量"],
+      dispQty: ["disposal qty.", "disposal qty", "棄置數量", "disposal qty (pcs)", "disp qty", "disp qty."],
+      dismQty: ["dismantle qty.", "dismantle qty", "dism qty", "拆卸數量"],
+      wmQty: ["wm qty.", "wm qty", "wall mount qty", "吊櫃數量"],
+      laQty: ["la qty.", "la qty", "light assembly qty", "裝燈數量"],
+      phdQty: ["phd qty.", "phd qty", "drill qty", "鑽窿數量"],
       staircase: ["staircase", "樓梯"],
       orderType: ["order type"],
       zone: ["zone", "地區"],
@@ -3969,7 +4058,11 @@
         const delQty = r2(parseNum(getCell(cells, colMap, altMap, "delQty")));
         const asmQty = r2(parseNum(getCell(cells, colMap, altMap, "asmQty")));
         const asmTime = r2(parseNum(getCell(cells, colMap, altMap, "asmTime")));
-        const dispQty = parseNum(getCell(cells, colMap, altMap, "dispQty"));
+        const dispColQty = parseNum(getCell(cells, colMap, altMap, "dispQty"));
+        const dismColQty = parseNum(getCell(cells, colMap, altMap, "dismQty"));
+        const wmColQty = parseNum(getCell(cells, colMap, altMap, "wmQty"));
+        const laColQty = parseNum(getCell(cells, colMap, altMap, "laQty"));
+        const phdColQty = parseNum(getCell(cells, colMap, altMap, "phdQty"));
         const stair = Math.round(parseNum(getCell(cells, colMap, altMap, "staircase")));
         const sc = getCell(cells, colMap, altMap, "serviceComment");
         const rem = getCell(cells, colMap, altMap, "orderRemark");
@@ -3978,24 +4071,49 @@
         if (addt && !remark.includes(addt)) remark = remark ? `${remark} / ${addt}` : addt;
         const svcU = svcInd.toUpperCase(), otU = orderType.toUpperCase();
         const hasSvcToken = (tok) => new RegExp(`(?:^|[^A-Z0-9])${tok}(?:$|[^A-Z0-9])`).test(svcU) || new RegExp(`(?:^|[^A-Z0-9])${tok}(?:$|[^A-Z0-9])`).test(otU);
-        const hasDISP = svcU.includes("DISP") || otU.includes("DISP") || dispQty !== 0;
-        const hasDISM = svcU.includes("DISM") || otU.includes("DISM");
-        const hasWM = hasSvcToken("WM");
-        const hasLA = hasSvcToken("LA");
-        const hasPHD = hasSvcToken("PHD");
+        const parseSvcQtyFromText = (txt, tokens, zhTokens) => {
+          const t = String(txt || "");
+          if (!t) return 0;
+          for (const tk of tokens) {
+            const m = t.match(new RegExp(`\b${tk}\b\s*[:：x×*#-]?\s*(\d+(?:\.\d+)?)\s*(?:件|pcs|pc)?`, "i"));
+            if (m) return r2(parseNum(m[1]));
+          }
+          for (const zk of zhTokens) {
+            const m1 = t.match(new RegExp(`${zk}\s*[:：x×*#-]?\s*(\d+(?:\.\d+)?)\s*(?:件|pcs|pc)?`, "i"));
+            if (m1) return r2(parseNum(m1[1]));
+            const m2 = t.match(new RegExp(`(\d+(?:\.\d+)?)\s*(?:件|pcs|pc)?\s*${zk}`, "i"));
+            if (m2) return r2(parseNum(m2[1]));
+          }
+          return 0;
+        };
+        const remarkJoin = `${sc} ${rem} ${addt}`;
+        const dispSvcQty = dispColQty > 0 ? r2(dispColQty) : parseSvcQtyFromText(remarkJoin, ["DISP", "DISPOSAL"], ["棄置"]);
+        const dismSvcQty = dismColQty > 0 ? r2(dismColQty) : parseSvcQtyFromText(remarkJoin, ["DISM", "DISMANTLE"], ["拆卸"]);
+        const dispQty = r2(dispSvcQty + dismSvcQty);
+        const wmSvcQty = wmColQty > 0 ? r2(wmColQty) : parseSvcQtyFromText(remarkJoin, ["WM", "WALL\s*MOUNT"], ["吊櫃"]);
+        const laSvcQty = laColQty > 0 ? r2(laColQty) : parseSvcQtyFromText(remarkJoin, ["LA"], ["裝燈"]);
+        const phdSvcQty = phdColQty > 0 ? r2(phdColQty) : parseSvcQtyFromText(remarkJoin, ["PHD"], ["鑽窿", "鑽孔"]);
+        const hasDISP = svcU.includes("DISP") || otU.includes("DISP") || dispSvcQty > 0;
+        const hasDISM = svcU.includes("DISM") || otU.includes("DISM") || dismSvcQty > 0;
+        const hasWM = hasSvcToken("WM") || wmSvcQty > 0;
+        const hasLA = hasSvcToken("LA") || laSvcQty > 0;
+        const hasPHD = hasSvcToken("PHD") || phdSvcQty > 0;
         const rec = {
           excelRow: rowObj.excelRow, truck, noRaw, noNum, isStopStart, serviceDate, slot, phone, orderNo, addr,
-          itemNo, itemDesc, svcInd, orderType, zone, delQty, asmQty, asmTime, dispQty, stair, remark,
+          itemNo, itemDesc, svcInd, orderType, zone, delQty, asmQty, asmTime, dispQty, dispSvcQty, dismSvcQty, wmSvcQty, laSvcQty, phdSvcQty, stair, remark,
           hasDISP, hasDISM, hasWM, hasLA, hasPHD,
         };
         records.push(rec);
         if (!truckRowsMap.has(truck)) truckRowsMap.set(truck, []);
         truckRowsMap.get(truck).push(rec);
-        if (!truckMap.has(truck)) truckMap.set(truck, { truck, itemLines: 0, stopCount: 0, orderCount: 0, asmTimeSum: 0, hasDispDism: false });
+        if (!truckMap.has(truck)) truckMap.set(truck, { truck, itemLines: 0, stopCount: 0, orderCount: 0, asmTimeSum: 0, hasDispDism: false, hasWM: false, hasLA: false, hasPHD: false });
         const st = truckMap.get(truck);
         st.itemLines++;
         st.asmTimeSum = r2(st.asmTimeSum + asmTime);
         if (hasDISP || hasDISM) st.hasDispDism = true;
+        if (hasWM) st.hasWM = true;
+        if (hasLA) st.hasLA = true;
+        if (hasPHD) st.hasPHD = true;
       }
 
       const noMode = detectNoColumnMode(records);
@@ -4579,7 +4697,12 @@
       gpsCoords: null, // { lat, lng, ts }
       gpsLocating: false,
       slotFilter: "ALL",
+      svcFilter: "ALL",
+      svcJumpIdx: 0,
       onlyDisp: false,
+      onlyWM: false,
+      onlyLA: false,
+      onlyPHD: false,
       viewMode: isLikelyMobile ? "cards" : "table",
       doneSet: new Set(),      // stop keys (whole stop greyed & locked)
       unloadedSet: new Set(),  // itemKeys (green checkmark 已落貨)
@@ -4612,6 +4735,12 @@
       truckSearch: document.getElementById("truckSearch"),
       onlyDispCheck: document.getElementById("onlyDispCheck"),
       dispTruckCount: document.getElementById("dispTruckCount"),
+      onlyWMCheck: document.getElementById("onlyWMCheck"),
+      wmTruckCount: document.getElementById("wmTruckCount"),
+      onlyLACheck: document.getElementById("onlyLACheck"),
+      laTruckCount: document.getElementById("laTruckCount"),
+      onlyPHDCheck: document.getElementById("onlyPHDCheck"),
+      phdTruckCount: document.getElementById("phdTruckCount"),
       truckChips: document.getElementById("truckChips"),
       resultPanel: document.getElementById("resultPanel"),
       kpiStrip: document.getElementById("kpiStrip"),
@@ -4686,6 +4815,7 @@
       reportToolFrame: document.getElementById("reportToolFrame"),
       scrollGlowTop: document.getElementById("scrollGlowTop"),
       scrollGlowBottom: document.getElementById("scrollGlowBottom"),
+      svcFilterBanner: document.getElementById("svcFilterBanner"),
       toast: document.getElementById("toast"),
     };
 
@@ -6413,7 +6543,16 @@
       if (!state.dataset) return;
       const q = el.truckSearch.value.trim().toLowerCase();
       el.dispTruckCount.textContent = String(state.dataset.trucks.filter((t) => t.hasDispDism).length);
-      const list = state.dataset.trucks.filter((t) => (!state.onlyDisp || t.hasDispDism) && (!q || t.truck.toLowerCase().includes(q)));
+      if (el.wmTruckCount) el.wmTruckCount.textContent = String(state.dataset.trucks.filter((t) => t.hasWM).length);
+      if (el.laTruckCount) el.laTruckCount.textContent = String(state.dataset.trucks.filter((t) => t.hasLA).length);
+      if (el.phdTruckCount) el.phdTruckCount.textContent = String(state.dataset.trucks.filter((t) => t.hasPHD).length);
+      const list = state.dataset.trucks.filter((t) =>
+        (!state.onlyDisp || t.hasDispDism) &&
+        (!state.onlyWM || t.hasWM) &&
+        (!state.onlyLA || t.hasLA) &&
+        (!state.onlyPHD || t.hasPHD) &&
+        (!q || t.truck.toLowerCase().includes(q))
+      );
       if (!list.length) {
         el.truckChips.innerHTML = `<span style="font-size:13px;color:#64748b;padding:8px 0;">搵唔到符合「${htmlEsc(el.truckSearch.value)}」嘅車號</span>`;
         return;
@@ -6434,6 +6573,8 @@
       if (!state.dataset || !truckName) return;
       state.selectedTruck = truckName;
       state.slotFilter = "ALL";
+      state.svcFilter = "ALL";
+      state.svcJumpIdx = 0;
       state.baseModel = buildBaseTruckModel(state.dataset, truckName);
       loadTruckPrefs(state.baseModel);
       safeStorageSet(STORAGE_KEY_TRUCK, truckName);
@@ -6712,20 +6853,45 @@
 
     // ===================== Main Render =====================
 
+    function getItemServiceQty(it, token) {
+      if (!it) return 0;
+      if (token === "WM") return Number(it.wmSvcQty) || 0;
+      if (token === "LA") return Number(it.laSvcQty) || 0;
+      if (token === "PHD") return Number(it.phdSvcQty) || 0;
+      if (token === "DISP") return Number(it.dispSvcQty) || 0;
+      if (token === "DISM") return Number(it.dismSvcQty) || 0;
+      return 0;
+    }
+
     function getServiceOrderAndPieceStats(items, token) {
       const list = Array.isArray(items) ? items : [];
       const matched = list.filter((it) => {
         const s = `${it.svcInd || ""} ${it.orderType || ""}`.toUpperCase();
-        return new RegExp(`(?:^|[^A-Z0-9])${token}(?:$|[^A-Z0-9])`).test(s);
+        const hasTok = new RegExp(`(?:^|[^A-Z0-9])${token}(?:$|[^A-Z0-9])`).test(s);
+        return hasTok || getItemServiceQty(it, token) > 0;
       });
       if (!matched.length) return null;
       const orders = new Set(matched.map((it) => it.orderNo || "(無單號)")).size;
-      const pieces = r2(matched.reduce((sum, it) => sum + (Number(it.asmQty) || Number(it.delQty) || 1), 0));
-      return { orders, pieces };
+      const pieces = r2(matched.reduce((sum, it) => sum + getItemServiceQty(it, token), 0));
+      return { orders, pieces, hasQty: pieces > 0 };
+    }
+
+    function getDispDismOrderAndPieceStats(items) {
+      const list = Array.isArray(items) ? items : [];
+      const matched = list.filter((it) => it.hasDISP || it.hasDISM);
+      if (!matched.length) return null;
+      const orders = new Set(matched.map((it) => it.orderNo || "(無單號)")).size;
+      const pieces = r2(matched.reduce((sum, it) => sum + (Number(it.dispQty) || 0), 0));
+      return { orders, pieces, hasQty: pieces > 0 };
+    }
+
+    function fmtSvcQtyLabel(prefix, stats) {
+      if (!stats) return "";
+      return stats.hasQty ? `${prefix} ${stats.orders}單·${stats.pieces}件` : `${prefix} ${stats.orders}單`;
     }
     function formatSvcBadgeHtml(token, stats, clsName) {
       if (!stats) return "";
-      return `<span class="${clsName}">${token} ${stats.orders}單·${stats.pieces}件</span>`;
+      return `<span class="${clsName}">${htmlEsc(fmtSvcQtyLabel(token, stats))}</span>`;
     }
 
     function renderResultPanel() {
@@ -6775,24 +6941,59 @@
 
       // KPIs
       const allFleetItems = base.allStops.flatMap((s) => s.items || []);
-      const dispAllItems = allFleetItems.filter((it) => it.hasDISP || it.hasDISM);
-      const dispAllOrders = new Set(dispAllItems.map((it) => it.orderNo || "(無單號)")).size;
-      const dispAllPieces = r2(dispAllItems.reduce((sum, it) => sum + (Number(it.dispQty) || Number(it.delQty) || 1), 0));
+      const dispAllStats = getDispDismOrderAndPieceStats(allFleetItems);
       const wmAllStats = getServiceOrderAndPieceStats(allFleetItems, "WM");
       const laAllStats = getServiceOrderAndPieceStats(allFleetItems, "LA");
       const phdAllStats = getServiceOrderAndPieceStats(allFleetItems, "PHD");
-      el.kpiStrip.innerHTML = [
+      const kpiItems = [
         { lbl: "車號", val: base.truck, cls: "highlight" },
         { lbl: "點貨(齊轉藍)", val: loadableCnt > 0 ? `${loadedCnt}/${loadableCnt}` : "免點", cls: `load-kpi${allLoaded ? " full" : ""}` },
         { lbl: "落貨(綠剔)", val: `${unloadedCnt}/${base.totalItems}`, cls: `unload-kpi${allUnloaded ? " full" : ""}` },
         { lbl: "已完成站", val: `${doneCnt}/${base.totalStops}`, cls: doneCnt === base.totalStops && base.totalStops > 0 ? "done" : "" },
         { lbl: "送 / 裝", val: `${base.totalDel}/${base.totalAsmQ}` },
         { lbl: "總安裝時間", val: base.totalAsmT, cls: "highlight" },
-        { lbl: "DISP/DISM", val: dispAllItems.length ? `${dispAllOrders}單·${dispAllPieces}件` : "無", cls: dispAllItems.length ? "alert" : "" },
-        { lbl: "WM", val: wmAllStats ? `${wmAllStats.orders}單·${wmAllStats.pieces}件` : "無", cls: wmAllStats ? "svc-wm" : "" },
-        { lbl: "LA", val: laAllStats ? `${laAllStats.orders}單·${laAllStats.pieces}件` : "無", cls: laAllStats ? "svc-la" : "" },
-        { lbl: "PHD", val: phdAllStats ? `${phdAllStats.orders}單·${phdAllStats.pieces}件` : "無", cls: phdAllStats ? "svc-phd" : "" },
-      ].map((k) => `<div class="kpi ${k.cls || ""}"><div class="kpi-label">${htmlEsc(k.lbl)}</div><div class="kpi-val">${htmlEsc(k.val)}</div></div>`).join("");
+        { lbl: "DISP/DISM", svcKey: "DISP", count: dispAllStats ? dispAllStats.orders : 0, val: dispAllStats ? (dispAllStats.hasQty ? `${dispAllStats.orders}單·${dispAllStats.pieces}件` : `${dispAllStats.orders}單`) : "無", cls: dispAllStats ? "alert" : "" },
+        { lbl: "WM", svcKey: "WM", count: wmAllStats ? wmAllStats.orders : 0, val: wmAllStats ? (wmAllStats.hasQty ? `${wmAllStats.orders}單·${wmAllStats.pieces}件` : `${wmAllStats.orders}單`) : "無", cls: wmAllStats ? "svc-wm" : "" },
+        { lbl: "LA", svcKey: "LA", count: laAllStats ? laAllStats.orders : 0, val: laAllStats ? (laAllStats.hasQty ? `${laAllStats.orders}單·${laAllStats.pieces}件` : `${laAllStats.orders}單`) : "無", cls: laAllStats ? "svc-la" : "" },
+        { lbl: "PHD", svcKey: "PHD", count: phdAllStats ? phdAllStats.orders : 0, val: phdAllStats ? (phdAllStats.hasQty ? `${phdAllStats.orders}單·${phdAllStats.pieces}件` : `${phdAllStats.orders}單`) : "無", cls: phdAllStats ? "svc-phd" : "" },
+      ];
+      el.kpiStrip.innerHTML = kpiItems.map((k) => {
+        const isSvc = Boolean(k.svcKey);
+        const isActive = isSvc && state.svcFilter === k.svcKey;
+        const interCls = isSvc ? ` svc-interactive${isActive ? " is-active-filter" : ""}` : "";
+        const dataAttr = isSvc ? ` data-svc-kpi="${k.svcKey}" data-svc-count="${k.count}" title="點選篩選；長按 2 秒跳轉至該服務單"` : "";
+        return `<div class="kpi ${k.cls || ""}${interCls}"${dataAttr}><div class="kpi-label">${htmlEsc(k.lbl)}</div><div class="kpi-val">${htmlEsc(k.val)}</div></div>`;
+      }).join("");
+
+      const stopHasSvc = (st, svcKey) => {
+        if (!st || !svcKey || svcKey === "ALL") return true;
+        if (svcKey === "DISP") return Boolean(st.hasDISP || st.hasDISM);
+        if (svcKey === "WM") return Boolean(st.hasWM);
+        if (svcKey === "LA") return Boolean(st.hasLA);
+        if (svcKey === "PHD") return Boolean(st.hasPHD);
+        return true;
+      };
+      const svcNameMap = { DISP: "DISP/DISM", WM: "WM 吊櫃", LA: "LA 裝燈", PHD: "PHD 鑽窿" };
+      const svcMatchedStops = state.svcFilter !== "ALL" ? displayStops.filter((s) => stopHasSvc(s, state.svcFilter)) : [];
+      if (state.svcFilter !== "ALL") {
+        const sLbl = svcNameMap[state.svcFilter] || state.svcFilter;
+        const clsTone = state.svcFilter === "WM" ? "wm" : (state.svcFilter === "LA" ? "la" : (state.svcFilter === "PHD" ? "phd" : ""));
+        el.svcFilterBanner.className = `svc-filter-banner ${clsTone}`;
+        el.svcFilterBanner.innerHTML =
+          `<span>🔎 已篩選「${htmlEsc(sLbl)}」：共 ${svcMatchedStops.length} 站</span>` +
+          `<div style="display:flex;gap:6px;align-items:center;">` +
+            `<button type="button" class="btn btn-outline btn-sm" id="svcJumpNextBtn">跳轉下一站</button>` +
+            `<button type="button" class="btn btn-outline btn-sm" id="svcClearFilterBtn">顯示全部</button>` +
+          `</div>`;
+        el.svcFilterBanner.classList.remove("hidden");
+        const jBtn = document.getElementById("svcJumpNextBtn");
+        if (jBtn) jBtn.addEventListener("click", () => jumpToServiceStop(state.svcFilter, true));
+        const cBtn = document.getElementById("svcClearFilterBtn");
+        if (cBtn) cBtn.addEventListener("click", () => { state.svcFilter = "ALL"; state.svcJumpIdx = 0; renderResultPanel(); });
+      } else {
+        el.svcFilterBanner.classList.add("hidden");
+        el.svcFilterBanner.innerHTML = "";
+      }
 
       // @排單 Route Overview Box
       const modeLblMap = { auto: "按時段排單", fastest: "⚡ 最快捷(不限時段)", orig: "原表順序", custom: "手動拖動順序" };
@@ -6956,7 +7157,7 @@
       el.jumpDoneBtn.classList.toggle("has-done", doneCnt > 0);
       el.jumpDoneBtn.classList.toggle("no-done", doneCnt === 0);
 
-      const visibleStops = state.slotFilter === "ALL" ? displayStops : displayStops.filter((s) => s.slot === state.slotFilter);
+      const visibleStops = displayStops.filter((s) => (state.slotFilter === "ALL" || s.slot === state.slotFilter) && (state.svcFilter === "ALL" || stopHasSvc(s, state.svcFilter)));
       visibleStops.forEach((s, i) => { s.seqNo = i + 1; });
       const visActiveCnt = visibleStops.filter((s) => !state.doneSet.has(s.key)).length;
       const visDoneCnt = visibleStops.length - visActiveCnt;
@@ -7106,13 +7307,12 @@
 
             `</div>`;
           }).join("");
-          const ordDispItems = ord.items.filter((x) => x.hasDISP || x.hasDISM);
-          const ordDispPieces = r2(ordDispItems.reduce((sum, x) => sum + (Number(x.dispQty) || Number(x.delQty) || 1), 0));
+          const ordDispStats = getDispDismOrderAndPieceStats(ord.items);
           const ordWm = getServiceOrderAndPieceStats(ord.items, "WM");
           const ordLa = getServiceOrderAndPieceStats(ord.items, "LA");
           const ordPhd = getServiceOrderAndPieceStats(ord.items, "PHD");
           const ordSvcBadges = [
-            ordDispItems.length ? `<span class="badge-disp" style="min-height:24px;padding:1px 7px;font-size:11px;">DISP/DISM 1單·${ordDispPieces}件</span>` : "",
+            ordDispStats ? `<span class="badge-disp" style="min-height:24px;padding:1px 7px;font-size:11px;">${htmlEsc(fmtSvcQtyLabel("DISP/DISM", ordDispStats))}</span>` : "",
             formatSvcBadgeHtml("WM", ordWm, "badge-svc-wm"),
             formatSvcBadgeHtml("LA", ordLa, "badge-svc-la"),
             formatSvcBadgeHtml("PHD", ordPhd, "badge-svc-phd"),
@@ -7165,12 +7365,13 @@
                 altBtns +
                 (stop.mapUrl ? `<a class="pin-btn" href="${htmlEsc(stop.mapUrl)}" aria-label="${htmlEsc(stop.geo.label)}"${disAttr}>${MAP_ICON_HTML}</a>` : "") +
                 `<button type="button" class="ikea-tool-btn" data-open-ikea-tool="1" title="開啟 IKEA 師傅速查工具" aria-label="開啟 IKEA 師傅速查工具"${disAttr}>🧸</button>` +
-
                 `<button type="button" class="hl-pill-btn unload${stop.items.filter(x => state.unloadedSet.has(x.itemKey)).length === stop.items.length ? " all-done" : ""}" data-stop-unloadall="${htmlEsc(stop.key)}"${disAttr}>落貨 ${stop.items.filter(x => state.unloadedSet.has(x.itemKey)).length}/${stop.items.length}</button>` +
                 dispBadge +
-                (stop.hasWM ? `<span class="badge-svc-wm">WM</span>` : "") +
-                (stop.hasLA ? `<span class="badge-svc-la">LA</span>` : "") +
-                (stop.hasPHD ? `<span class="badge-svc-phd">PHD</span>` : "") +
+              `</div>` +
+              `<div class="svc-state-grid">` +
+                `<span class="svc-state-chip wm${stop.hasWM ? " is-yes" : ""}">${stop.hasWM ? "⚠ 有 WM" : "無WM"}</span>` +
+                `<span class="svc-state-chip la${stop.hasLA ? " is-yes" : ""}">${stop.hasLA ? "⚠ 有 LA" : "無LA"}</span>` +
+                `<span class="svc-state-chip phd${stop.hasPHD ? " is-yes" : ""}">${stop.hasPHD ? "⚠ 有 PHD" : "無PHD"}</span>` +
               `</div>` +
               renderApptBarHtml(stop, { compact: false, isDone }) +
               ordHtml +
@@ -7311,6 +7512,78 @@
       bindDragHandles(el.mobileCards);
       bindDragHandles(el.excelBoard);
 
+      function jumpToServiceStop(svcKey, cycle = false) {
+        const list = displayStops.filter((s) => stopHasSvc(s, svcKey));
+        const sLbl = svcNameMap[svcKey] || svcKey;
+        if (!list.length) { showToast(`本車無 ${sLbl} 服務單`); return; }
+        const activeList = list.filter((s) => !state.doneSet.has(s.key));
+        const pool = activeList.length ? activeList : list;
+        const pos = cycle ? (state.svcJumpIdx % pool.length) : 0;
+        const target = pool[pos];
+        state.svcJumpIdx = (pos + 1) % pool.length;
+        if (state.slotFilter !== "ALL") {
+          state.slotFilter = "ALL";
+          renderResultPanel();
+        }
+        const box = getActiveListContainer();
+        const card = box.querySelector(`[data-stop-card="1"][data-stop-key="${CSS.escape(target.key)}"]`);
+        if (card) {
+          scrollTargetWithFlash(card);
+          showToast(`已跳轉至 ${sLbl} #${target.seqNo}（${pos + 1}/${pool.length}）`);
+        }
+      }
+
+      el.kpiStrip.querySelectorAll("[data-svc-kpi]").forEach((kpiEl) => {
+        const svcKey = kpiEl.getAttribute("data-svc-kpi");
+        const cnt = Number(kpiEl.getAttribute("data-svc-count") || "0");
+        let pressTimer = null;
+        let longPressed = false;
+
+        const clearPress = () => {
+          if (pressTimer) { clearTimeout(pressTimer); pressTimer = null; }
+          kpiEl.classList.remove("is-longpressing");
+        };
+
+        kpiEl.addEventListener("pointerdown", (e) => {
+          if (e.pointerType === "mouse" && e.button !== 0) return;
+          longPressed = false;
+          if (cnt <= 0) return;
+          kpiEl.classList.add("is-longpressing");
+          pressTimer = setTimeout(() => {
+            pressTimer = null;
+            longPressed = true;
+            kpiEl.classList.remove("is-longpressing");
+            try { if (navigator.vibrate) navigator.vibrate([18, 30, 18]); } catch (_e) {}
+            jumpToServiceStop(svcKey, true);
+          }, 2000);
+        });
+        kpiEl.addEventListener("pointerup", clearPress);
+        kpiEl.addEventListener("pointercancel", clearPress);
+        kpiEl.addEventListener("pointerleave", clearPress);
+        kpiEl.addEventListener("contextmenu", (e) => {
+          if (cnt > 0) {
+            e.preventDefault();
+            clearPress();
+            longPressed = true;
+            jumpToServiceStop(svcKey, true);
+          }
+        });
+        kpiEl.addEventListener("click", () => {
+          if (longPressed) { longPressed = false; return; }
+          if (cnt <= 0) { showToast(`本車無 ${svcNameMap[svcKey] || svcKey} 服務單`); return; }
+          if (state.svcFilter === svcKey) {
+            state.svcFilter = "ALL";
+            state.svcJumpIdx = 0;
+            showToast("已取消服務篩選");
+          } else {
+            state.svcFilter = svcKey;
+            state.svcJumpIdx = 0;
+            showToast(`已篩選 ${svcNameMap[svcKey] || svcKey}（長按 2 秒可跳轉）`);
+          }
+          renderResultPanel();
+        });
+      });
+
       el.legendNote.textContent = base.legendText;
       applyViewMode();
       if (state.focusStopKey) renderFocusModal();
@@ -7405,13 +7678,12 @@
             renderFocusUnloadControlHtml(it, isDone) +
           `</div>`;
         }).join("");
-        const fDispItems = ord.items.filter((x) => x.hasDISP || x.hasDISM);
-          const fDispPieces = r2(fDispItems.reduce((sum, x) => sum + (Number(x.dispQty) || Number(x.delQty) || 1), 0));
+        const fDispStats = getDispDismOrderAndPieceStats(ord.items);
           const fWm = getServiceOrderAndPieceStats(ord.items, "WM");
           const fLa = getServiceOrderAndPieceStats(ord.items, "LA");
           const fPhd = getServiceOrderAndPieceStats(ord.items, "PHD");
           const fSvcBadges = [
-            fDispItems.length ? `<span class="badge-disp" style="min-height:24px;padding:1px 7px;font-size:11px;">DISP/DISM 1單·${fDispPieces}件</span>` : "",
+            fDispStats ? `<span class="badge-disp" style="min-height:24px;padding:1px 7px;font-size:11px;">${htmlEsc(fmtSvcQtyLabel("DISP/DISM", fDispStats))}</span>` : "",
             formatSvcBadgeHtml("WM", fWm, "badge-svc-wm"),
             formatSvcBadgeHtml("LA", fLa, "badge-svc-la"),
             formatSvcBadgeHtml("PHD", fPhd, "badge-svc-phd"),
@@ -7439,9 +7711,11 @@
               `<button type="button" class="ikea-tool-btn" data-open-ikea-tool="1" title="開啟 IKEA 師傅速查工具" aria-label="開啟 IKEA 師傅速查工具"${disAttr}>🧸</button>` +
               `<button type="button" class="m-pill-btn" id="focusCopyBtn"${disAttr}>複製</button>` +
               dispBadge +
-              (stop.hasWM ? `<span class="badge-svc-wm">WM</span>` : "") +
-              (stop.hasLA ? `<span class="badge-svc-la">LA</span>` : "") +
-              (stop.hasPHD ? `<span class="badge-svc-phd">PHD</span>` : "") +
+            `</div>` +
+            `<div class="svc-state-grid" style="margin-top:8px;margin-bottom:0;">` +
+              `<span class="svc-state-chip wm${stop.hasWM ? " is-yes" : ""}">${stop.hasWM ? "⚠ 有 WM" : "無WM"}</span>` +
+              `<span class="svc-state-chip la${stop.hasLA ? " is-yes" : ""}">${stop.hasLA ? "⚠ 有 LA" : "無LA"}</span>` +
+              `<span class="svc-state-chip phd${stop.hasPHD ? " is-yes" : ""}">${stop.hasPHD ? "⚠ 有 PHD" : "無PHD"}</span>` +
             `</div>` +
             `<div style="margin-top:9px;">${renderApptBarHtml(stop, { compact: false, isDone })}</div>` +
           `</div>` +
@@ -7718,6 +7992,9 @@
     });
     el.truckSearch.addEventListener("keydown", (e) => { if (e.key === "Enter") el.truckSearch.blur(); });
     el.onlyDispCheck.addEventListener("change", () => { state.onlyDisp = el.onlyDispCheck.checked; renderTruckChips(); });
+    if (el.onlyWMCheck) el.onlyWMCheck.addEventListener("change", () => { state.onlyWM = el.onlyWMCheck.checked; renderTruckChips(); });
+    if (el.onlyLACheck) el.onlyLACheck.addEventListener("change", () => { state.onlyLA = el.onlyLACheck.checked; renderTruckChips(); });
+    if (el.onlyPHDCheck) el.onlyPHDCheck.addEventListener("change", () => { state.onlyPHD = el.onlyPHDCheck.checked; renderTruckChips(); });
 
     el.autoSortBtn.addEventListener("click", () => {
       if (!state.baseModel) return;
