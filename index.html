@@ -10,7 +10,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#0f2c4c" />
   <link rel="apple-touch-icon" href="IMG_1583.png" />
-  <title>MoMo Tools (v12.16 補丁)</title>
+  <title>MoMo Tools (v12.17 補丁)</title>
   <style>
     :root {
       --navy: #0f2c4c;
@@ -759,12 +759,20 @@
       background: #e5e7eb !important;
       border-color: #94a3b8 !important;
     }
-    .is-done-card .lock-zone {
-      filter: grayscale(1);
-      opacity: 0.48;
+    .is-done-card {
       pointer-events: none !important;
+      filter: grayscale(1);
+      opacity: 0.55;
       user-select: none;
       -webkit-user-select: none;
+    }
+    .is-done-card [data-toggle-done] {
+      pointer-events: auto !important;
+      filter: none !important;
+      opacity: 1 !important;
+    }
+    .is-done-card .lock-zone {
+      pointer-events: none !important;
     }
     .is-done-card .m-card-head {
       background: #d1d5db !important;
@@ -2221,10 +2229,11 @@
       opacity: 0.48;
       pointer-events: none;
     }
-    .focus-is-done .report-tool-btn {
+    .focus-is-done .report-tool-btn,
+    .focus-is-done #focusDoneBtn {
       filter: none;
       opacity: 1;
-      pointer-events: auto;
+      pointer-events: auto !important;
     }
 
     .ikea-tool-overlay,
@@ -2376,7 +2385,7 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <h1>MoMo Tools (v12.16 補丁)</h1>
+        <h1>MoMo Tools (v12.17 補丁)</h1>
         <p>@排單路線優化 → 電話已打變灰防重覆 → 錄音轉約客時間（12:00-12:30）→ SR/ASA 免點貨 → 上貨／落貨 → 拖動排序</p>
       </div>
       <div class="badges-row">
@@ -7313,7 +7322,12 @@
 
       resetFocusSheetMotion();
       el.focusOverlay.classList.remove("hidden");
-      el.focusOverlay.querySelector(".focus-sheet").classList.toggle("focus-is-done", isDone);
+      const fSheet = el.focusOverlay.querySelector(".focus-sheet");
+      fSheet.classList.toggle("focus-is-done", isDone);
+      if (el.focusReportBtn) {
+        el.focusReportBtn.disabled = isDone;
+        el.focusReportBtn.setAttribute("aria-disabled", isDone ? "true" : "false");
+      }
       el.focusHeadTitle.textContent = `#${stop.seqNo}｜${pal.zh}｜${stop.geo.label}`;
       el.focusDoneBtn.className = "done-check" + (isDone ? " checked" : "");
       el.focusDoneBtn.setAttribute("aria-checked", isDone ? "true" : "false");
@@ -7385,15 +7399,7 @@
             `</div>` +
             `<div style="margin-top:9px;">${renderApptBarHtml(stop, { compact: false, isDone })}</div>` +
           `</div>` +
-          `<div class="focus-prog-strip">` +
-            (stLoadTot > 0
-              ? `<div class="focus-prog-card load">` +
-                  `<div><div class="fp-lbl">點貨（紅剔）</div><div class="fp-val">${stLoaded} / ${stLoadTot}</div></div>` +
-                  `<button type="button" class="btn btn-red btn-sm" id="focusLoadAllBtn"${disAttr}>${stLoaded === stLoadTot ? "取消" : "全點"}</button>` +
-                `</div>`
-              : `<div class="focus-prog-card exempt">` +
-                  `<div><div class="fp-lbl">點貨（紅剔）</div><div class="fp-val">${htmlEsc(getStopExemptLabel(stop))}</div></div>` +
-                `</div>`) +
+          `<div class="focus-prog-strip" style="grid-template-columns:1fr;">` +
             `<div class="focus-prog-card unload">` +
               `<div><div class="fp-lbl">已落貨（綠剔）</div><div class="fp-val">${stUnloaded} / ${stTot}</div></div>` +
               `<button type="button" class="btn btn-green btn-sm" id="focusUnloadAllBtn"${disAttr}>${stUnloaded === stTot ? "取消" : "全落"}</button>` +
@@ -8156,14 +8162,16 @@ el.viewCardsBtn.addEventListener("click", () => { state.viewMode = "cards"; appl
     });
     el.ikeaToolOverlay.addEventListener("click", (e) => { if (e.target === el.ikeaToolOverlay) closeIkeaToolModal(); });
 
-    // Fleet Report Modal (🚨) bindings + Swipe Left-to-Right to exit
-    if (el.focusReportBtn) {
-      el.focusReportBtn.addEventListener("click", (e) => {
+    // Fleet Report Modal (🚨) bindings + capture delegation so it always responds
+    document.addEventListener("click", (e) => {
+      const rBtn = e.target.closest("#focusReportBtn, [data-open-report-tool]");
+      if (rBtn) {
+        if (rBtn.getAttribute("aria-disabled") === "true") return;
         e.stopPropagation();
         e.preventDefault();
         openReportToolModal();
-      });
-    }
+      }
+    }, true);
     el.reportToolBackBtn.addEventListener("click", closeReportToolModal);
     el.reportToolCloseBtn.addEventListener("click", closeReportToolModal);
     attachLeftToRightSwipe({
