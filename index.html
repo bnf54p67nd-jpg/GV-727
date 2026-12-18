@@ -10,7 +10,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#0f2c4c" />
   <link rel="apple-touch-icon" href="IMG_0128.webp" />
-  <title>派車表獨立分卡工具（v12.11 小熊右滑退出・保留進度版）</title>
+  <title>派車表獨立分卡工具（v12.12 記憶上次檔案・🚨車隊匯報版）</title>
   <style>
     :root {
       --navy: #0f2c4c;
@@ -2129,10 +2129,47 @@
       box-shadow: none;
     }
 
-    .ikea-tool-overlay {
+    .report-tool-btn {
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 40px;
+      height: 36px;
+      padding: 0 7px;
+      border-radius: 9px;
+      border: 1.5px solid #f87171;
+      background: #fef2f2;
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      touch-action: manipulation;
+      flex-shrink: 0;
+      box-shadow: 0 1px 4px rgba(220, 38, 38, 0.16);
+      transition: transform 0.1s, background 0.12s, opacity 0.12s;
+    }
+    .report-tool-btn:hover { background: #fee2e2; }
+    .report-tool-btn:active { transform: scale(0.92); opacity: 0.85; }
+    .report-tool-btn.compact-tbl {
+      min-width: 34px;
+      height: 32px;
+      padding: 0 5px;
+      border-radius: 7px;
+      font-size: 15px;
+      box-shadow: none;
+    }
+    .is-done-card .report-tool-btn,
+    .focus-is-done .report-tool-btn {
+      filter: grayscale(1);
+      opacity: 0.48;
+      pointer-events: none;
+    }
+
+    .ikea-tool-overlay,
+    .report-tool-overlay {
       z-index: 350;
     }
-    .ikea-tool-sheet {
+    .ikea-tool-sheet,
       width: 100%;
       max-width: 100%;
       height: 100dvh;
@@ -2147,6 +2184,30 @@
     .ikea-tool-sheet.is-swiping { transition: none !important; }
     .ikea-tool-sheet.is-returning { transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
     .ikea-tool-sheet.is-closing { transition: transform 0.18s ease-out; }
+    .report-tool-sheet {
+      width: 100%;
+      max-width: 100%;
+      height: 100dvh;
+      max-height: 100vh;
+      background: #0f172a;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      will-change: transform;
+      touch-action: pan-y;
+    }
+    .report-tool-sheet.is-swiping { transition: none !important; }
+    .report-tool-sheet.is-returning { transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
+    .report-tool-sheet.is-closing { transition: transform 0.18s ease-out; }
+    @media (min-width: 900px) {
+      .report-tool-sheet {
+        max-width: 1040px;
+        height: 92vh;
+        max-height: 92vh;
+        border-radius: 16px;
+        box-shadow: 0 20px 56px rgba(0, 0, 0, 0.42);
+      }
+    }
     @media (min-width: 900px) {
       .ikea-tool-sheet {
         max-width: 1040px;
@@ -2230,7 +2291,7 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <h1>派車表獨立分卡工具（v12.11 小熊右滑退出・保留進度版）</h1>
+        <h1>派車表獨立分卡工具（v12.12 記憶上次檔案・🚨車隊匯報版）</h1>
         <p>@排單路線優化 → 電話已打變灰防重覆 → 錄音轉約客時間（12:00-12:30）→ SR/ASA 免點貨 → 上貨／落貨 → 拖動排序</p>
       </div>
       <div class="badges-row">
@@ -2411,6 +2472,7 @@
       <div class="modal-head">
         <button id="focusCloseBtn" type="button" class="btn btn-outline btn-sm">← 返回</button>
         <div id="focusHeadTitle" class="modal-head-title"></div>
+        <button id="focusReportBtn" type="button" class="report-tool-btn" title="車隊匯報" aria-label="車隊匯報">🚨</button>
         <button id="focusDoneBtn" type="button" role="checkbox" aria-checked="false" class="done-check" aria-label="標記本單已完成"><span class="done-check-lbl">完成</span></button>
       </div>
       <div id="focusBody" class="modal-body"></div>
@@ -2451,6 +2513,18 @@
         <button id="ikeaToolCloseBtn" type="button" class="ikea-head-btn close">✕ 關閉</button>
       </div>
       <iframe id="ikeaToolFrame" class="ikea-tool-frame" title="IKEA 師傅常用資料速查工具"></iframe>
+    </div>
+  </div>
+
+  <!-- Fleet Report Modal (🚨, same size & exit logic as 🧸) -->
+  <div id="reportToolOverlay" class="modal-overlay report-tool-overlay hidden" role="dialog" aria-modal="true" aria-label="車隊匯報">
+    <div class="modal-sheet report-tool-sheet">
+      <div class="ikea-tool-head">
+        <button id="reportToolBackBtn" type="button" class="ikea-head-btn back">← 返回</button>
+        <div class="ikea-tool-title">🚨 車隊匯報</div>
+        <button id="reportToolCloseBtn" type="button" class="ikea-head-btn close">✕ 關閉</button>
+      </div>
+      <iframe id="reportToolFrame" class="ikea-tool-frame" title="車隊匯報表單"></iframe>
     </div>
   </div>
 
@@ -4407,6 +4481,8 @@
       stockFilter: "ALL",      // "ALL" | "TODO" | "DONE"
       ikeaToolOpen: false,
       ikeaToolLoaded: false,
+      reportToolOpen: false,
+      reportToolLoaded: false,
     };
 
     const el = {
@@ -4492,6 +4568,10 @@
       ikeaToolBackBtn: document.getElementById("ikeaToolBackBtn"),
       ikeaToolCloseBtn: document.getElementById("ikeaToolCloseBtn"),
       ikeaToolFrame: document.getElementById("ikeaToolFrame"),
+      reportToolOverlay: document.getElementById("reportToolOverlay"),
+      reportToolBackBtn: document.getElementById("reportToolBackBtn"),
+      reportToolCloseBtn: document.getElementById("reportToolCloseBtn"),
+      reportToolFrame: document.getElementById("reportToolFrame"),
       scrollGlowTop: document.getElementById("scrollGlowTop"),
       scrollGlowBottom: document.getElementById("scrollGlowBottom"),
       toast: document.getElementById("toast"),
@@ -5904,9 +5984,81 @@
     }
     function saveOrder() { if (state.baseModel) safeStorageSet(orderKey(state.baseModel), JSON.stringify({ mode: state.orderMode, keys: state.orderedKeys })); }
 
+    const FLEET_REPORT_URL = "https://forms.cloud.microsoft/pages/responsepage.aspx?id=xdbAniWKj0GzhBx3xVWEwjStreXN2GhCi8-th--4uotURFdCWEc3WkpCVk5VUzdPNERDV0JKVzhVMy4u&route=shorturl";
+
     function syncModalBodyLock() {
-      const open = Boolean(state.focusStopKey) || Boolean(state.stockModalOpen) || Boolean(state.ikeaToolOpen);
+      const open = Boolean(state.focusStopKey) || Boolean(state.stockModalOpen) || Boolean(state.ikeaToolOpen) || Boolean(state.reportToolOpen);
       document.body.classList.toggle("modal-open", open);
+    }
+
+    function openReportToolModal() {
+      stopActiveVoiceRec(true);
+      if (!state.reportToolLoaded) {
+        el.reportToolFrame.src = FLEET_REPORT_URL;
+        state.reportToolLoaded = true;
+      }
+      state.reportToolOpen = true;
+      el.reportToolOverlay.classList.remove("hidden");
+      syncModalBodyLock();
+    }
+
+    let reportSwipeCloseTimer = null;
+    function resetReportSheetMotion() {
+      if (reportSwipeCloseTimer) { clearTimeout(reportSwipeCloseTimer); reportSwipeCloseTimer = null; }
+      const sheet = el.reportToolOverlay.querySelector(".report-tool-sheet");
+      if (sheet) {
+        sheet.classList.remove("is-swiping", "is-returning", "is-closing");
+        sheet.style.transform = "";
+      }
+      el.reportToolOverlay.style.background = "";
+    }
+
+    function closeReportToolModal() {
+      resetReportSheetMotion();
+      state.reportToolOpen = false;
+      el.reportToolOverlay.classList.add("hidden");
+      syncModalBodyLock();
+      if (state.baseModel) renderResultPanel();
+    }
+
+    // IndexedDB persistence for last uploaded workbook so reopening keeps the previous file
+    const IDB_NAME = "dispatch_v12_file_db";
+    const IDB_STORE = "files";
+    const IDB_KEY = "last_workbook";
+
+    function openFileDb() {
+      return new Promise((resolve, reject) => {
+        if (typeof indexedDB === "undefined") return reject(new Error("NO_IDB"));
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE);
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error || new Error("IDB_ERR"));
+      });
+    }
+    async function saveLastWorkbookToDb(fileName, arrayBuffer, sheetName) {
+      try {
+        const db = await openFileDb();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(IDB_STORE, "readwrite");
+          tx.objectStore(IDB_STORE).put({ name: fileName, data: arrayBuffer, sheetName: sheetName || "", savedAt: Date.now() }, IDB_KEY);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      } catch (_e) {}
+    }
+    async function loadLastWorkbookFromDb() {
+      try {
+        const db = await openFileDb();
+        return await new Promise((resolve, reject) => {
+          const tx = db.transaction(IDB_STORE, "readonly");
+          const req = tx.objectStore(IDB_STORE).get(IDB_KEY);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => reject(req.error);
+        });
+      } catch (_e) { return null; }
     }
 
     function openIkeaToolModal() {
@@ -6599,6 +6751,7 @@
             `<div class="sc-ctrl-col">` +
               `<div class="sc-ctrl-row">` +
                 `<div class="drag-handle${isDone ? " is-locked" : ""}" data-locked="${isDone ? "1" : "0"}" aria-label="拖動排序">${SVG_DRAG}</div>` +
+                `<button type="button" class="report-tool-btn compact-tbl" data-open-report-tool="1" title="車隊匯報" aria-label="車隊匯報"${disAttr}>🚨</button>` +
                 renderDoneBtnHtml(stop.key, isDone, stop.seqNo, true) +
               `</div>` +
               `<div class="lock-zone" style="display:flex;flex-direction:column;align-items:center;">` +
@@ -6715,6 +6868,7 @@
                   })() +
                 `</div>` +
               `</div>` +
+              `<button type="button" class="report-tool-btn" data-open-report-tool="1" title="車隊匯報" aria-label="車隊匯報"${disAttr}>🚨</button>` +
               renderDoneBtnHtml(stop.key, isDone, stop.seqNo, false) +
             `</div>` +
             `<div class="m-card-body lock-zone" data-open-focus="${htmlEsc(stop.key)}">` +
@@ -6744,6 +6898,16 @@
           const card = btn.closest("[data-stop-card]");
           if (card && card.classList.contains("is-done-card")) return;
           openIkeaToolModal();
+        });
+      });
+
+      // Bind 🚨 fleet report tool buttons
+      el.previewRoot.querySelectorAll("[data-open-report-tool]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const card = btn.closest("[data-stop-card]");
+          if (card && card.classList.contains("is-done-card")) return;
+          openReportToolModal();
         });
       });
 
@@ -7152,6 +7316,11 @@
         el.truckSearch.value = "";
         selectTruck(initTruck);
         setStatus("", "");
+        loadLastWorkbookFromDb().then((rec) => {
+          if (rec && rec.data && rec.name === state.fileName) {
+            saveLastWorkbookToDb(rec.name, rec.data, sheetObj.name);
+          }
+        });
       } catch (err) {
         console.error(err);
         setStatus("讀取失敗：" + (err.message || err), "error");
@@ -7166,6 +7335,7 @@
       setStatus(`正在讀取 ${file.name}…`, "info");
       try {
         const ab = await file.arrayBuffer();
+        await saveLastWorkbookToDb(file.name, ab.slice(0), "");
         const isLegacyXls = /\.xls$/i.test(file.name) && !/\.xlsx$/i.test(file.name);
         if (isLegacyXls) state.wb = await readWithSheetJsFallback(ab);
         else {
@@ -7710,10 +7880,98 @@ el.viewCardsBtn.addEventListener("click", () => { state.viewMode = "cards"; appl
     })();
     el.ikeaToolOverlay.addEventListener("click", (e) => { if (e.target === el.ikeaToolOverlay) closeIkeaToolModal(); });
 
+    // Fleet Report Modal (🚨) bindings + Swipe Left-to-Right to exit
+    if (el.focusReportBtn) {
+      el.focusReportBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (state.focusStopKey && state.doneSet.has(state.focusStopKey)) return;
+        openReportToolModal();
+      });
+    }
+    el.reportToolBackBtn.addEventListener("click", closeReportToolModal);
+    el.reportToolCloseBtn.addEventListener("click", closeReportToolModal);
+    (() => {
+      const sheet = el.reportToolOverlay.querySelector(".report-tool-sheet");
+      if (!sheet) return;
+      let sw = null;
+
+      sheet.addEventListener("touchstart", (e) => {
+        if (!state.reportToolOpen || e.touches.length !== 1 || e.target.closest("input, select, textarea")) { sw = null; return; }
+        const t = e.touches[0];
+        sw = { startX: t.clientX, startY: t.clientY, startT: Date.now(), mode: "pending", lastDx: 0 };
+      }, { passive: true });
+
+      sheet.addEventListener("touchmove", (e) => {
+        if (!sw || !state.reportToolOpen || e.touches.length !== 1) return;
+        const t = e.touches[0];
+        const dx = t.clientX - sw.startX;
+        const dy = t.clientY - sw.startY;
+
+        if (sw.mode === "pending") {
+          if (Math.abs(dy) > 10 && Math.abs(dy) >= Math.abs(dx)) {
+            sw.mode = "vertical";
+            return;
+          }
+          if (dx > 14 && dx > Math.abs(dy) * 1.35) {
+            sw.mode = "horizontal";
+            sheet.classList.remove("is-returning", "is-closing");
+            sheet.classList.add("is-swiping");
+          } else if (dx < -14) {
+            sw.mode = "vertical";
+            return;
+          } else {
+            return;
+          }
+        }
+
+        if (sw.mode === "horizontal") {
+          e.preventDefault();
+          const clampedDx = Math.max(0, dx);
+          sw.lastDx = clampedDx;
+          sheet.style.transform = `translate3d(${Math.round(clampedDx)}px, 0, 0)`;
+          const prog = Math.min(1, clampedDx / Math.max(240, window.innerWidth * 0.72));
+          el.reportToolOverlay.style.background = `rgba(15, 23, 42, ${(0.58 * (1 - prog * 0.75)).toFixed(3)})`;
+        }
+      }, { passive: false });
+
+      const finishReportSwipe = (cancelled) => {
+        if (!sw) return;
+        const cur = sw;
+        sw = null;
+        if (cur.mode !== "horizontal") return;
+
+        const dt = Math.max(1, Date.now() - cur.startT);
+        const vx = cur.lastDx / dt;
+        const shouldClose = !cancelled && (cur.lastDx >= Math.min(100, window.innerWidth * 0.25) || (vx >= 0.55 && cur.lastDx >= 46));
+
+        sheet.classList.remove("is-swiping");
+        if (shouldClose) {
+          sheet.classList.add("is-closing");
+          sheet.style.transform = `translate3d(${Math.ceil(window.innerWidth)}px, 0, 0)`;
+          el.reportToolOverlay.style.background = "rgba(15, 23, 42, 0)";
+          try { if (navigator.vibrate) navigator.vibrate(8); } catch (_e) {}
+          reportSwipeCloseTimer = setTimeout(() => {
+            reportSwipeCloseTimer = null;
+            closeReportToolModal();
+          }, 175);
+        } else {
+          sheet.classList.add("is-returning");
+          sheet.style.transform = "";
+          el.reportToolOverlay.style.background = "";
+          setTimeout(() => sheet.classList.remove("is-returning"), 230);
+        }
+      };
+
+      sheet.addEventListener("touchend", () => finishReportSwipe(false), { passive: true });
+      sheet.addEventListener("touchcancel", () => finishReportSwipe(true), { passive: true });
+    })();
+    el.reportToolOverlay.addEventListener("click", (e) => { if (e.target === el.reportToolOverlay) closeReportToolModal(); });
+
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         if (voiceRecState) stopActiveVoiceRec(true);
         else if (dragState) finishDrag(false);
+        else if (state.reportToolOpen) closeReportToolModal();
         else if (state.ikeaToolOpen) closeIkeaToolModal();
         else if (state.focusStopKey) closeFocusModal();
         else if (state.stockModalOpen) closeStockModal();
@@ -7721,6 +7979,43 @@ el.viewCardsBtn.addEventListener("click", () => { state.viewMode = "cards"; appl
     });
 
     applyViewMode();
+
+    // Auto-restore last uploaded workbook on startup
+    (async () => {
+      const saved = await loadLastWorkbookFromDb();
+      if (!saved || !saved.data || !saved.name || state.dataset) return;
+      state.fileName = saved.name;
+      el.fileNameLabel.textContent = saved.name;
+      el.dropzone.classList.add("compact");
+      el.dropEmpty.classList.add("hidden");
+      el.dropLoaded.classList.remove("hidden");
+      setStatus(`正在還原上次檔案：${saved.name}…`, "info");
+      try {
+        const ab = saved.data;
+        const isLegacyXls = /\.xls$/i.test(saved.name) && !/\.xlsx$/i.test(saved.name);
+        if (isLegacyXls) state.wb = await readWithSheetJsFallback(ab);
+        else {
+          try { state.wb = await readXlsxWorkbook(ab); }
+          catch (err) { if (err && err.message === "NO_DECOMPRESSION_STREAM") state.wb = await readWithSheetJsFallback(ab); else throw err; }
+        }
+        el.sheetSelect.innerHTML = state.wb.sheets.map((s, i) => `<option value="${i}">${htmlEsc(s.name)}</option>`).join("");
+        let bestIdx = 0;
+        if (saved.sheetName) {
+          const found = state.wb.sheets.findIndex((s) => s.name === saved.sheetName);
+          if (found >= 0) bestIdx = found;
+        } else {
+          let bestScore = -1;
+          for (let i = 0; i < state.wb.sheets.length; i++) {
+            const det = detectHeaderRowAndMap(await state.wb.loadSheetRows(state.wb.sheets[i]));
+            if (det.colMap.truck !== undefined && det.colMap.orderNo !== undefined && det.score > bestScore) { bestScore = det.score; bestIdx = i; }
+          }
+        }
+        el.sheetSelect.value = String(bestIdx);
+        await loadSelectedSheet(bestIdx);
+      } catch (_e) {
+        setStatus("", "");
+      }
+    })();
   })();
   </script>
 </body>
