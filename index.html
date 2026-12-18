@@ -9,8 +9,8 @@
   <meta name="apple-mobile-web-app-title" content="派車分卡" />
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#0f2c4c" />
-  <link rel="apple-touch-icon" href="IMG_1564.jpeg" />
-  <title>派車表獨立分卡工具（v12.8 每單新增 🧸 IKEA 速查工具版）</title>
+  <link rel="apple-touch-icon" href="IMG_0128.webp" />
+  <title>派車表獨立分卡工具（v12.9 麥克風長駐・點齊變藍・精簡卡片版）</title>
   <style>
     :root {
       --navy: #0f2c4c;
@@ -404,9 +404,9 @@
       border: 1.5px solid #f87171;
     }
     .hl-pill-btn.load.all-done {
-      background: #dc2626;
+      background: #2563eb;
       color: #ffffff;
-      border-color: #b91c1c;
+      border-color: #1d4ed8;
     }
     .hl-pill-btn.unload {
       background: #f0fdf4;
@@ -1488,9 +1488,9 @@
       border-color: #fca5a5;
     }
     .btn-red-outline.all-ok {
-      background: #dc2626;
+      background: #2563eb;
       color: #fff;
-      border-color: #b91c1c;
+      border-color: #1d4ed8;
     }
 
     /* Address Chinese translation in brackets */
@@ -1563,8 +1563,8 @@
     }
     .item-load-btn:active { transform: scale(0.94); }
     .item-load-btn.checked {
-      background: #dc2626;
-      border-color: #b91c1c;
+      background: #2563eb;
+      border-color: #1d4ed8;
       color: #fff;
     }
     .item-load-btn svg { width: 13px; height: 13px; display: block; }
@@ -1610,9 +1610,9 @@
       color: #b45309;
     }
     .load-qty-wrap.is-full {
-      border-color: #dc2626;
-      background: #fee2e2;
-      color: #b91c1c;
+      border-color: #2563eb;
+      background: #dbeafe;
+      color: #1e40af;
     }
     .load-qty-wrap input.load-qty-input {
       width: 28px;
@@ -1688,7 +1688,7 @@
       white-space: nowrap;
     }
     .mini-prog.load { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
-    .mini-prog.load.full { background: #dc2626; color: #fff; border-color: #b91c1c; }
+    .mini-prog.load.full { background: #2563eb; color: #fff; border-color: #1d4ed8; }
     .mini-prog.unload { background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; }
     .mini-prog.unload.full { background: #16a34a; color: #fff; border-color: #15803d; }
     .mini-prog.exempt { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
@@ -1830,7 +1830,7 @@
     /* KPI compact red/green styling */
     .kpi.load-kpi { background: #fef2f2; border-color: #fecaca; }
     .kpi.load-kpi .kpi-label, .kpi.load-kpi .kpi-val { color: #b91c1c; }
-    .kpi.load-kpi.full { background: #dc2626; border-color: #b91c1c; }
+    .kpi.load-kpi.full { background: #2563eb; border-color: #1d4ed8; }
     .kpi.load-kpi.full .kpi-label, .kpi.load-kpi.full .kpi-val { color: #fff; }
     .kpi.unload-kpi { background: #f0fdf4; border-color: #bbf7d0; }
     .kpi.unload-kpi .kpi-label, .kpi.unload-kpi .kpi-val { color: #15803d; }
@@ -2082,10 +2082,10 @@
       gap: 10px;
     }
     .stock-item:first-child { border-top: none; }
-    .stock-item.is-loaded { background: #fef2f2; }
+    .stock-item.is-loaded { background: #eff6ff; }
     .stock-item-main { flex: 1; min-width: 0; }
     .stock-item-name { font-size: 14px; font-weight: 700; color: #0f172a; line-height: 1.3; word-break: break-word; }
-    .stock-item.is-loaded .stock-item-name { color: #991b1b; }
+    .stock-item.is-loaded .stock-item-name { color: #1e40af; }
     .stock-item-sub { margin-top: 2px; font-size: 11.5px; color: #475569; display: flex; flex-wrap: wrap; gap: 6px; }
 
 
@@ -2225,7 +2225,7 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <h1>派車表獨立分卡工具（v12.8 每單新增 🧸 IKEA 速查工具版）</h1>
+        <h1>派車表獨立分卡工具（v12.9 麥克風長駐・點齊變藍・精簡卡片版）</h1>
         <p>@排單路線優化 → 電話已打變灰防重覆 → 錄音轉約客時間（12:00-12:30）→ SR/ASA 免點貨 → 上貨／落貨 → 拖動排序</p>
       </div>
       <div class="badges-row">
@@ -4895,7 +4895,35 @@
       cooldownTimer: null,
       teardownTimer: null,
       lastEndTs: 0,
+      keepAliveStream: null, // Persistent MediaStream to keep mic permission warm while tab is open
+      micPriming: false,
     };
+
+    function primePersistentMicStream() {
+      if (voiceEngine.keepAliveStream && voiceEngine.keepAliveStream.active) {
+        return Promise.resolve(voiceEngine.keepAliveStream);
+      }
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        return Promise.resolve(null);
+      }
+      if (voiceEngine.micPriming) return Promise.resolve(null);
+      voiceEngine.micPriming = true;
+      return navigator.mediaDevices.getUserMedia({ audio: true })
+        .then((stream) => {
+          voiceEngine.keepAliveStream = stream;
+          voiceEngine.micPriming = false;
+          stream.getTracks().forEach((tr) => {
+            tr.onended = () => {
+              if (voiceEngine.keepAliveStream === stream) voiceEngine.keepAliveStream = null;
+            };
+          });
+          return stream;
+        })
+        .catch(() => {
+          voiceEngine.micPriming = false;
+          return null;
+        });
+    }
 
     function cancelApptBlurRender() {
       if (apptBlurRenderTimer) { clearTimeout(apptBlurRenderTimer); apptBlurRenderTimer = null; }
@@ -5501,6 +5529,9 @@
       const prevSavedVal = state.apptMap.get(stopKey) || "";
       try { if (navigator.vibrate) navigator.vibrate(10); } catch (_e) {}
       showToast(prevSavedVal ? "🎤 聆聽中…講出新時間即自動覆蓋" : "🎤 聆聽中…請講出約客時間（例：十二點至十二點半）");
+
+      // Keep microphone permission stream warm during this session (helps avoid repeated browser prompts)
+      primePersistentMicStream();
 
       const req = { stopKey, barEl, prevSavedVal, retryCount: 0 };
 
@@ -6316,7 +6347,7 @@
       // KPIs
       el.kpiStrip.innerHTML = [
         { lbl: "車號", val: base.truck, cls: "highlight" },
-        { lbl: "點貨(紅剔)", val: loadableCnt > 0 ? `${loadedCnt}/${loadableCnt}` : "免點", cls: `load-kpi${allLoaded ? " full" : ""}` },
+        { lbl: "點貨(齊轉藍)", val: loadableCnt > 0 ? `${loadedCnt}/${loadableCnt}` : "免點", cls: `load-kpi${allLoaded ? " full" : ""}` },
         { lbl: "落貨(綠剔)", val: `${unloadedCnt}/${base.totalItems}`, cls: `unload-kpi${allUnloaded ? " full" : ""}` },
         { lbl: "已完成站", val: `${doneCnt}/${base.totalStops}`, cls: doneCnt === base.totalStops && base.totalStops > 0 ? "done" : "" },
         { lbl: "送 / 裝", val: `${base.totalDel}/${base.totalAsmQ}` },
@@ -6685,7 +6716,6 @@
                   return `<button type="button" class="hl-pill-btn load${stL === stLoadable.length ? " all-done" : ""}" data-stop-loadall="${htmlEsc(stop.key)}"${disAttr}>上貨 ${stL}/${stLoadable.length}</button>`;
                 })() +
                 `<button type="button" class="hl-pill-btn unload${stop.items.filter(x => state.unloadedSet.has(x.itemKey)).length === stop.items.length ? " all-done" : ""}" data-stop-unloadall="${htmlEsc(stop.key)}"${disAttr}>落貨 ${stop.items.filter(x => state.unloadedSet.has(x.itemKey)).length}/${stop.items.length}</button>` +
-                `<button type="button" class="m-pill-btn" data-copy-stop="${htmlEsc(stop.key)}"${disAttr}>複製</button>` +
                 dispBadge +
               `</div>` +
               renderApptBarHtml(stop, { compact: false, isDone }) +
@@ -7270,10 +7300,13 @@
 
     el.gpsLocateBtn.addEventListener("click", () => requestCurrentGps(false));
 
-    // If geolocation permission was already granted earlier, fetch GPS silently on load
+    // If geolocation / microphone permissions were already granted earlier, warm them silently on load
     if (navigator.permissions && navigator.permissions.query) {
       navigator.permissions.query({ name: "geolocation" }).then((perm) => {
         if (perm && perm.state === "granted") requestCurrentGps(true);
+      }).catch(() => {});
+      navigator.permissions.query({ name: "microphone" }).then((perm) => {
+        if (perm && perm.state === "granted") primePersistentMicStream();
       }).catch(() => {});
     }
 
