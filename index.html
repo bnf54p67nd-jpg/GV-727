@@ -10,7 +10,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#0f2c4c" />
   <link rel="apple-touch-icon" href="IMG_0128.webp" />
-  <title>派車表獨立分卡工具（v12.10 去單內上貨掣・落貨做單版）</title>
+  <title>派車表獨立分卡工具（v12.11 小熊右滑退出・保留進度版）</title>
   <style>
     :root {
       --navy: #0f2c4c;
@@ -2141,7 +2141,12 @@
       display: flex;
       flex-direction: column;
       overflow: hidden;
+      will-change: transform;
+      touch-action: pan-y;
     }
+    .ikea-tool-sheet.is-swiping { transition: none !important; }
+    .ikea-tool-sheet.is-returning { transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
+    .ikea-tool-sheet.is-closing { transition: transform 0.18s ease-out; }
     @media (min-width: 900px) {
       .ikea-tool-sheet {
         max-width: 1040px;
@@ -2225,7 +2230,7 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <h1>派車表獨立分卡工具（v12.10 去單內上貨掣・落貨做單版）</h1>
+        <h1>派車表獨立分卡工具（v12.11 小熊右滑退出・保留進度版）</h1>
         <p>@排單路線優化 → 電話已打變灰防重覆 → 錄音轉約客時間（12:00-12:30）→ SR/ASA 免點貨 → 上貨／落貨 → 拖動排序</p>
       </div>
       <div class="badges-row">
@@ -5915,10 +5920,23 @@
       syncModalBodyLock();
     }
 
+    let ikeaSwipeCloseTimer = null;
+    function resetIkeaSheetMotion() {
+      if (ikeaSwipeCloseTimer) { clearTimeout(ikeaSwipeCloseTimer); ikeaSwipeCloseTimer = null; }
+      const sheet = el.ikeaToolOverlay.querySelector(".ikea-tool-sheet");
+      if (sheet) {
+        sheet.classList.remove("is-swiping", "is-returning", "is-closing");
+        sheet.style.transform = "";
+      }
+      el.ikeaToolOverlay.style.background = "";
+    }
+
     function closeIkeaToolModal() {
+      resetIkeaSheetMotion();
       state.ikeaToolOpen = false;
       el.ikeaToolOverlay.classList.add("hidden");
       syncModalBodyLock();
+      if (state.baseModel) renderResultPanel();
     }
 
     let toastTimer = null;
@@ -7612,9 +7630,84 @@ el.viewCardsBtn.addEventListener("click", () => { state.viewMode = "cards"; appl
       showToast("已重置點貨記錄");
     });
 
-    // IKEA Quick-Lookup Tool Modal bindings
+    // IKEA Quick-Lookup Tool Modal bindings + Swipe Left-to-Right to exit
     el.ikeaToolBackBtn.addEventListener("click", closeIkeaToolModal);
     el.ikeaToolCloseBtn.addEventListener("click", closeIkeaToolModal);
+    (() => {
+      const sheet = el.ikeaToolOverlay.querySelector(".ikea-tool-sheet");
+      if (!sheet) return;
+      let sw = null;
+
+      sheet.addEventListener("touchstart", (e) => {
+        if (!state.ikeaToolOpen || e.touches.length !== 1 || e.target.closest("input, select, textarea")) { sw = null; return; }
+        const t = e.touches[0];
+        sw = { startX: t.clientX, startY: t.clientY, startT: Date.now(), mode: "pending", lastDx: 0 };
+      }, { passive: true });
+
+      sheet.addEventListener("touchmove", (e) => {
+        if (!sw || !state.ikeaToolOpen || e.touches.length !== 1) return;
+        const t = e.touches[0];
+        const dx = t.clientX - sw.startX;
+        const dy = t.clientY - sw.startY;
+
+        if (sw.mode === "pending") {
+          if (Math.abs(dy) > 10 && Math.abs(dy) >= Math.abs(dx)) {
+            sw.mode = "vertical";
+            return;
+          }
+          if (dx > 14 && dx > Math.abs(dy) * 1.35) {
+            sw.mode = "horizontal";
+            sheet.classList.remove("is-returning", "is-closing");
+            sheet.classList.add("is-swiping");
+          } else if (dx < -14) {
+            sw.mode = "vertical";
+            return;
+          } else {
+            return;
+          }
+        }
+
+        if (sw.mode === "horizontal") {
+          e.preventDefault();
+          const clampedDx = Math.max(0, dx);
+          sw.lastDx = clampedDx;
+          sheet.style.transform = `translate3d(${Math.round(clampedDx)}px, 0, 0)`;
+          const prog = Math.min(1, clampedDx / Math.max(240, window.innerWidth * 0.72));
+          el.ikeaToolOverlay.style.background = `rgba(15, 23, 42, ${(0.58 * (1 - prog * 0.75)).toFixed(3)})`;
+        }
+      }, { passive: false });
+
+      const finishIkeaSwipe = (cancelled) => {
+        if (!sw) return;
+        const cur = sw;
+        sw = null;
+        if (cur.mode !== "horizontal") return;
+
+        const dt = Math.max(1, Date.now() - cur.startT);
+        const vx = cur.lastDx / dt;
+        const shouldClose = !cancelled && (cur.lastDx >= Math.min(100, window.innerWidth * 0.25) || (vx >= 0.55 && cur.lastDx >= 46));
+
+        sheet.classList.remove("is-swiping");
+        if (shouldClose) {
+          sheet.classList.add("is-closing");
+          sheet.style.transform = `translate3d(${Math.ceil(window.innerWidth)}px, 0, 0)`;
+          el.ikeaToolOverlay.style.background = "rgba(15, 23, 42, 0)";
+          try { if (navigator.vibrate) navigator.vibrate(8); } catch (_e) {}
+          ikeaSwipeCloseTimer = setTimeout(() => {
+            ikeaSwipeCloseTimer = null;
+            closeIkeaToolModal();
+          }, 175);
+        } else {
+          sheet.classList.add("is-returning");
+          sheet.style.transform = "";
+          el.ikeaToolOverlay.style.background = "";
+          setTimeout(() => sheet.classList.remove("is-returning"), 230);
+        }
+      };
+
+      sheet.addEventListener("touchend", () => finishIkeaSwipe(false), { passive: true });
+      sheet.addEventListener("touchcancel", () => finishIkeaSwipe(true), { passive: true });
+    })();
     el.ikeaToolOverlay.addEventListener("click", (e) => { if (e.target === el.ikeaToolOverlay) closeIkeaToolModal(); });
 
     document.addEventListener("keydown", (e) => {
