@@ -10,7 +10,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#0f2c4c" />
   <link rel="apple-touch-icon" href="IMG_0128.webp" />
-  <title>派車表獨立分卡工具（v12.7 修復車號站數與時段單數統計・自動拆站版）</title>
+  <title>派車表獨立分卡工具（v12.8 每單新增 🧸 IKEA 速查工具版）</title>
   <style>
     :root {
       --navy: #0f2c4c;
@@ -2088,6 +2088,128 @@
     .stock-item.is-loaded .stock-item-name { color: #991b1b; }
     .stock-item-sub { margin-top: 2px; font-size: 11.5px; color: #475569; display: flex; flex-wrap: wrap; gap: 6px; }
 
+
+    /* ========= v12.8 Per-Order 🧸 IKEA Quick-Lookup Tool Button & Modal ========= */
+    .ikea-tool-btn {
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      padding: 0;
+      border-radius: 10px;
+      border: 1.5px solid #f59e0b;
+      background: #fffbeb;
+      font-size: 21px;
+      line-height: 1;
+      cursor: pointer;
+      touch-action: manipulation;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.1);
+      transition: transform 0.1s, background 0.12s, opacity 0.12s;
+    }
+    .ikea-tool-btn:hover { background: #fef3c7; }
+    .ikea-tool-btn:active { transform: scale(0.91); opacity: 0.85; }
+    .sc-mini-actions {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      margin-top: 2px;
+    }
+    .sc-mini-actions .copy-mini { margin-top: 0; }
+    .ikea-tool-btn.compact-tbl {
+      width: auto;
+      height: 24px;
+      min-height: 24px;
+      padding: 0 6px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      box-shadow: none;
+    }
+
+    .ikea-tool-overlay {
+      z-index: 350;
+    }
+    .ikea-tool-sheet {
+      width: 100%;
+      max-width: 100%;
+      height: 100dvh;
+      max-height: 100vh;
+      background: #0f172a;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    @media (min-width: 900px) {
+      .ikea-tool-sheet {
+        max-width: 1040px;
+        height: 92vh;
+        max-height: 92vh;
+        border-radius: 16px;
+        box-shadow: 0 20px 56px rgba(0, 0, 0, 0.42);
+      }
+    }
+    .ikea-tool-head {
+      background: #0058A3;
+      color: #ffffff;
+      padding: calc(10px + var(--safe-top)) calc(12px + var(--safe-right)) 10px calc(12px + var(--safe-left));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+      border-bottom: 2px solid #FFDB00;
+    }
+    @media (min-width: 900px) {
+      .ikea-tool-head { padding: 11px 16px; }
+    }
+    .ikea-tool-title {
+      flex: 1;
+      min-width: 0;
+      text-align: center;
+      font-size: 15.5px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .ikea-head-btn {
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 36px;
+      padding: 5px 12px;
+      border-radius: 9px;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      touch-action: manipulation;
+      white-space: nowrap;
+      border: 1.5px solid transparent;
+    }
+    .ikea-head-btn.back {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+    }
+    .ikea-head-btn.close {
+      background: #FFDB00;
+      border-color: #eab308;
+      color: #0f172a;
+    }
+    .ikea-head-btn:active { opacity: 0.82; transform: scale(0.95); }
+    .ikea-tool-frame {
+      width: 100%;
+      flex: 1;
+      border: none;
+      background: #ffffff;
+      display: block;
+    }
+
     .hidden { display: none !important; }
     .footer-hint { text-align: center; font-size: 12px; color: #64748b; margin: 12px 0 6px; }
   </style>
@@ -2103,7 +2225,7 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <h1>派車表獨立分卡工具（v12.7 修復車號站數與時段單數統計・自動拆站版）</h1>
+        <h1>派車表獨立分卡工具（v12.8 每單新增 🧸 IKEA 速查工具版）</h1>
         <p>@排單路線優化 → 電話已打變灰防重覆 → 錄音轉約客時間（12:00-12:30）→ SR/ASA 免點貨 → 上貨／落貨 → 拖動排序</p>
       </div>
       <div class="badges-row">
@@ -2152,6 +2274,7 @@
             <li><strong>一鍵打電話防重覆＋錄音即時輸入自動覆蓋</strong>：撳電話按鈕致電後會自動<strong>變灰色並顯示「✓ 已打」</strong>（旁邊 ↺ 可重設，仍可再撳重撥）；每張單均設有 <strong>🎤 錄音</strong> 約客時間欄，講粵語（如「十二點至十二點半」、「兩點半到三點」、「兩點廿五分至三點」、「兩點搭三至兩點搭九」）會<strong>即時直接輸入框內並自動覆蓋舊時間</strong>，轉成 <strong>12:00-12:30</strong> 格式同步儲存，亦支援 iPhone 鍵盤 🎤 語音即時覆蓋。</li>
             <li><strong>一鍵快速跳轉</strong>：右下角設有 <strong>⬆️（一鍵回 #1）</strong> 同 <strong>⬇️（一鍵跳至已完成單位置）</strong>，單多時隨時秒速跳轉。</li>
             <li><strong>完成自動置底＋英文地址譯址</strong>：點選完成方格顯示 <strong>綠剔 ✅</strong> 後，全單會灰掉鎖定並<strong>自動順序移去最下方</strong>，唔再頂住未送嘅單；取消綠剔即刻<strong>復位返去原本位置</strong>。含英文地址會自動喺括號附上中文譯址。</li>
+            <li><strong>🧸 一鍵開 IKEA 師傅速查工具</strong>：每張單（卡片、表格及專注模式）均附有 <strong>🧸</strong> 按鈕，點一下即全螢幕彈出 <code>ikea_master_tool.html</code>，關掉後保留你原本嘅點貨與排單進度（兩個 HTML 請放於同一資料夾或 GitHub 倉庫）。</li>
           </ol>
         </div>
       </details>
@@ -2311,6 +2434,18 @@
         <button id="stockCheckAllBtn" type="button" class="btn btn-red btn-sm">全部點齊</button>
       </div>
       <div id="stockBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- IKEA Master Quick-Lookup Tool Modal (🧸) -->
+  <div id="ikeaToolOverlay" class="modal-overlay ikea-tool-overlay hidden" role="dialog" aria-modal="true" aria-label="IKEA 師傅速查工具">
+    <div class="modal-sheet ikea-tool-sheet">
+      <div class="ikea-tool-head">
+        <button id="ikeaToolBackBtn" type="button" class="ikea-head-btn back">← 返回</button>
+        <div class="ikea-tool-title">🧸 IKEA 師傅速查工具</div>
+        <button id="ikeaToolCloseBtn" type="button" class="ikea-head-btn close">✕ 關閉</button>
+      </div>
+      <iframe id="ikeaToolFrame" class="ikea-tool-frame" title="IKEA 師傅常用資料速查工具"></iframe>
     </div>
   </div>
 
@@ -4265,6 +4400,8 @@
       focusStopKey: null,
       stockModalOpen: false,
       stockFilter: "ALL",      // "ALL" | "TODO" | "DONE"
+      ikeaToolOpen: false,
+      ikeaToolLoaded: false,
     };
 
     const el = {
@@ -4346,6 +4483,10 @@
       stockFilterTabs: document.getElementById("stockFilterTabs"),
       stockCheckAllBtn: document.getElementById("stockCheckAllBtn"),
       stockBody: document.getElementById("stockBody"),
+      ikeaToolOverlay: document.getElementById("ikeaToolOverlay"),
+      ikeaToolBackBtn: document.getElementById("ikeaToolBackBtn"),
+      ikeaToolCloseBtn: document.getElementById("ikeaToolCloseBtn"),
+      ikeaToolFrame: document.getElementById("ikeaToolFrame"),
       scrollGlowTop: document.getElementById("scrollGlowTop"),
       scrollGlowBottom: document.getElementById("scrollGlowBottom"),
       toast: document.getElementById("toast"),
@@ -5728,8 +5869,25 @@
     function saveOrder() { if (state.baseModel) safeStorageSet(orderKey(state.baseModel), JSON.stringify({ mode: state.orderMode, keys: state.orderedKeys })); }
 
     function syncModalBodyLock() {
-      const open = Boolean(state.focusStopKey) || Boolean(state.stockModalOpen);
+      const open = Boolean(state.focusStopKey) || Boolean(state.stockModalOpen) || Boolean(state.ikeaToolOpen);
       document.body.classList.toggle("modal-open", open);
+    }
+
+    function openIkeaToolModal() {
+      stopActiveVoiceRec(true);
+      if (!state.ikeaToolLoaded) {
+        el.ikeaToolFrame.src = "./ikea_master_tool.html";
+        state.ikeaToolLoaded = true;
+      }
+      state.ikeaToolOpen = true;
+      el.ikeaToolOverlay.classList.remove("hidden");
+      syncModalBodyLock();
+    }
+
+    function closeIkeaToolModal() {
+      state.ikeaToolOpen = false;
+      el.ikeaToolOverlay.classList.add("hidden");
+      syncModalBodyLock();
     }
 
     let toastTimer = null;
@@ -6405,7 +6563,7 @@
                     : `<span class="mini-prog exempt">${htmlEsc(getStopExemptLabel(stop))}</span>`;
                   return `<div class="stop-prog-row">${loadPill}<span class="mini-prog unload${stU === stop.items.length ? " full" : ""}">落${stU}/${stop.items.length}</span></div>`;
                 })() +
-                `<button type="button" class="copy-mini" data-copy-stop="${htmlEsc(stop.key)}"${disAttr}>複製</button>` +
+                `<div class="sc-mini-actions"><button type="button" class="copy-mini" data-copy-stop="${htmlEsc(stop.key)}"${disAttr}>複製</button><button type="button" class="ikea-tool-btn compact-tbl" data-open-ikea-tool="1" title="開啟 IKEA 師傅速查工具" aria-label="開啟 IKEA 師傅速查工具"${disAttr}>🧸</button></div>` +
               `</div>` +
             `</div>` +
             `<div class="sc-right-wrap lock-zone">` +
@@ -6519,6 +6677,7 @@
                 (stop.telUrl ? renderPhoneBtnHtml(stop, { digits: stop.phone, label: stop.phone, variant: "card", isDone, isAlt: false }) : "") +
                 altBtns +
                 (stop.mapUrl ? `<a class="pin-btn" href="${htmlEsc(stop.mapUrl)}" aria-label="${htmlEsc(stop.geo.label)}"${disAttr}>${MAP_ICON_HTML}</a>` : "") +
+                `<button type="button" class="ikea-tool-btn" data-open-ikea-tool="1" title="開啟 IKEA 師傅速查工具" aria-label="開啟 IKEA 師傅速查工具"${disAttr}>🧸</button>` +
                 (() => {
                   const stLoadable = getStopLoadableItems(stop);
                   if (!stLoadable.length) return "";
@@ -6536,6 +6695,16 @@
         );
       }
       el.mobileCards.innerHTML = mParts.join("");
+
+      // Bind 🧸 IKEA quick-lookup tool buttons
+      el.previewRoot.querySelectorAll("[data-open-ikea-tool]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const card = btn.closest("[data-stop-card]");
+          if (card && card.classList.contains("is-done-card")) return;
+          openIkeaToolModal();
+        });
+      });
 
       // Bind copy buttons
       el.previewRoot.querySelectorAll("[data-copy-stop]").forEach((btn) => {
@@ -6754,6 +6923,7 @@
               (stop.telUrl ? renderPhoneBtnHtml(stop, { digits: stop.phone, label: stop.phone, variant: "card", isDone, isAlt: false }) : "") +
               altBtns +
               (stop.mapUrl ? `<a class="pin-btn" href="${htmlEsc(stop.mapUrl)}" aria-label="${htmlEsc(stop.geo.label)}"${disAttr}>${MAP_ICON_HTML}</a>` : "") +
+              `<button type="button" class="ikea-tool-btn" data-open-ikea-tool="1" title="開啟 IKEA 師傅速查工具" aria-label="開啟 IKEA 師傅速查工具"${disAttr}>🧸</button>` +
               `<button type="button" class="m-pill-btn" id="focusCopyBtn"${disAttr}>複製</button>` +
               dispBadge +
             `</div>` +
@@ -6793,6 +6963,12 @@
       bindLoadQtyInputs(el.focusBody, "data-f-load-qty", () => isDone);
       bindCallButtons(el.focusBody);
       bindApptControls(el.focusBody, () => isDone);
+      el.focusBody.querySelectorAll("[data-open-ikea-tool]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          if (!isDone) openIkeaToolModal();
+        });
+      });
       const copyB = document.getElementById("focusCopyBtn");
       if (copyB) copyB.addEventListener("click", () => { if (!isDone) copyText(buildStopCopyText(stop), `已複製 #${stop.seqNo}`); });
       const laB = document.getElementById("focusLoadAllBtn");
@@ -7410,10 +7586,16 @@ el.viewCardsBtn.addEventListener("click", () => { state.viewMode = "cards"; appl
       showToast("已重置點貨記錄");
     });
 
+    // IKEA Quick-Lookup Tool Modal bindings
+    el.ikeaToolBackBtn.addEventListener("click", closeIkeaToolModal);
+    el.ikeaToolCloseBtn.addEventListener("click", closeIkeaToolModal);
+    el.ikeaToolOverlay.addEventListener("click", (e) => { if (e.target === el.ikeaToolOverlay) closeIkeaToolModal(); });
+
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         if (voiceRecState) stopActiveVoiceRec(true);
         else if (dragState) finishDrag(false);
+        else if (state.ikeaToolOpen) closeIkeaToolModal();
         else if (state.focusStopKey) closeFocusModal();
         else if (state.stockModalOpen) closeStockModal();
       }
