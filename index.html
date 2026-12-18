@@ -538,16 +538,16 @@
     }
 /* ========= v8 Route Options & ETA Bar ========= */
     .route-eta-strip {
-      display: flex;
+      display: inline-flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 7px;
-      margin: 0 0 9px;
-      padding: 8px 10px;
-      border-radius: 10px;
+      gap: 6px;
+      margin: 0 0 8px;
+      padding: 4px 10px;
+      border-radius: 999px;
       background: #ffffff;
-      border: 1.5px solid #bfdbfe;
-      box-shadow: 0 1px 4px rgba(37, 99, 235, 0.08);
+      border: 1px solid #bfdbfe;
+      box-shadow: none;
     }
     .eta-pill {
       display: inline-flex;
@@ -558,12 +558,12 @@
       color: var(--navy);
     }
     .eta-val {
-      font-size: 15px;
+      font-size: 13px;
       font-weight: 900;
       color: #1d4ed8;
       background: #eff6ff;
       border: 1px solid #bfdbfe;
-      padding: 2px 9px;
+      padding: 1px 8px;
       border-radius: 999px;
       font-variant-numeric: tabular-nums;
     }
@@ -2571,10 +2571,10 @@
           </label>
         </div>
         <div id="routeEtaStrip" class="route-eta-strip">
-          <span class="eta-pill">⏱ 當前路線總需時：<span id="routeEtaVal" class="eta-val">計算中…</span></span>
-          <span id="routeEtaSub" class="eta-sub"></span>
+          <span class="eta-pill">⏱ 總需時：<span id="routeEtaVal" class="eta-val">計算中…</span></span>
+          <span id="routeEtaSub" class="eta-sub hidden"></span>
           <span id="routeEtaCompare" class="eta-compare hidden"></span>
-          <span class="eta-gmaps-note">按全路線順序估算（實際塞車以 Google Maps 為準）</span>
+          <span class="eta-gmaps-note hidden"></span>
         </div>
         <div id="gpsFirstBox" class="gps-first-box">
           <div class="gps-first-main">
@@ -6518,7 +6518,7 @@
       const out = [
         `${state.baseModel.truck}${state.baseModel.serviceDate ? " (" + state.baseModel.serviceDate + ")" : ""}｜${state.baseModel.totalStops}站 / ${state.baseModel.totalOrders}單 / 總安裝:${state.baseModel.totalAsmT}`,
         `路線：ATL Block A → ${ordered.map((s) => `#${s.seqNo} ${s.geo.label}`).join(" → ")} → 清河邨`,
-        `預計全路線總需時：${formatDurationZh(estimateFullRouteMetrics(routeTargets).totalMins)}（約 ${estimateFullRouteMetrics(routeTargets).totalKm} 公里）`,
+        `總需時：${formatDurationZh(estimateFullRouteMetrics(routeTargets).totalMins)}`,
       ];
       legs.forEach((lg) => out.push(`${lg.label}：${lg.url}`));
       out.push("");
@@ -7120,8 +7120,9 @@
 
       const routeTargets = activeStops.length ? activeStops : orderedStops;
       const { legs, omitNote } = buildRouteLegs(routeTargets);
+      const etaTag = activeStops.length ? ` · ⏱${formatDurationZh(curEta.totalMins)}` : "";
       el.routeLinks.innerHTML = activeStops.length
-        ? legs.map((lg) => `<a class="route-link-btn" href="${htmlEsc(lg.url)}">🧭 ${htmlEsc(lg.label)}</a>`).join("")
+        ? legs.map((lg, li) => `<a class="route-link-btn" href="${htmlEsc(lg.url)}">🧭 ${htmlEsc(lg.label)}${li === 0 ? htmlEsc(etaTag) : ""}</a>`).join("")
         : `<span class="mini-prog unload full" style="font-size:13px;padding:6px 12px;">✅ 全部 ${base.totalStops} 站已完成，可以返清河邨收工！</span>`;
       const extraNote = (doneStops.length && activeStops.length) ? `（路線導航已自動略過底部 ${doneStops.length} 個已完成站點）` : "";
       const fullOmitNote = [omitNote, extraNote].filter(Boolean).join(" ");
