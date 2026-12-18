@@ -10,7 +10,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#0f2c4c" />
   <link rel="apple-touch-icon" href="IMG_1523.jpeg" />
-  <title>MoMo Tools (v12.38 補丁)</title>
+  <title>MoMo Tools (v12.39 補丁)</title>
   <style>
     :root {
       --navy: #0f2c4c;
@@ -1258,7 +1258,7 @@
       font-family: inherit; cursor: pointer; touch-action: manipulation;
     }
     .m-pill-btn.call { background: #eff6ff; border-color: #93c5fd; color: #1d4ed8; }
-    /* ========= v12.38 Called Phone (Grey) & Voice Appointment Time Bar ========= */
+    /* ========= v12.39 Called Phone (Grey) & Voice Appointment Time Bar ========= */
     .call-btn-group {
       display: inline-flex;
       align-items: center;
@@ -1529,8 +1529,8 @@
       body.has-sticky-bar { padding-bottom: 28px; }
     }
 
-    .mode-cards .sheet-scroll { display: none; }
-    .mode-cards .mobile-cards { display: flex; }
+    .sheet-scroll { display: none !important; }
+    .mobile-cards { display: flex !important; }
 
     .toast {
       position: fixed; bottom: calc(130px + var(--safe-bottom)); left: 50%;
@@ -1549,7 +1549,7 @@
     .quick-jump-dock {
       position: fixed;
       right: calc(12px + var(--safe-right));
-      bottom: calc(74px + var(--safe-bottom));
+      bottom: calc(20px + var(--safe-bottom));
       z-index: 95;
       display: flex;
       align-items: center;
@@ -1608,7 +1608,7 @@
       animation: jumpFlashPulse 0.95s ease-out;
     }
 
-    /* ========= v12.38 Focus & Stock Modal Swipe Left-to-Right Exit ========= */
+    /* ========= v12.39 Focus & Stock Modal Swipe Left-to-Right Exit ========= */
     .focus-sheet,
     .stock-sheet {
       will-change: transform;
@@ -1726,7 +1726,7 @@
     }
     .item-load-btn.lg svg { width: 16px; height: 16px; }
 
-    /* ========= v12.38 Per-Item Stock-Check Quantity Box (0/3, 0/1) ========= */
+    /* ========= v12.39 Per-Item Stock-Check Quantity Box (0/3, 0/1) ========= */
     .item-load-ctrl {
       display: inline-flex;
       align-items: center;
@@ -1843,7 +1843,7 @@
     .mini-prog.exempt { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
     .mini-prog.exempt-asa { background: #eef2ff; color: #3730a3; border: 1px solid #c7d2fe; }
 
-    /* ========= v12.38 SR (收貨) & ASA (客屋存貨) Exempt Badges ========= */
+    /* ========= v12.39 SR (收貨) & ASA (客屋存貨) Exempt Badges ========= */
     .no-load-badge {
       display: inline-flex;
       align-items: center;
@@ -2272,7 +2272,7 @@
     .stock-item-sub { margin-top: 2px; font-size: 11.5px; color: #475569; display: flex; flex-wrap: wrap; gap: 6px; }
 
 
-    /* ========= v12.38 Per-Order 🧸 IKEA Quick-Lookup Tool Button & Modal ========= */
+    /* ========= v12.39 Per-Order 🧸 IKEA Quick-Lookup Tool Button & Modal ========= */
     .ikea-tool-btn {
       font-family: inherit;
       display: inline-flex;
@@ -2502,7 +2502,7 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <h1>MoMo Tools (v12.38 補丁)</h1>
+        <h1>MoMo Tools (v12.39 補丁)</h1>
         <p>@排單路線優化 → 電話已打變灰防重覆 → 錄音轉約客時間（12:00-12:30）→ SR/ASA 免點貨 → 上貨／落貨 → 拖動排序</p>
       </div>
       <div class="badges-row">
@@ -2589,12 +2589,6 @@
     <section id="resultPanel" class="panel hidden">
       <div class="summary-bar">
         <div class="kpis" id="kpiStrip"></div>
-        <div class="export-group">
-          <button id="shareOneBtn" type="button" class="btn btn-green hidden">↗ 分享 / 儲存 Excel</button>
-          <button id="exportOneBtn" type="button" class="btn btn-primary">⬇ 下載本車 Excel</button>
-          <button id="exportAllBtn" type="button" class="btn btn-navy">📚 全車隊（每車一分頁）</button>
-          <button id="copyTextBtn" type="button" class="btn btn-outline">複製文字摘要</button>
-        </div>
       </div>
 
       <!-- @排單 Route Overview Box -->
@@ -2650,7 +2644,6 @@
         <div class="seg-group" id="slotFilters"></div>
         <div class="seg-group">
           <button id="viewCardsBtn" type="button" class="seg-btn active">iPhone 卡片</button>
-          <button id="viewTableBtn" type="button" class="seg-btn">Excel 分卡表</button>
         </div>
       </div>
 
@@ -2669,22 +2662,13 @@
         </div>
         <div id="mobileCards" class="mobile-cards"></div>
       </div>
-      <div id="legendNote" class="legend-note"></div>
     </section>
-
-    <p class="footer-hint">葵涌 ATL Block A 出發 → 按送貨時段及路網自動 @排單 → 上水清河邨收工；全部讀寫與排序均於本機離線完成。</p>
   </main>
 
   <!-- Floating Quick-Jump Buttons: ⬆️ Back to #1, ⬇️ Jump to Completed Section -->
   <div id="quickJumpDock" class="quick-jump-dock hidden" aria-label="快速跳轉按鈕">
     <button id="jumpTopBtn" type="button" class="quick-jump-btn jump-top" title="一鍵回 #1" aria-label="一鍵回 #1">⬆️</button>
     <button id="jumpDoneBtn" type="button" class="quick-jump-btn jump-done no-done" title="一鍵至完成單位置" aria-label="一鍵至完成單位置">⬇️</button>
-  </div>
-
-  <div id="stickyBar" class="sticky-bar hidden">
-    <button id="stickyShareBtn" type="button" class="btn btn-green btn-share hidden">↗ 分享 / 存檔</button>
-    <button id="stickyExportBtn" type="button" class="btn btn-primary">⬇ 下載 Excel</button>
-    <button id="stickyCopyBtn" type="button" class="btn btn-outline">複製摘要</button>
   </div>
 
   <!-- Single-Order Streamlined Focus View Modal -->
@@ -4745,7 +4729,7 @@
       onlyWM: false,
       onlyLA: false,
       onlyPHD: false,
-      viewMode: isLikelyMobile ? "cards" : "table",
+      viewMode: "cards",
       doneSet: new Set(),      // stop keys (whole stop greyed & locked)
       unloadedSet: new Set(),  // itemKeys (green checkmark 已落貨)
       loadedSet: new Set(),    // itemKeys (red checkmark 點貨)
@@ -4786,10 +4770,6 @@
       truckChips: document.getElementById("truckChips"),
       resultPanel: document.getElementById("resultPanel"),
       kpiStrip: document.getElementById("kpiStrip"),
-      shareOneBtn: document.getElementById("shareOneBtn"),
-      exportOneBtn: document.getElementById("exportOneBtn"),
-      exportAllBtn: document.getElementById("exportAllBtn"),
-      copyTextBtn: document.getElementById("copyTextBtn"),
       routeBox: document.getElementById("routeBox"),
       routeEtaCompare: document.getElementById("routeEtaCompare"),
       routeModeBadge: document.getElementById("routeModeBadge"),
@@ -4813,21 +4793,15 @@
       routeOmitNote: document.getElementById("routeOmitNote"),
       slotFilters: document.getElementById("slotFilters"),
       viewCardsBtn: document.getElementById("viewCardsBtn"),
-      viewTableBtn: document.getElementById("viewTableBtn"),
       doneProgressText: document.getElementById("doneProgressText"),
       resetDoneBtn: document.getElementById("resetDoneBtn"),
       resetCalledBtn: document.getElementById("resetCalledBtn"),
       previewRoot: document.getElementById("previewRoot"),
       excelBoard: document.getElementById("excelBoard"),
       mobileCards: document.getElementById("mobileCards"),
-      legendNote: document.getElementById("legendNote"),
       quickJumpDock: document.getElementById("quickJumpDock"),
       jumpTopBtn: document.getElementById("jumpTopBtn"),
       jumpDoneBtn: document.getElementById("jumpDoneBtn"),
-      stickyBar: document.getElementById("stickyBar"),
-      stickyShareBtn: document.getElementById("stickyShareBtn"),
-      stickyExportBtn: document.getElementById("stickyExportBtn"),
-      stickyCopyBtn: document.getElementById("stickyCopyBtn"),
       openStockBtn: document.getElementById("openStockBtn"),
       stockBtnCount: document.getElementById("stockBtnCount"),
       focusOverlay: document.getElementById("focusOverlay"),
@@ -4860,8 +4834,8 @@
     };
 
     if (SUPPORTS_FILE_SHARE) {
-      el.shareOneBtn.classList.remove("hidden");
-      el.stickyShareBtn.classList.remove("hidden");
+      if (el.shareOneBtn) el.shareOneBtn.classList.remove("hidden");
+      if (el.stickyShareBtn) el.stickyShareBtn.classList.remove("hidden");
     }
 
     const doneKey = (m) => `${STORAGE_DONE_PFX}${m.serviceDate || "nodate"}_${m.truck}`;
@@ -4980,7 +4954,7 @@
     function saveCalledSet() { if (state.baseModel) safeStorageSet(calledKey(state.baseModel), JSON.stringify(Array.from(state.calledSet))); }
     function saveApptMap() { if (state.baseModel) safeStorageSet(apptKey(state.baseModel), JSON.stringify(Object.fromEntries(state.apptMap))); }
 
-    // ===================== v12.38 Call Tracking (Grey When Dialed) =====================
+    // ===================== v12.39 Call Tracking (Grey When Dialed) =====================
     function makeCallKey(stopKey, rawDigits) {
       const d = String(rawDigits || "").replace(/\D/g, "");
       return `${stopKey}__${d || "main"}`;
@@ -5052,7 +5026,7 @@
       });
     }
 
-    // ===================== v12.38 Spoken Cantonese/Chinese Time Parser & Real-Time Overwrite Voice Recorder =====================
+    // ===================== v12.39 Spoken Cantonese/Chinese Time Parser & Real-Time Overwrite Voice Recorder =====================
     function zhNumToInt(str) {
       const s = String(str || "").trim();
       if (!s) return NaN;
@@ -5272,7 +5246,7 @@
     let apptFlashKey = "";
     let apptFlashClearTimer = null;
 
-    // ===================== v12.38 Bulletproof Native SpeechRecognition Lifecycle Engine =====================
+    // ===================== v12.39 Bulletproof Native SpeechRecognition Lifecycle Engine =====================
     // Fixes iOS Safari "only 1st recording recognizes" bug:
     // - Never calls stop/abort re-entrantly inside onresult
     // - Tracks native WebKit SpeechRecognition state until onend ACTUALLY fires (strong refs prevent premature GC)
@@ -6950,13 +6924,13 @@
       const base = state.baseModel;
       if (!base) {
         el.resultPanel.classList.add("hidden");
-        el.stickyBar.classList.add("hidden");
+        if (el.stickyBar) el.stickyBar.classList.add("hidden");
         el.quickJumpDock.classList.add("hidden");
         document.body.classList.remove("has-sticky-bar");
         return;
       }
       el.resultPanel.classList.remove("hidden");
-      el.stickyBar.classList.remove("hidden");
+      if (el.stickyBar) el.stickyBar.classList.remove("hidden");
       el.quickJumpDock.classList.remove("hidden");
       document.body.classList.add("has-sticky-bar");
 
@@ -7629,7 +7603,7 @@
         });
       });
 
-      el.legendNote.textContent = base.legendText;
+      if (el.legendNote) el.legendNote.textContent = base.legendText;
       applyViewMode();
       if (state.focusStopKey) renderFocusModal();
       if (state.stockModalOpen) renderStockModal();
@@ -7918,7 +7892,7 @@
         const ds = buildParsedDataset(rows, sheetObj.name);
         if (!ds.valid) {
           state.dataset = null;
-          el.truckPanel.classList.add("hidden"); el.resultPanel.classList.add("hidden"); el.stickyBar.classList.add("hidden"); el.quickJumpDock.classList.add("hidden");
+          el.truckPanel.classList.add("hidden"); el.resultPanel.classList.add("hidden"); if (el.stickyBar) el.stickyBar.classList.add("hidden"); el.quickJumpDock.classList.add("hidden");
           document.body.classList.remove("has-sticky-bar");
           setStatus(`工作表「${sheetObj.name}」搵唔到派車明細欄（例如 Truck No. / Order No.），請切換「工作表」。`, "error");
           return;
@@ -7970,7 +7944,7 @@
       } catch (err) {
         console.error(err);
         state.wb = null; state.dataset = null;
-        el.truckPanel.classList.add("hidden"); el.resultPanel.classList.add("hidden"); el.stickyBar.classList.add("hidden"); el.quickJumpDock.classList.add("hidden");
+        el.truckPanel.classList.add("hidden"); el.resultPanel.classList.add("hidden"); if (el.stickyBar) el.stickyBar.classList.add("hidden"); el.quickJumpDock.classList.add("hidden");
         document.body.classList.remove("has-sticky-bar");
         setStatus(err.message || String(err), "error");
       }
@@ -8133,7 +8107,7 @@
       showToast("已對調自選起終點");
     });
 el.viewCardsBtn.addEventListener("click", () => { state.viewMode = "cards"; applyViewMode(); });
-    el.viewTableBtn.addEventListener("click", () => { state.viewMode = "table"; applyViewMode(); });
+    el.viewTableBtn.addEventListener("click", () => { state.viewMode = "cards"; applyViewMode(); });
 
     el.resetDoneBtn.addEventListener("click", () => {
       if (!state.baseModel) return;
