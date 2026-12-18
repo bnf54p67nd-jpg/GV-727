@@ -10,7 +10,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#0f2c4c" />
   <link rel="apple-touch-icon" href="IMG_0128.webp" />
-  <title>派車表獨立分卡工具（v12.9 麥克風長駐・點齊變藍・精簡卡片版）</title>
+  <title>派車表獨立分卡工具（v12.10 去單內上貨掣・落貨做單版）</title>
   <style>
     :root {
       --navy: #0f2c4c;
@@ -2225,7 +2225,7 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <h1>派車表獨立分卡工具（v12.9 麥克風長駐・點齊變藍・精簡卡片版）</h1>
+        <h1>派車表獨立分卡工具（v12.10 去單內上貨掣・落貨做單版）</h1>
         <p>@排單路線優化 → 電話已打變灰防重覆 → 錄音轉約客時間（12:00-12:30）→ SR/ASA 免點貨 → 上貨／落貨 → 拖動排序</p>
       </div>
       <div class="badges-row">
@@ -6657,9 +6657,7 @@
                   `<span class="m-qty-chip">送${it.delQty}／裝${it.asmQty}／時${it.asmTime}</span>` +
                 `</div>` +
               `</div>` +
-              `<div class="m-item-right">` +
-                renderLoadControlHtml(it, { btnAttr: "data-toggle-load", inputAttr: "data-load-qty", large: false, isDone }) +
-              `</div>` +
+
             `</div>`;
           }).join("");
           return `<div class="m-order${isAlt ? " alt-order" : ""}">` +
@@ -6709,12 +6707,7 @@
                 altBtns +
                 (stop.mapUrl ? `<a class="pin-btn" href="${htmlEsc(stop.mapUrl)}" aria-label="${htmlEsc(stop.geo.label)}"${disAttr}>${MAP_ICON_HTML}</a>` : "") +
                 `<button type="button" class="ikea-tool-btn" data-open-ikea-tool="1" title="開啟 IKEA 師傅速查工具" aria-label="開啟 IKEA 師傅速查工具"${disAttr}>🧸</button>` +
-                (() => {
-                  const stLoadable = getStopLoadableItems(stop);
-                  if (!stLoadable.length) return "";
-                  const stL = stLoadable.filter((x) => state.loadedSet.has(x.itemKey)).length;
-                  return `<button type="button" class="hl-pill-btn load${stL === stLoadable.length ? " all-done" : ""}" data-stop-loadall="${htmlEsc(stop.key)}"${disAttr}>上貨 ${stL}/${stLoadable.length}</button>`;
-                })() +
+
                 `<button type="button" class="hl-pill-btn unload${stop.items.filter(x => state.unloadedSet.has(x.itemKey)).length === stop.items.length ? " all-done" : ""}" data-stop-unloadall="${htmlEsc(stop.key)}"${disAttr}>落貨 ${stop.items.filter(x => state.unloadedSet.has(x.itemKey)).length}/${stop.items.length}</button>` +
                 dispBadge +
               `</div>` +
