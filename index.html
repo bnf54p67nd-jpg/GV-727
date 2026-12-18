@@ -10,7 +10,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#0f2c4c" />
   <link rel="apple-touch-icon" href="IMG_0128.webp" />
-  <title>派車表獨立分卡工具（v12.12 記憶上次檔案・🚨車隊匯報版）</title>
+  <title>派車表獨立分卡工具（v12.16 獨立 WM/LA/PHD 服務版）</title>
   <style>
     :root {
       --navy: #0f2c4c;
@@ -1029,6 +1029,30 @@
       border-right: 2px solid var(--card-accent, #2563eb);
     }
     .sc-disp.is-yes { background: #fee2e2; color: #b91c1c; }
+    .sc-svc-wm.is-yes { background: #fef3c7; color: #92400e; }
+    .sc-svc-la.is-yes { background: #e0f2fe; color: #0369a1; }
+    .sc-svc-phd.is-yes { background: #f3e8ff; color: #6b21a8; }
+    .badge-svc-wm {
+      display: inline-flex; align-items: center; min-height: 32px; padding: 3px 9px;
+      border-radius: 8px; font-size: 12px; font-weight: 800;
+      background: #fef3c7; color: #92400e; border: 1px solid #fcd34d;
+    }
+    .badge-svc-la {
+      display: inline-flex; align-items: center; min-height: 32px; padding: 3px 9px;
+      border-radius: 8px; font-size: 12px; font-weight: 800;
+      background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc;
+    }
+    .badge-svc-phd {
+      display: inline-flex; align-items: center; min-height: 32px; padding: 3px 9px;
+      border-radius: 8px; font-size: 12px; font-weight: 800;
+      background: #f3e8ff; color: #6b21a8; border: 1px solid #d8b4fe;
+    }
+    .kpi.svc-wm { background: #fffbeb; border-color: #fcd34d; }
+    .kpi.svc-wm .kpi-label, .kpi.svc-wm .kpi-val { color: #92400e; }
+    .kpi.svc-la { background: #f0f9ff; border-color: #7dd3fc; }
+    .kpi.svc-la .kpi-label, .kpi.svc-la .kpi-val { color: #0369a1; }
+    .kpi.svc-phd { background: #faf5ff; border-color: #d8b4fe; }
+    .kpi.svc-phd .kpi-label, .kpi.svc-phd .kpi-val { color: #6b21a8; }
 
     .orders-col { display: flex; flex-direction: column; min-width: 0; }
     .order-block {
@@ -1990,10 +2014,44 @@
       gap: 10px;
     }
     .focus-item:first-child { border-top: none; }
-    .focus-item.is-unloaded { background: #f0fdf4; }
+    .focus-item.is-unloaded { background: #ffffff; }
     .focus-item-main { flex: 1; min-width: 0; }
     .focus-item-name { font-size: 15px; font-weight: 700; color: #0f172a; line-height: 1.35; word-break: break-word; }
-    .focus-item.is-unloaded .focus-item-name { color: #15803d; }
+    .focus-item.is-unloaded .focus-item-name { color: #0f172a; }
+    .focus-unload-chk {
+      pointer-events: none !important;
+      cursor: default !important;
+      background: #ffffff !important;
+      border-color: #16a34a !important;
+      color: #16a34a !important;
+      box-shadow: none !important;
+    }
+    .focus-unload-chk.checked svg { stroke: #16a34a !important; }
+    .focus-unload-ctrl .load-qty-wrap {
+      border-color: #86efac;
+      background: #ffffff;
+      color: #15803d;
+    }
+    .focus-unload-ctrl .load-qty-wrap.is-partial {
+      border-color: #4ade80;
+      background: #f0fdf4;
+      color: #15803d;
+    }
+    .focus-unload-ctrl .load-qty-wrap.is-full {
+      border-color: #16a34a;
+      background: #ffffff;
+      color: #15803d;
+    }
+    .focus-unload-btn {
+      border-color: #4ade80 !important;
+      background: #f0fdf4 !important;
+      color: #15803d !important;
+    }
+    .focus-unload-btn.checked {
+      background: #16a34a !important;
+      border-color: #15803d !important;
+      color: #ffffff !important;
+    }
     .focus-item-sub {
       margin-top: 3px;
       display: flex;
@@ -2158,18 +2216,22 @@
       font-size: 15px;
       box-shadow: none;
     }
-    .is-done-card .report-tool-btn,
-    .focus-is-done .report-tool-btn {
+    .is-done-card .report-tool-btn {
       filter: grayscale(1);
       opacity: 0.48;
       pointer-events: none;
+    }
+    .focus-is-done .report-tool-btn {
+      filter: none;
+      opacity: 1;
+      pointer-events: auto;
     }
 
     .ikea-tool-overlay,
     .report-tool-overlay {
       z-index: 350;
     }
-    .ikea-tool-sheet,
+    .ikea-tool-sheet {
       width: 100%;
       max-width: 100%;
       height: 100dvh;
@@ -2178,6 +2240,7 @@
       display: flex;
       flex-direction: column;
       overflow: hidden;
+      position: relative;
       will-change: transform;
       touch-action: pan-y;
     }
@@ -2193,8 +2256,30 @@
       display: flex;
       flex-direction: column;
       overflow: hidden;
+      position: relative;
       will-change: transform;
       touch-action: pan-y;
+    }
+    .sheet-swipe-edge {
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 24px;
+      z-index: 25;
+      touch-action: none;
+      background: linear-gradient(90deg, rgba(255, 219, 0, 0.24) 0%, rgba(255, 219, 0, 0) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: auto;
+    }
+    .sheet-swipe-edge::after {
+      content: "›";
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1;
     }
     .report-tool-sheet.is-swiping { transition: none !important; }
     .report-tool-sheet.is-returning { transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
@@ -2291,7 +2376,7 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <h1>派車表獨立分卡工具（v12.12 記憶上次檔案・🚨車隊匯報版）</h1>
+        <h1>派車表獨立分卡工具（v12.16 獨立 WM/LA/PHD 服務版）</h1>
         <p>@排單路線優化 → 電話已打變灰防重覆 → 錄音轉約客時間（12:00-12:30）→ SR/ASA 免點貨 → 上貨／落貨 → 拖動排序</p>
       </div>
       <div class="badges-row">
@@ -2507,6 +2592,7 @@
   <!-- IKEA Master Quick-Lookup Tool Modal (🧸) -->
   <div id="ikeaToolOverlay" class="modal-overlay ikea-tool-overlay hidden" role="dialog" aria-modal="true" aria-label="IKEA 師傅速查工具">
     <div class="modal-sheet ikea-tool-sheet">
+      <div class="sheet-swipe-edge" data-swipe-edge="ikea" title="向右滑動退出" aria-label="向右滑動退出"></div>
       <div class="ikea-tool-head">
         <button id="ikeaToolBackBtn" type="button" class="ikea-head-btn back">← 返回</button>
         <div class="ikea-tool-title">🧸 IKEA 師傅速查工具</div>
@@ -2519,6 +2605,7 @@
   <!-- Fleet Report Modal (🚨, same size & exit logic as 🧸) -->
   <div id="reportToolOverlay" class="modal-overlay report-tool-overlay hidden" role="dialog" aria-modal="true" aria-label="車隊匯報">
     <div class="modal-sheet report-tool-sheet">
+      <div class="sheet-swipe-edge" data-swipe-edge="report" title="向右滑動退出" aria-label="向右滑動退出"></div>
       <div class="ikea-tool-head">
         <button id="reportToolBackBtn" type="button" class="ikea-head-btn back">← 返回</button>
         <div class="ikea-tool-title">🚨 車隊匯報</div>
@@ -3817,7 +3904,7 @@
               phone: item.phone, addr: item.addr, zone: item.zone || "", stair: item.stair,
               noRaw: item.noRaw || "",
               orderSet: new Set(),
-              items: [], hasDISP: false, hasDISM: false,
+              items: [], hasDISP: false, hasDISM: false, hasWM: false, hasLA: false, hasPHD: false,
             };
             allStops.push(cur);
           }
@@ -3830,6 +3917,9 @@
           if (item.stair > cur.stair) cur.stair = item.stair;
           if (item.hasDISP) cur.hasDISP = true;
           if (item.hasDISM) cur.hasDISM = true;
+          if (item.hasWM) cur.hasWM = true;
+          if (item.hasLA) cur.hasLA = true;
+          if (item.hasPHD) cur.hasPHD = true;
           cur.items.push(item);
         }
       }
@@ -3878,11 +3968,16 @@
         let remark = sc && rem ? (sc.includes(rem) ? sc : `${sc} / ${rem}`) : (sc || rem || "");
         if (addt && !remark.includes(addt)) remark = remark ? `${remark} / ${addt}` : addt;
         const svcU = svcInd.toUpperCase(), otU = orderType.toUpperCase();
+        const hasSvcToken = (tok) => new RegExp(`(?:^|[^A-Z0-9])${tok}(?:$|[^A-Z0-9])`).test(svcU) || new RegExp(`(?:^|[^A-Z0-9])${tok}(?:$|[^A-Z0-9])`).test(otU);
         const hasDISP = svcU.includes("DISP") || otU.includes("DISP") || dispQty !== 0;
         const hasDISM = svcU.includes("DISM") || otU.includes("DISM");
+        const hasWM = hasSvcToken("WM");
+        const hasLA = hasSvcToken("LA");
+        const hasPHD = hasSvcToken("PHD");
         const rec = {
           excelRow: rowObj.excelRow, truck, noRaw, noNum, isStopStart, serviceDate, slot, phone, orderNo, addr,
-          itemNo, itemDesc, svcInd, orderType, zone, delQty, asmQty, asmTime, dispQty, stair, remark, hasDISP, hasDISM,
+          itemNo, itemDesc, svcInd, orderType, zone, delQty, asmQty, asmTime, dispQty, stair, remark,
+          hasDISP, hasDISM, hasWM, hasLA, hasPHD,
         };
         records.push(rec);
         if (!truckRowsMap.has(truck)) truckRowsMap.set(truck, []);
@@ -3919,7 +4014,7 @@
         noMode
       );
 
-      let totalItems = 0, totalDel = 0, totalAsmQ = 0, totalAsmT = 0, dispStopsCount = 0;
+      let totalItems = 0, totalDel = 0, totalAsmQ = 0, totalAsmT = 0, dispStopsCount = 0, wmStopsCount = 0, laStopsCount = 0, phdStopsCount = 0;
       const allOrders = new Set();
       const altPhonesNotes = [];
 
@@ -3971,6 +4066,12 @@
         s.dispText = (s.hasDISP && s.hasDISM) ? "是\n(DISP+DISM)" : s.hasDISP ? "是\n(DISP)" : s.hasDISM ? "是\n(DISM)" : "否";
         s.hasDispDism = s.hasDISP || s.hasDISM;
         if (s.hasDispDism) dispStopsCount++;
+        s.wmText = s.hasWM ? "是\n(WM)" : "否";
+        s.laText = s.hasLA ? "是\n(LA)" : "否";
+        s.phdText = s.hasPHD ? "是\n(PHD)" : "否";
+        if (s.hasWM) wmStopsCount++;
+        if (s.hasLA) laStopsCount++;
+        if (s.hasPHD) phdStopsCount++;
 
         s.addrZh = translateAddressToZh(s.addr, s.zone);
         s.addrFull = s.addrZh ? `${s.addr}\n（${s.addrZh}）` : s.addr;
@@ -4012,7 +4113,7 @@
         stopMap, itemMap, allStops, origKeys, autoKeys, fastestKeys,
         totalStops: allStops.length,
         totalOrders: allOrders.size,
-        totalItems, totalDel, totalAsmQ, totalAsmT, dispStopsCount,
+        totalItems, totalDel, totalAsmQ, totalAsmT, dispStopsCount, wmStopsCount, laStopsCount, phdStopsCount,
         legendText: legendParts.join("　｜　"),
       };
     }
@@ -4446,6 +4547,7 @@
     const STORAGE_UNLD_PFX  = "dispatch_v6_unloaded_";
     const STORAGE_LOAD_PFX  = "dispatch_v6_loaded_";
     const STORAGE_LOADQTY_PFX = "dispatch_v12_loadqty_";
+    const STORAGE_UNLDQTY_PFX = "dispatch_v12_unldqty_";
     const STORAGE_CALLED_PFX  = "dispatch_v12_called_";
     const STORAGE_APPT_PFX    = "dispatch_v12_appt_";
     const STORAGE_AUTO_REOPT = "dispatch_v8_auto_reopt";
@@ -4474,6 +4576,7 @@
       unloadedSet: new Set(),  // itemKeys (green checkmark 已落貨)
       loadedSet: new Set(),    // itemKeys (red checkmark 點貨)
       loadedQtyMap: new Map(), // itemKey -> loaded count (number)
+      unloadedQtyMap: new Map(), // itemKey -> unloaded count (number)
       calledSet: new Set(),    // callKeys: stopKey__phoneDigits (greyed once dialed)
       apptMap: new Map(),      // stopKey -> appointment time string (e.g. "12:00-12:30")
       focusStopKey: null,
@@ -4587,6 +4690,7 @@
     const unldKey = (m) => `${STORAGE_UNLD_PFX}${m.serviceDate || "nodate"}_${m.truck}`;
     const loadKey = (m) => `${STORAGE_LOAD_PFX}${m.serviceDate || "nodate"}_${m.truck}`;
     const loadQtyKey = (m) => `${STORAGE_LOADQTY_PFX}${m.serviceDate || "nodate"}_${m.truck}`;
+    const unldQtyKey = (m) => `${STORAGE_UNLDQTY_PFX}${m.serviceDate || "nodate"}_${m.truck}`;
     const calledKey = (m) => `${STORAGE_CALLED_PFX}${m.serviceDate || "nodate"}_${m.truck}`;
     const apptKey = (m) => `${STORAGE_APPT_PFX}${m.serviceDate || "nodate"}_${m.truck}`;
 
@@ -4605,6 +4709,30 @@
         }
       } catch (_e) { state.apptMap = new Map(); }
       try { state.unloadedSet = new Set(JSON.parse(safeStorageGet(unldKey(model)) || "[]")); } catch (_e) { state.unloadedSet = new Set(); }
+      state.unloadedQtyMap = new Map();
+      try {
+        const rawUQty = JSON.parse(safeStorageGet(unldQtyKey(model)) || "{}");
+        if (rawUQty && typeof rawUQty === "object") {
+          for (const [k, v] of Object.entries(rawUQty)) {
+            const n = Math.floor(Number(v));
+            if (Number.isFinite(n) && n > 0) state.unloadedQtyMap.set(k, n);
+          }
+        }
+      } catch (_e) { state.unloadedQtyMap = new Map(); }
+      for (const s of model.allStops) {
+        for (const it of s.items) {
+          const target = getItemTargetQty(it);
+          if (state.unloadedQtyMap.has(it.itemKey)) {
+            const clamped = Math.min(target, Math.max(0, state.unloadedQtyMap.get(it.itemKey)));
+            if (clamped > 0) state.unloadedQtyMap.set(it.itemKey, clamped);
+            else state.unloadedQtyMap.delete(it.itemKey);
+            if (clamped >= target) state.unloadedSet.add(it.itemKey);
+            else state.unloadedSet.delete(it.itemKey);
+          } else if (state.unloadedSet.has(it.itemKey)) {
+            state.unloadedQtyMap.set(it.itemKey, target);
+          }
+        }
+      }
       try { state.loadedSet = new Set(JSON.parse(safeStorageGet(loadKey(model)) || "[]")); } catch (_e) { state.loadedSet = new Set(); }
       state.loadedQtyMap = new Map();
       try {
@@ -5788,7 +5916,112 @@
         });
       });
     }
-    function saveUnloadedSet() { if (state.baseModel) safeStorageSet(unldKey(state.baseModel), JSON.stringify(Array.from(state.unloadedSet))); }
+    function saveUnloadedSet() {
+      if (!state.baseModel) return;
+      safeStorageSet(unldKey(state.baseModel), JSON.stringify(Array.from(state.unloadedSet)));
+      safeStorageSet(unldQtyKey(state.baseModel), JSON.stringify(Object.fromEntries(state.unloadedQtyMap)));
+    }
+    function getItemUnloadedQty(it) {
+      if (!it) return 0;
+      const target = getItemTargetQty(it);
+      if (state.unloadedQtyMap.has(it.itemKey)) {
+        const v = Math.floor(Number(state.unloadedQtyMap.get(it.itemKey)));
+        return Number.isFinite(v) && v >= 0 ? Math.min(target, v) : 0;
+      }
+      return state.unloadedSet.has(it.itemKey) ? target : 0;
+    }
+    function setItemUnloadedQty(it, qty) {
+      if (!it) return false;
+      const target = getItemTargetQty(it);
+      const clean = Math.min(target, Math.max(0, Math.floor(Number(qty) || 0)));
+      if (clean > 0) state.unloadedQtyMap.set(it.itemKey, clean);
+      else state.unloadedQtyMap.delete(it.itemKey);
+      if (clean >= target) state.unloadedSet.add(it.itemKey);
+      else state.unloadedSet.delete(it.itemKey);
+      return clean >= target;
+    }
+    function renderFocusUnloadControlHtml(it, isDone = false) {
+      const target = getItemTargetQty(it);
+      const cur = getItemUnloadedQty(it);
+      const isFull = cur >= target;
+      const isPartial = cur > 0 && cur < target;
+      const disBtn = isDone ? ' disabled tabindex="-1" aria-disabled="true"' : "";
+      const disInp = isDone ? ' disabled tabindex="-1" aria-disabled="true"' : "";
+      return `<div class="item-load-ctrl lg focus-unload-ctrl">` +
+        `<label class="load-qty-wrap${isFull ? " is-full" : (isPartial ? " is-partial" : "")}" title="輸入已落貨數量（共 ${target} 件）">` +
+          `<input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" class="load-qty-input" data-f-unld-qty="${htmlEsc(it.itemKey)}" value="${cur}" aria-label="已落貨數量（共 ${target} 件）"${disInp} />` +
+          `<span class="load-qty-denom">/${target}</span>` +
+        `</label>` +
+        `<button type="button" class="item-load-btn lg focus-unload-btn${isFull ? " checked" : ""}" data-f-unld-btn="${htmlEsc(it.itemKey)}" aria-label="落貨"${disBtn}>${isFull ? SVG_CHECK_SM : ""}落貨</button>` +
+      `</div>`;
+    }
+    function bindFocusUnloadQtyInputs(container, isLockedFn) {
+      container.querySelectorAll("[data-f-unld-qty]").forEach((inp) => {
+        const stopProp = (e) => e.stopPropagation();
+        inp.addEventListener("click", stopProp);
+        inp.addEventListener("mousedown", stopProp);
+        const wrap = inp.closest(".load-qty-wrap");
+        if (wrap) wrap.addEventListener("click", stopProp);
+        let autoCompleted = false;
+        inp.addEventListener("focus", () => {
+          cancelLoadQtyBlurRender();
+          autoCompleted = false;
+          setTimeout(() => { try { inp.select(); inp.setSelectionRange(0, inp.value.length); } catch (_e) {} }, 0);
+        });
+        inp.addEventListener("input", () => {
+          if (!state.baseModel || (isLockedFn && isLockedFn(inp))) return;
+          const ik = inp.getAttribute("data-f-unld-qty");
+          const it = state.baseModel.itemMap.get(ik);
+          if (!it) return;
+          const target = getItemTargetQty(it);
+          const raw = inp.value.replace(/\D/g, "");
+          const ctrl = inp.closest(".item-load-ctrl");
+          const btn = ctrl ? ctrl.querySelector(".focus-unload-btn") : null;
+          if (raw === "") {
+            setItemUnloadedQty(it, 0);
+            saveUnloadedSet();
+            if (wrap) wrap.classList.remove("is-full", "is-partial");
+            if (btn) { btn.classList.remove("checked"); btn.innerHTML = "落貨"; }
+            return;
+          }
+          let n = Math.min(target, Math.max(0, parseInt(raw, 10) || 0));
+          if (inp.value !== String(n)) inp.value = String(n);
+          const wasDone = state.unloadedSet.has(ik);
+          const isFull = setItemUnloadedQty(it, n);
+          saveUnloadedSet();
+          if (wrap) {
+            wrap.classList.toggle("is-full", isFull);
+            wrap.classList.toggle("is-partial", n > 0 && !isFull);
+          }
+          if (btn) {
+            btn.classList.toggle("checked", isFull);
+            btn.innerHTML = `${isFull ? SVG_CHECK_SM : ""}落貨`;
+          }
+          if (isFull) {
+            autoCompleted = true;
+            cancelLoadQtyBlurRender();
+            inp.blur();
+            renderResultPanel();
+            if (!wasDone) showToast(`已落齊（${n}/${target}），左方格已打勾`);
+          }
+        });
+        inp.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); inp.blur(); } });
+        inp.addEventListener("blur", () => {
+          if (!state.baseModel) return;
+          if (autoCompleted) { autoCompleted = false; return; }
+          const ik = inp.getAttribute("data-f-unld-qty");
+          const it = state.baseModel.itemMap.get(ik);
+          if (!it) return;
+          inp.value = String(getItemUnloadedQty(it));
+          cancelLoadQtyBlurRender();
+          loadQtyBlurRenderTimer = setTimeout(() => {
+            loadQtyBlurRenderTimer = null;
+            if (document.activeElement && document.activeElement.classList.contains("load-qty-input")) return;
+            renderResultPanel();
+          }, 180);
+        });
+      });
+    }
     function itemNeedsLoad(it) {
       return Boolean(it && it.needsLoad !== false && !it.noLoadReason);
     }
@@ -6127,7 +6360,7 @@
         `【#${stop.seqNo}｜${stop.slotZh}】${stop.slot}${apptStr ? `｜約客：${apptStr}` : ""}｜電話：${stop.phone}`,
         `地址：${stop.addr}${stop.addrZh ? `（${stop.addrZh}）` : ""}${stop.stair > 0 ? `（樓梯×${stop.stair}）` : ""}`,
         `定位：${stop.geo.label} (${stop.mapUrl})`,
-        `棄置/拆卸：${stop.dispText.replace("\n", " ")}｜總安裝時間：${stop.asmTimeSum}`,
+        `棄置/拆卸：${stop.dispText.replace("\n", " ")}｜吊櫃(WM)：${stop.hasWM ? "是" : "否"}｜裝燈(LA)：${stop.hasLA ? "是" : "否"}｜鑽窿(PHD)：${stop.hasPHD ? "是" : "否"}｜總安裝時間：${stop.asmTimeSum}`,
       ];
       for (const ord of stop.orders) {
         lines.push(`單號 ${ord.orderNo}（安裝時間：${ord.asmTimeSum}）`);
@@ -6523,6 +6756,9 @@
         { lbl: "送 / 裝", val: `${base.totalDel}/${base.totalAsmQ}` },
         { lbl: "總安裝時間", val: base.totalAsmT, cls: "highlight" },
         { lbl: "DISP/DISM", val: base.dispStopsCount > 0 ? `${base.dispStopsCount}站` : "無", cls: base.dispStopsCount > 0 ? "alert" : "" },
+        { lbl: "WM吊櫃", val: base.wmStopsCount > 0 ? `${base.wmStopsCount}站` : "無", cls: base.wmStopsCount > 0 ? "svc-wm" : "" },
+        { lbl: "LA裝燈", val: base.laStopsCount > 0 ? `${base.laStopsCount}站` : "無", cls: base.laStopsCount > 0 ? "svc-la" : "" },
+        { lbl: "PHD鑽窿", val: base.phdStopsCount > 0 ? `${base.phdStopsCount}站` : "無", cls: base.phdStopsCount > 0 ? "svc-phd" : "" },
       ].map((k) => `<div class="kpi ${k.cls || ""}"><div class="kpi-label">${htmlEsc(k.lbl)}</div><div class="kpi-val">${htmlEsc(k.val)}</div></div>`).join("");
 
       // @排單 Route Overview Box
@@ -6773,7 +7009,13 @@
               `<div class="sc-cell">${phoneHtml}</div>` +
               `<div class="sc-cell left sc-clickable" data-open-focus="${htmlEsc(stop.key)}">${htmlEsc(stop.addr)}${stop.addrZh ? `<span class="addr-zh">（${htmlEsc(stop.addrZh)}）</span>` : ""}${stairHtml}</div>` +
               `<div class="sc-cell">${mapHtml}</div>` +
-              `<div class="sc-cell sc-disp${stop.hasDispDism ? " is-yes" : ""}">${htmlEsc(stop.dispText)}</div>` +
+              `<div class="sc-cell sc-disp${stop.hasDispDism ? " is-yes" : ""}">${htmlEsc(stop.dispText)}` +
+                `<div style="display:flex;flex-wrap:wrap;gap:3px;justify-content:center;margin-top:4px;">` +
+                  (stop.hasWM ? `<span class="mini-prog" style="background:#fef3c7;color:#92400e;border-color:#fcd34d;">WM吊櫃</span>` : "") +
+                  (stop.hasLA ? `<span class="mini-prog" style="background:#e0f2fe;color:#0369a1;border-color:#7dd3fc;">LA裝燈</span>` : "") +
+                  (stop.hasPHD ? `<span class="mini-prog" style="background:#f3e8ff;color:#6b21a8;border-color:#d8b4fe;">PHD鑽窿</span>` : "") +
+                `</div>` +
+              `</div>` +
               `<div class="orders-col">${ordersHtml}</div>` +
             `</div>` +
           `</div>`
@@ -6882,6 +7124,9 @@
 
                 `<button type="button" class="hl-pill-btn unload${stop.items.filter(x => state.unloadedSet.has(x.itemKey)).length === stop.items.length ? " all-done" : ""}" data-stop-unloadall="${htmlEsc(stop.key)}"${disAttr}>落貨 ${stop.items.filter(x => state.unloadedSet.has(x.itemKey)).length}/${stop.items.length}</button>` +
                 dispBadge +
+                (stop.hasWM ? `<span class="badge-svc-wm">WM 吊櫃</span>` : "") +
+                (stop.hasLA ? `<span class="badge-svc-la">LA 裝燈</span>` : "") +
+                (stop.hasPHD ? `<span class="badge-svc-phd">PHD 鑽窿</span>` : "") +
               `</div>` +
               renderApptBarHtml(stop, { compact: false, isDone }) +
               ordHtml +
@@ -7074,6 +7319,10 @@
       el.focusDoneBtn.setAttribute("aria-checked", isDone ? "true" : "false");
       el.focusDoneBtn.setAttribute("aria-label", isDone ? `取消 #${stop.seqNo} 已完成` : `標記 #${stop.seqNo} 已完成`);
       el.focusDoneBtn.innerHTML = `<span class="done-check-lbl">${isDone ? "已完成" : "完成"}</span>`;
+      if (el.focusReportBtn) {
+        el.focusReportBtn.disabled = false;
+        el.focusReportBtn.removeAttribute("aria-disabled");
+      }
 
       el.focusPrevBtn.disabled = idx === 0;
       el.focusNextBtn.disabled = idx === ordered.length - 1;
@@ -7093,9 +7342,8 @@
         const remList = Array.from(new Set(ord.items.map((x) => x.remark).filter(Boolean))).join("\n");
         const itemsHtml = ord.items.map((it) => {
           const isU = state.unloadedSet.has(it.itemKey);
-          const isL = state.loadedSet.has(it.itemKey);
           return `<div class="focus-item${isU ? " is-unloaded" : ""}">` +
-            `<button type="button" role="checkbox" aria-checked="${isU ? "true" : "false"}" class="item-unload-chk lg${isU ? " checked" : ""}" data-f-unload="${htmlEsc(it.itemKey)}" aria-label="已落貨"${disAttr}>${isU ? SVG_CHECK_SM : ""}</button>` +
+            `<span role="checkbox" aria-checked="${isU ? "true" : "false"}" aria-disabled="true" class="item-unload-chk lg focus-unload-chk${isU ? " checked" : ""}" aria-label="落貨齊數自動打勾">${isU ? SVG_CHECK_SM : ""}</span>` +
             `<div class="focus-item-main">` +
               `<div class="focus-item-name">${htmlEsc(it.itemDesc)}</div>` +
               `<div class="focus-item-sub">` +
@@ -7105,7 +7353,7 @@
                 `<span class="m-qty-chip">時 ${it.asmTime}</span>` +
               `</div>` +
             `</div>` +
-            renderLoadControlHtml(it, { btnAttr: "data-f-load", inputAttr: "data-f-load-qty", large: true, isDone }) +
+            renderFocusUnloadControlHtml(it, isDone) +
           `</div>`;
         }).join("");
         return `<div class="focus-order-box${isAlt ? " alt" : ""}">` +
@@ -7131,6 +7379,9 @@
               `<button type="button" class="ikea-tool-btn" data-open-ikea-tool="1" title="開啟 IKEA 師傅速查工具" aria-label="開啟 IKEA 師傅速查工具"${disAttr}>🧸</button>` +
               `<button type="button" class="m-pill-btn" id="focusCopyBtn"${disAttr}>複製</button>` +
               dispBadge +
+              (stop.hasWM ? `<span class="badge-svc-wm">WM 吊櫃</span>` : "") +
+              (stop.hasLA ? `<span class="badge-svc-la">LA 裝燈</span>` : "") +
+              (stop.hasPHD ? `<span class="badge-svc-phd">PHD 鑽窿</span>` : "") +
             `</div>` +
             `<div style="margin-top:9px;">${renderApptBarHtml(stop, { compact: false, isDone })}</div>` +
           `</div>` +
@@ -7151,21 +7402,21 @@
           ordersHtml +
         `</div>`;
 
-      el.focusBody.querySelectorAll("[data-f-unload]").forEach((b) => {
+      el.focusBody.querySelectorAll("[data-f-unld-btn]").forEach((b) => {
         b.addEventListener("click", () => {
           if (isDone) return;
-          const ik = b.getAttribute("data-f-unload");
-          if (state.unloadedSet.has(ik)) state.unloadedSet.delete(ik); else state.unloadedSet.add(ik);
-          saveUnloadedSet(); renderResultPanel();
+          cancelLoadQtyBlurRender();
+          const ik = b.getAttribute("data-f-unld-btn");
+          const it = state.baseModel.itemMap.get(ik);
+          if (!it) return;
+          const target = getItemTargetQty(it);
+          const cur = getItemUnloadedQty(it);
+          setItemUnloadedQty(it, cur < target ? target : 0);
+          saveUnloadedSet();
+          renderResultPanel();
         });
       });
-      el.focusBody.querySelectorAll("[data-f-load]").forEach((b) => {
-        b.addEventListener("click", () => {
-          if (isDone) return;
-          toggleItemLoadSatisfy(b.getAttribute("data-f-load"));
-        });
-      });
-      bindLoadQtyInputs(el.focusBody, "data-f-load-qty", () => isDone);
+      bindFocusUnloadQtyInputs(el.focusBody, () => isDone);
       bindCallButtons(el.focusBody);
       bindApptControls(el.focusBody, () => isDone);
       el.focusBody.querySelectorAll("[data-open-ikea-tool]").forEach((btn) => {
@@ -7187,7 +7438,7 @@
       if (ulaB) ulaB.addEventListener("click", () => {
         if (isDone) return;
         const turnOn = stUnloaded < stTot;
-        for (const it of stop.items) { if (turnOn) state.unloadedSet.add(it.itemKey); else state.unloadedSet.delete(it.itemKey); }
+        for (const it of stop.items) { setItemUnloadedQty(it, turnOn ? getItemTargetQty(it) : 0); }
         saveUnloadedSet(); renderResultPanel();
       });
     }
@@ -7803,19 +8054,19 @@ el.viewCardsBtn.addEventListener("click", () => { state.viewMode = "cards"; appl
     // IKEA Quick-Lookup Tool Modal bindings + Swipe Left-to-Right to exit
     el.ikeaToolBackBtn.addEventListener("click", closeIkeaToolModal);
     el.ikeaToolCloseBtn.addEventListener("click", closeIkeaToolModal);
-    (() => {
-      const sheet = el.ikeaToolOverlay.querySelector(".ikea-tool-sheet");
-      if (!sheet) return;
+    function attachLeftToRightSwipe({ overlay, sheet, isOpenFn, onClose, setTimer }) {
+      if (!overlay || !sheet) return;
       let sw = null;
 
-      sheet.addEventListener("touchstart", (e) => {
-        if (!state.ikeaToolOpen || e.touches.length !== 1 || e.target.closest("input, select, textarea")) { sw = null; return; }
+      const onStart = (e) => {
+        if (!isOpenFn() || e.touches.length !== 1 || e.target.closest("input, select, textarea")) { sw = null; return; }
         const t = e.touches[0];
-        sw = { startX: t.clientX, startY: t.clientY, startT: Date.now(), mode: "pending", lastDx: 0 };
-      }, { passive: true });
+        const fromEdge = Boolean(e.target.closest(".sheet-swipe-edge, .ikea-tool-head")) || t.clientX <= 36;
+        sw = { startX: t.clientX, startY: t.clientY, startT: Date.now(), mode: fromEdge ? "horizontal-ready" : "pending", lastDx: 0 };
+      };
 
-      sheet.addEventListener("touchmove", (e) => {
-        if (!sw || !state.ikeaToolOpen || e.touches.length !== 1) return;
+      const onMove = (e) => {
+        if (!sw || !isOpenFn() || e.touches.length !== 1) return;
         const t = e.touches[0];
         const dx = t.clientX - sw.startX;
         const dy = t.clientY - sw.startY;
@@ -7837,17 +8088,27 @@ el.viewCardsBtn.addEventListener("click", () => { state.viewMode = "cards"; appl
           }
         }
 
+        if (sw.mode === "horizontal-ready") {
+          if (dx > 6) {
+            sw.mode = "horizontal";
+            sheet.classList.remove("is-returning", "is-closing");
+            sheet.classList.add("is-swiping");
+          } else {
+            return;
+          }
+        }
+
         if (sw.mode === "horizontal") {
           e.preventDefault();
           const clampedDx = Math.max(0, dx);
           sw.lastDx = clampedDx;
           sheet.style.transform = `translate3d(${Math.round(clampedDx)}px, 0, 0)`;
           const prog = Math.min(1, clampedDx / Math.max(240, window.innerWidth * 0.72));
-          el.ikeaToolOverlay.style.background = `rgba(15, 23, 42, ${(0.58 * (1 - prog * 0.75)).toFixed(3)})`;
+          overlay.style.background = `rgba(15, 23, 42, ${(0.58 * (1 - prog * 0.75)).toFixed(3)})`;
         }
-      }, { passive: false });
+      };
 
-      const finishIkeaSwipe = (cancelled) => {
+      const onFinish = (cancelled) => {
         if (!sw) return;
         const cur = sw;
         sw = null;
@@ -7855,116 +8116,63 @@ el.viewCardsBtn.addEventListener("click", () => { state.viewMode = "cards"; appl
 
         const dt = Math.max(1, Date.now() - cur.startT);
         const vx = cur.lastDx / dt;
-        const shouldClose = !cancelled && (cur.lastDx >= Math.min(100, window.innerWidth * 0.25) || (vx >= 0.55 && cur.lastDx >= 46));
+        const shouldClose = !cancelled && (cur.lastDx >= Math.min(90, window.innerWidth * 0.22) || (vx >= 0.45 && cur.lastDx >= 38));
 
         sheet.classList.remove("is-swiping");
         if (shouldClose) {
           sheet.classList.add("is-closing");
           sheet.style.transform = `translate3d(${Math.ceil(window.innerWidth)}px, 0, 0)`;
-          el.ikeaToolOverlay.style.background = "rgba(15, 23, 42, 0)";
+          overlay.style.background = "rgba(15, 23, 42, 0)";
           try { if (navigator.vibrate) navigator.vibrate(8); } catch (_e) {}
-          ikeaSwipeCloseTimer = setTimeout(() => {
-            ikeaSwipeCloseTimer = null;
-            closeIkeaToolModal();
+          const timer = setTimeout(() => {
+            setTimer(null);
+            onClose();
           }, 175);
+          setTimer(timer);
         } else {
           sheet.classList.add("is-returning");
           sheet.style.transform = "";
-          el.ikeaToolOverlay.style.background = "";
+          overlay.style.background = "";
           setTimeout(() => sheet.classList.remove("is-returning"), 230);
         }
       };
 
-      sheet.addEventListener("touchend", () => finishIkeaSwipe(false), { passive: true });
-      sheet.addEventListener("touchcancel", () => finishIkeaSwipe(true), { passive: true });
-    })();
+      sheet.addEventListener("touchstart", onStart, { passive: true });
+      sheet.addEventListener("touchmove", onMove, { passive: false });
+      sheet.addEventListener("touchend", () => onFinish(false), { passive: true });
+      sheet.addEventListener("touchcancel", () => onFinish(true), { passive: true });
+      overlay.addEventListener("touchstart", (e) => { if (e.target === overlay) onStart(e); }, { passive: true });
+      overlay.addEventListener("touchmove", (e) => { if (sw && e.target === overlay) onMove(e); }, { passive: false });
+      overlay.addEventListener("touchend", () => onFinish(false), { passive: true });
+      overlay.addEventListener("touchcancel", () => onFinish(true), { passive: true });
+    }
+
+    attachLeftToRightSwipe({
+      overlay: el.ikeaToolOverlay,
+      sheet: el.ikeaToolOverlay.querySelector(".ikea-tool-sheet"),
+      isOpenFn: () => state.ikeaToolOpen,
+      onClose: closeIkeaToolModal,
+      setTimer: (t) => { ikeaSwipeCloseTimer = t; },
+    });
     el.ikeaToolOverlay.addEventListener("click", (e) => { if (e.target === el.ikeaToolOverlay) closeIkeaToolModal(); });
 
     // Fleet Report Modal (🚨) bindings + Swipe Left-to-Right to exit
     if (el.focusReportBtn) {
       el.focusReportBtn.addEventListener("click", (e) => {
         e.stopPropagation();
-        if (state.focusStopKey && state.doneSet.has(state.focusStopKey)) return;
+        e.preventDefault();
         openReportToolModal();
       });
     }
     el.reportToolBackBtn.addEventListener("click", closeReportToolModal);
     el.reportToolCloseBtn.addEventListener("click", closeReportToolModal);
-    (() => {
-      const sheet = el.reportToolOverlay.querySelector(".report-tool-sheet");
-      if (!sheet) return;
-      let sw = null;
-
-      sheet.addEventListener("touchstart", (e) => {
-        if (!state.reportToolOpen || e.touches.length !== 1 || e.target.closest("input, select, textarea")) { sw = null; return; }
-        const t = e.touches[0];
-        sw = { startX: t.clientX, startY: t.clientY, startT: Date.now(), mode: "pending", lastDx: 0 };
-      }, { passive: true });
-
-      sheet.addEventListener("touchmove", (e) => {
-        if (!sw || !state.reportToolOpen || e.touches.length !== 1) return;
-        const t = e.touches[0];
-        const dx = t.clientX - sw.startX;
-        const dy = t.clientY - sw.startY;
-
-        if (sw.mode === "pending") {
-          if (Math.abs(dy) > 10 && Math.abs(dy) >= Math.abs(dx)) {
-            sw.mode = "vertical";
-            return;
-          }
-          if (dx > 14 && dx > Math.abs(dy) * 1.35) {
-            sw.mode = "horizontal";
-            sheet.classList.remove("is-returning", "is-closing");
-            sheet.classList.add("is-swiping");
-          } else if (dx < -14) {
-            sw.mode = "vertical";
-            return;
-          } else {
-            return;
-          }
-        }
-
-        if (sw.mode === "horizontal") {
-          e.preventDefault();
-          const clampedDx = Math.max(0, dx);
-          sw.lastDx = clampedDx;
-          sheet.style.transform = `translate3d(${Math.round(clampedDx)}px, 0, 0)`;
-          const prog = Math.min(1, clampedDx / Math.max(240, window.innerWidth * 0.72));
-          el.reportToolOverlay.style.background = `rgba(15, 23, 42, ${(0.58 * (1 - prog * 0.75)).toFixed(3)})`;
-        }
-      }, { passive: false });
-
-      const finishReportSwipe = (cancelled) => {
-        if (!sw) return;
-        const cur = sw;
-        sw = null;
-        if (cur.mode !== "horizontal") return;
-
-        const dt = Math.max(1, Date.now() - cur.startT);
-        const vx = cur.lastDx / dt;
-        const shouldClose = !cancelled && (cur.lastDx >= Math.min(100, window.innerWidth * 0.25) || (vx >= 0.55 && cur.lastDx >= 46));
-
-        sheet.classList.remove("is-swiping");
-        if (shouldClose) {
-          sheet.classList.add("is-closing");
-          sheet.style.transform = `translate3d(${Math.ceil(window.innerWidth)}px, 0, 0)`;
-          el.reportToolOverlay.style.background = "rgba(15, 23, 42, 0)";
-          try { if (navigator.vibrate) navigator.vibrate(8); } catch (_e) {}
-          reportSwipeCloseTimer = setTimeout(() => {
-            reportSwipeCloseTimer = null;
-            closeReportToolModal();
-          }, 175);
-        } else {
-          sheet.classList.add("is-returning");
-          sheet.style.transform = "";
-          el.reportToolOverlay.style.background = "";
-          setTimeout(() => sheet.classList.remove("is-returning"), 230);
-        }
-      };
-
-      sheet.addEventListener("touchend", () => finishReportSwipe(false), { passive: true });
-      sheet.addEventListener("touchcancel", () => finishReportSwipe(true), { passive: true });
-    })();
+    attachLeftToRightSwipe({
+      overlay: el.reportToolOverlay,
+      sheet: el.reportToolOverlay.querySelector(".report-tool-sheet"),
+      isOpenFn: () => state.reportToolOpen,
+      onClose: closeReportToolModal,
+      setTimer: (t) => { reportSwipeCloseTimer = t; },
+    });
     el.reportToolOverlay.addEventListener("click", (e) => { if (e.target === el.reportToolOverlay) closeReportToolModal(); });
 
     document.addEventListener("keydown", (e) => {
