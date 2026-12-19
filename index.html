@@ -10,7 +10,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#0f2c4c" />
   <link rel="apple-touch-icon" href="IMG_1523.jpeg" />
-  <title>MoMo Tools (v12.44 補丁)</title>
+  <title>MoMo Tools (v12.45 補丁)</title>
   <style>
     :root {
       --navy: #0f2c4c;
@@ -1378,7 +1378,7 @@
       font-family: inherit; cursor: pointer; touch-action: manipulation;
     }
     .m-pill-btn.call { background: #eff6ff; border-color: #93c5fd; color: #1d4ed8; }
-    /* ========= v12.44 Called Phone (Grey) & Voice Appointment Time Bar ========= */
+    /* ========= v12.45 Called Phone (Grey) & Voice Appointment Time Bar ========= */
     .call-btn-group {
       display: inline-flex;
       align-items: center;
@@ -1728,7 +1728,7 @@
       animation: jumpFlashPulse 0.95s ease-out;
     }
 
-    /* ========= v12.44 Focus & Stock Modal Swipe Left-to-Right Exit ========= */
+    /* ========= v12.45 Focus & Stock Modal Swipe Left-to-Right Exit ========= */
     .focus-sheet,
     .stock-sheet {
       will-change: transform;
@@ -1846,7 +1846,7 @@
     }
     .item-load-btn.lg svg { width: 16px; height: 16px; }
 
-    /* ========= v12.44 Per-Item Stock-Check Quantity Box (0/3, 0/1) ========= */
+    /* ========= v12.45 Per-Item Stock-Check Quantity Box (0/3, 0/1) ========= */
     .item-load-ctrl {
       display: inline-flex;
       align-items: center;
@@ -2013,7 +2013,7 @@
     .mini-prog.exempt { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
     .mini-prog.exempt-asa { background: #eef2ff; color: #3730a3; border: 1px solid #c7d2fe; }
 
-    /* ========= v12.44 SR (收貨) & ASA (客屋存貨) Exempt Badges ========= */
+    /* ========= v12.45 SR (收貨) & ASA (客屋存貨) Exempt Badges ========= */
     .no-load-badge {
       display: inline-flex;
       align-items: center;
@@ -2453,7 +2453,7 @@
     .stock-item-sub { margin-top: 2px; font-size: 11.5px; color: #475569; display: flex; flex-wrap: wrap; gap: 6px; }
 
 
-    /* ========= v12.44 Per-Order 🧸 IKEA Quick-Lookup Tool Button & Modal ========= */
+    /* ========= v12.45 Per-Order 🧸 IKEA Quick-Lookup Tool Button & Modal ========= */
     .ikea-tool-btn {
       font-family: inherit;
       display: inline-flex;
@@ -2683,7 +2683,7 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <h1>MoMo Tools (v12.44 補丁)</h1>
+        <h1>MoMo Tools (v12.45 補丁)</h1>
         <p>@排單路線優化 → 電話已打變灰防重覆 → 錄音轉約客時間（12:00-12:30）→ SR/ASA 免點貨 → 上貨／落貨 → 拖動排序</p>
       </div>
       <div class="badges-row">
@@ -3999,19 +3999,33 @@
       return encodeURIComponent(String(str || "").trim()).replace(/%20/g, "+");
     }
 
-    function buildDirUrl(origin, dest, waypoints) {
-      const p = [`api=1`, `origin=${fmtPlus(origin.name)}`];
-      if (origin.place_id) p.push(`origin_place_id=${encodeURIComponent(origin.place_id)}`);
-      p.push(`destination=${fmtPlus(dest.name)}`);
-      if (dest.place_id) p.push(`destination_place_id=${encodeURIComponent(dest.place_id)}`);
-      if (waypoints && waypoints.length) {
-        p.push(`waypoints=${waypoints.map((w) => fmtPlus(w.name)).join("%7C")}`);
-        if (waypoints.every((w) => Boolean(w.place_id))) {
-          p.push(`waypoint_place_ids=${waypoints.map((w) => encodeURIComponent(w.place_id)).join("%7C")}`);
-        }
+    function cleanMapsPathSegment(raw) {
+      let s = String(raw || "")
+        .replace(/[\/\\]+/g, " ")
+        .replace(/[·•‧・]/g, "")
+        .replace(/[#?&=|]+/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+      if (!s) return "";
+      if (!/(?:香港|Hong Kong)/i.test(s)) {
+        s = /[\u4e00-\u9fff]/.test(s) ? `${s} 香港` : `${s}, Hong Kong`;
       }
-      p.push("travelmode=driving");
-      return "https://www.google.com/maps/dir/?" + p.join("&");
+      return encodeURIComponent(s);
+    }
+
+    function buildDirUrl(origin, dest, waypoints) {
+      const stops = [origin, ...(waypoints || []), dest].filter((x) => x && x.name);
+      const segs = [];
+      for (const st of stops) {
+        const seg = cleanMapsPathSegment(st.name);
+        if (!seg) continue;
+        if (segs.length && segs[segs.length - 1] === seg) continue;
+        segs.push(seg);
+      }
+      if (segs.length < 2) return "";
+      // Path-based /maps/dir/.../data=!4m2!4m1!3e0 forces iOS Google Maps to render the full driving route
+      // directly with editable waypoints (avoiding the ?api=1 multi-stop search-screen stall on iOS).
+      return `https://www.google.com/maps/dir/${segs.join("/")}/data=!4m2!4m1!3e0`;
     }
     function buildGpsToTargetDirUrl(gpsCoords, targetPt) {
       const p = ["api=1"];
@@ -4034,7 +4048,7 @@
 
     function buildRouteLegs(orderedStops) {
       const pts = orderedStops.map((s) => ({
-        name: s.geo.place_id ? s.geo.query : (/香港|Hong Kong/i.test(s.geo.query) ? s.geo.query : `${s.geo.query} Hong Kong`),
+        name: s.geo.query || s.geo.label || "",
         place_id: s.geo.place_id || "",
         short: s.geo.label || s.geo.query,
         seqNo: s.seqNo,
@@ -5363,7 +5377,7 @@
     function saveApptMap() { if (state.baseModel) safeStorageSet(apptKey(state.baseModel), JSON.stringify(Object.fromEntries(state.apptMap))); }
     function saveCustomGeoMap() { if (state.baseModel) safeStorageSet(geoKey(state.baseModel), JSON.stringify(Object.fromEntries(state.customGeoMap))); }
 
-    // ===================== v12.44 Custom Estate (定位屋苑) Voice & Manual Editor =====================
+    // ===================== v12.45 Custom Estate (定位屋苑) Voice & Manual Editor =====================
     let geoFlashKey = "";
     let geoFlashClearTimer = null;
 
@@ -5583,7 +5597,7 @@
       });
     }
 
-    // ===================== v12.44 Call Tracking (Grey When Dialed) =====================
+    // ===================== v12.45 Call Tracking (Grey When Dialed) =====================
     function makeCallKey(stopKey, rawDigits) {
       const d = String(rawDigits || "").replace(/\D/g, "");
       return `${stopKey}__${d || "main"}`;
@@ -5655,7 +5669,7 @@
       });
     }
 
-    // ===================== v12.44 Spoken Cantonese/Chinese Time Parser & Real-Time Overwrite Voice Recorder =====================
+    // ===================== v12.45 Spoken Cantonese/Chinese Time Parser & Real-Time Overwrite Voice Recorder =====================
     function zhNumToInt(str) {
       const s = String(str || "").trim();
       if (!s) return NaN;
@@ -5875,7 +5889,7 @@
     let apptFlashKey = "";
     let apptFlashClearTimer = null;
 
-    // ===================== v12.44 Bulletproof Native SpeechRecognition Lifecycle Engine =====================
+    // ===================== v12.45 Bulletproof Native SpeechRecognition Lifecycle Engine =====================
     // Fixes iOS Safari "only 1st recording recognizes" bug:
     // - Never calls stop/abort re-entrantly inside onresult
     // - Tracks native WebKit SpeechRecognition state until onend ACTUALLY fires (strong refs prevent premature GC)
@@ -8071,7 +8085,7 @@
       const routeTargets = activeStops.length ? activeStops : orderedStops;
       const { legs, omitNote } = buildRouteLegs(routeTargets);      const etaBadgeHtml = `<span class="route-link-eta">⏱ ${htmlEsc(formatDurationZh(curEta.totalMins))}</span>`;
       el.routeLinks.innerHTML = activeStops.length
-        ? legs.map((lg, li) => `<a class="route-link-btn" href="${htmlEsc(lg.url)}">🧭 ${htmlEsc(lg.label)}${li === 0 ? " " + etaBadgeHtml : ""}</a>`).join("")
+        ? legs.map((lg, li) => `<a class="route-link-btn" href="${htmlEsc(lg.url)}" target="_blank" rel="noopener noreferrer">🧭 ${htmlEsc(lg.label)}${li === 0 ? " " + etaBadgeHtml : ""}</a>`).join("")
         : `<span class="mini-prog unload full" style="font-size:13px;padding:6px 12px;">✅ 全部 ${base.totalStops} 站已完成，可以返清河邨收工！</span>`;
       const extraNote = (doneStops.length && activeStops.length) ? `（路線導航已自動略過底部 ${doneStops.length} 個已完成站點）` : "";
       const fullOmitNote = [omitNote, extraNote].filter(Boolean).join(" ");
