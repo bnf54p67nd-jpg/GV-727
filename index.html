@@ -10,7 +10,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#0f2c4c" />
   <link rel="apple-touch-icon" href="IMG_1523.jpeg" />
-  <title>MoMo Tools (v12.43 補丁)</title>
+  <title>MoMo Tools (v12.44 補丁)</title>
   <style>
     :root {
       --navy: #0f2c4c;
@@ -1378,7 +1378,7 @@
       font-family: inherit; cursor: pointer; touch-action: manipulation;
     }
     .m-pill-btn.call { background: #eff6ff; border-color: #93c5fd; color: #1d4ed8; }
-    /* ========= v12.43 Called Phone (Grey) & Voice Appointment Time Bar ========= */
+    /* ========= v12.44 Called Phone (Grey) & Voice Appointment Time Bar ========= */
     .call-btn-group {
       display: inline-flex;
       align-items: center;
@@ -1728,7 +1728,7 @@
       animation: jumpFlashPulse 0.95s ease-out;
     }
 
-    /* ========= v12.43 Focus & Stock Modal Swipe Left-to-Right Exit ========= */
+    /* ========= v12.44 Focus & Stock Modal Swipe Left-to-Right Exit ========= */
     .focus-sheet,
     .stock-sheet {
       will-change: transform;
@@ -1846,7 +1846,7 @@
     }
     .item-load-btn.lg svg { width: 16px; height: 16px; }
 
-    /* ========= v12.43 Per-Item Stock-Check Quantity Box (0/3, 0/1) ========= */
+    /* ========= v12.44 Per-Item Stock-Check Quantity Box (0/3, 0/1) ========= */
     .item-load-ctrl {
       display: inline-flex;
       align-items: center;
@@ -2013,7 +2013,7 @@
     .mini-prog.exempt { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
     .mini-prog.exempt-asa { background: #eef2ff; color: #3730a3; border: 1px solid #c7d2fe; }
 
-    /* ========= v12.43 SR (收貨) & ASA (客屋存貨) Exempt Badges ========= */
+    /* ========= v12.44 SR (收貨) & ASA (客屋存貨) Exempt Badges ========= */
     .no-load-badge {
       display: inline-flex;
       align-items: center;
@@ -2137,6 +2137,17 @@
       padding: 1px 6px;
       border-radius: 5px;
       font-size: 11.5px;
+    }
+    .m-svc-chip {
+      font-weight: 800;
+      color: #92400e;
+      background: #fef3c7;
+      border: 1px solid #fcd34d;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 11.5px;
+      letter-spacing: 0.2px;
+      white-space: nowrap;
     }
     .m-item-right {
       display: flex;
@@ -2442,7 +2453,7 @@
     .stock-item-sub { margin-top: 2px; font-size: 11.5px; color: #475569; display: flex; flex-wrap: wrap; gap: 6px; }
 
 
-    /* ========= v12.43 Per-Order 🧸 IKEA Quick-Lookup Tool Button & Modal ========= */
+    /* ========= v12.44 Per-Order 🧸 IKEA Quick-Lookup Tool Button & Modal ========= */
     .ikea-tool-btn {
       font-family: inherit;
       display: inline-flex;
@@ -2672,7 +2683,7 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <h1>MoMo Tools (v12.43 補丁)</h1>
+        <h1>MoMo Tools (v12.44 補丁)</h1>
         <p>@排單路線優化 → 電話已打變灰防重覆 → 錄音轉約客時間（12:00-12:30）→ SR/ASA 免點貨 → 上貨／落貨 → 拖動排序</p>
       </div>
       <div class="badges-row">
@@ -2980,6 +2991,7 @@
       { keys: ["fanling", "fan ling", "粉嶺"], lat: 22.4926, lng: 114.1388 },
       { keys: ["tai po kau", "大埔滘"], lat: 22.4330, lng: 114.1850 },
       { keys: ["tai po", "taipo", "大埔"], lat: 22.4508, lng: 114.1642 },
+      { keys: ["the arles", "星凱", "星凱·堤岸", "星凱堤岸"], lat: 22.3976, lng: 114.1955 },
       { keys: ["fo tan", "火炭"], lat: 22.3955, lng: 114.1980 },
       { keys: ["tai wai", "大圍"], lat: 22.3728, lng: 114.1782 },
       { keys: ["sha tin", "shatin", "沙田"], lat: 22.3820, lng: 114.1880 },
@@ -3189,7 +3201,192 @@
       ["RAVANA GARDEN", "濱景花園"],
       ["POK HONG ESTATE", "博康邨"],
       ["POK CHI HOUSE", "博智樓"],
+      ["THE ARLES", "星凱·堤岸"],
       ["THE PAVILIA FARM", "柏傲莊"],
+      ["THE PAVILIA BAY", "柏傲灣"],
+      ["FESTIVAL CITY", "名城"],
+      ["LAKE SILVER", "銀湖·天峰"],
+      ["DOUBLE COVE", "迎海"],
+      ["THE RIVERPARK", "溱岸8號"],
+      ["ROYAL ASCOT", "駿景園"],
+      ["CITY ONE SHA TIN", "沙田第一城"],
+      ["BELAIR GARDENS", "富豪花園"],
+      ["GARDEN RIVERA", "河畔花園"],
+      ["LUCKY PLAZA", "好運中心"],
+      ["NEW TOWN PLAZA", "新城市廣場"],
+      ["HILTON PLAZA", "希爾頓中心"],
+      ["WAI WAH CENTRE", "偉華中心"],
+      ["SHATIN CENTRE", "沙田中心"],
+      ["SHA TIN CENTRE", "沙田中心"],
+      ["SHATIN PLAZA", "沙田廣場"],
+      ["SHA TIN PLAZA", "沙田廣場"],
+      ["SUNSHINE CITY", "新港城"],
+      ["MA ON SHAN CENTRE", "馬鞍山中心"],
+      ["BAYSHORE TOWERS", "海柏花園"],
+      ["OCEANAIR", "天宇海"],
+      ["ST. BARTHS", "雲海"],
+      ["ST BARTHS", "雲海"],
+      ["ST. MARTIN", "雲滙"],
+      ["ST MARTIN", "雲滙"],
+      ["ONTOLO", "朗濤"],
+      ["SOLARIA", "嘉熙"],
+      ["THE HORIZON", "海日灣"],
+      ["MAYFAIR BY THE SEA", "逸瓏灣"],
+      ["PROVIDENCE BAY", "天賦海灣"],
+      ["PROVIDENCE PEAK", "溋玥·天賦海灣"],
+      ["THE GRACES", "海鑽·天賦海灣"],
+      ["UPTOWN PLAZA", "新達廣場"],
+      ["SERENITY PARK", "太湖花園"],
+      ["CLASSICAL GARDENS", "寶湖花園"],
+      ["SUN HING GARDEN", "新興花園"],
+      ["FORTUNE GARDEN", "富雅花園"],
+      ["EIGHTLAND GARDENS", "八號花園"],
+      ["GREEN CODE", "逸峯"],
+      ["GRAND DYNASTY VIEW", "御皇庭"],
+      ["FANLING TOWN CENTRE", "粉嶺名都"],
+      ["REGENTVILLE", "帝庭軒"],
+      ["AVON PARK", "碧湖花園"],
+      ["DAWNING VIEWS", "牽晴間"],
+      ["FLORA PLAZA", "花都廣場"],
+      ["METROPOLIS PLAZA", "新都廣場"],
+      ["LUNG FUNG GARDEN", "龍豐花園"],
+      ["SHEUNG SHUI CENTRE", "上水中心"],
+      ["BELAIR MONTE", "綠悠軒"],
+      ["LOHAS PARK", "日出康城"],
+      ["THE WINGS", "天晉"],
+      ["OCEAN WINGS", "海天晉"],
+      ["METRO TOWN", "都會駅"],
+      ["OCEAN SHORES", "維景灣畔"],
+      ["PARK CENTRAL", "將軍澳中心"],
+      ["TSEUNG KWAN O PLAZA", "將軍澳廣場"],
+      ["EAST POINT CITY", "東港城"],
+      ["RESIDENCE OASIS", "蔚藍灣畔"],
+      ["GRAND CENTRAL", "凱滙"],
+      ["LAGUNA CITY", "麗港城"],
+      ["SCENWAY GARDEN", "匯景花園"],
+      ["AMOY GARDENS", "淘大花園"],
+      ["TELFORD GARDENS", "德福花園"],
+      ["WHAMPOA GARDEN", "黃埔花園"],
+      ["LAGUNA VERDE", "海逸豪園"],
+      ["METRO HARBOUR VIEW", "港灣豪庭"],
+      ["ISLAND HARBOURVIEW", "維港灣"],
+      ["PARK AVENUE", "柏景灣"],
+      ["THE LONG BEACH", "浪澄灣"],
+      ["ONE SILVERSEA", "一號銀海"],
+      ["MEI FOO SUN CHUEN", "美孚新邨"],
+      ["MANHATTAN HILL", "曼克頓山"],
+      ["THE PACIFICA", "宇晴軒"],
+      ["BANYAN GARDEN", "泓景臺"],
+      ["LIBERTE", "昇悅居"],
+      ["AQUA MARINE", "碧海藍天"],
+      ["TAIKOO SHING", "太古城"],
+      ["TAI KOO SHING", "太古城"],
+      ["KORNHILL", "康怡花園"],
+      ["HENG FA CHUEN", "杏花邨"],
+      ["SOUTH HORIZONS", "海怡半島"],
+      ["CITY GARDEN", "城市花園"],
+      ["CARIBBEAN COAST", "映灣園"],
+      ["COASTAL SKYLINE", "藍天海岸"],
+      ["TUNG CHUNG CRESCENT", "東堤灣畔"],
+      ["SEAVIEW CRESCENT", "海堤灣畔"],
+      ["PARK ISLAND", "珀麗灣"],
+      ["TSING YI GARDEN", "青怡花園"],
+      ["TIERRA VERDE", "盈翠半島"],
+      ["RAMBLER CREST", "藍澄灣"],
+      ["SEA CREST VILLA", "浪翠園"],
+      ["THE SEA CREST", "浪翠園"],
+      ["OCEAN VIEW", "海典灣"],
+      ["LUK YEUNG SUN CHUEN", "綠楊新邨"],
+      ["PARC CITY", "全·城滙"],
+      ["THE DYNASTY", "御凱"],
+      ["CHELSEA HEIGHTS", "卓爾居"],
+      ["TUEN MUN TOWN PLAZA", "屯門市廣場"],
+      ["CENTURY GATEWAY", "瓏門"],
+      ["PARK YOHO", "峻巒"],
+      ["SOL CITY", "朗城滙"],
+      ["YOHO TOWN", "新時代廣場"],
+      ["SERENO VERDE", "蝶翠峰"],
+      ["RESIDENCE 88", "原築"],
+      ["CENTRAL PARK TOWERS", "柏慧豪廷"],
+      ["TWIN REGENCY", "御半山"],
+      ["REGENCY BAY", "御海灣"],
+      ["TAI WO ESTATE", "太和邨"],
+      ["FU HENG ESTATE", "富亨邨"],
+      ["FU SHIN ESTATE", "富善邨"],
+      ["TAI YUEN ESTATE", "大元邨"],
+      ["KWONG FUK ESTATE", "廣福邨"],
+      ["WAN TAU TONG ESTATE", "運頭塘邨"],
+      ["CHEUNG WAH ESTATE", "祥華邨"],
+      ["WAH MING ESTATE", "華明邨"],
+      ["WAH SUM ESTATE", "華心邨"],
+      ["KA FUK ESTATE", "嘉福邨"],
+      ["CHOI YUEN ESTATE", "彩園邨"],
+      ["TAI PING ESTATE", "太平邨"],
+      ["CHEUNG ON ESTATE", "長安邨"],
+      ["CHEUNG HANG ESTATE", "長亨邨"],
+      ["CHEUNG HONG ESTATE", "長康邨"],
+      ["CHEUNG CHING ESTATE", "長青邨"],
+      ["SHEK WAI KOK ESTATE", "石圍角邨"],
+      ["LEI MUK SHUE ESTATE", "梨木樹邨"],
+      ["FUK LOI ESTATE", "福來邨"],
+      ["KWAI SHING WEST ESTATE", "葵盛西邨"],
+      ["KWAI SHING EAST ESTATE", "葵盛東邨"],
+      ["KWAI CHUNG ESTATE", "葵涌邨"],
+      ["SHEK LEI ESTATE", "石籬邨"],
+      ["SHEK YAM ESTATE", "石蔭邨"],
+      ["ON YAM ESTATE", "安蔭邨"],
+      ["WO CHE ESTATE", "禾輋邨"],
+      ["LEK YUEN ESTATE", "瀝源邨"],
+      ["SUN TIN WAI ESTATE", "新田圍邨"],
+      ["CHUN SHEK ESTATE", "秦石邨"],
+      ["LUNG HANG ESTATE", "隆亨邨"],
+      ["HIN KENG ESTATE", "顯徑邨"],
+      ["MEI LAM ESTATE", "美林邨"],
+      ["MEI TIN ESTATE", "美田邨"],
+      ["SHUI CHUEN O ESTATE", "水泉澳邨"],
+      ["KWONG YUEN ESTATE", "廣源邨"],
+      ["YIU ON ESTATE", "耀安邨"],
+      ["HENG ON ESTATE", "恆安邨"],
+      ["CHUNG ON ESTATE", "頌安邨"],
+      ["LEE ON ESTATE", "利安邨"],
+      ["YAN ON ESTATE", "欣安邨"],
+      ["KAM TAI COURT", "錦泰苑"],
+      ["KAM YING COURT", "錦英苑"],
+      ["KAM FUNG COURT", "錦豐苑"],
+      ["KAM HAY COURT", "錦禧苑"],
+      ["KAM LUNG COURT", "錦龍苑"],
+      ["KAM ON COURT", "錦鞍苑"],
+      ["FU ON GARDEN", "富安花園"],
+      ["SADDLE RIDGE GARDEN", "富寶花園"],
+      ["YU CHUI COURT", "愉翠苑"],
+      ["YU TIN COURT", "愉田苑"],
+      ["YU SHING COURT", "愉城苑"],
+      ["CHING TIN ESTATE", "菁田邨"],
+      ["WO TIN ESTATE", "和田邨"],
+      ["YAN TIN ESTATE", "欣田邨"],
+      ["FU TAI ESTATE", "富泰邨"],
+      ["KIN SANG ESTATE", "建生邨"],
+      ["LEUNG KING ESTATE", "良景邨"],
+      ["TIN KING ESTATE", "田景邨"],
+      ["SHAN KING ESTATE", "山景邨"],
+      ["TAI HING ESTATE", "大興邨"],
+      ["WU KING ESTATE", "湖景邨"],
+      ["BUTTERFLY ESTATE", "蝴蝶邨"],
+      ["ON TING ESTATE", "安定邨"],
+      ["SAM SHING ESTATE", "三聖邨"],
+      ["LONG PING ESTATE", "朗屏邨"],
+      ["SHUI PIN WAI ESTATE", "水邊圍邨"],
+      ["TIN YIU ESTATE", "天耀邨"],
+      ["TIN TSZ ESTATE", "天慈邨"],
+      ["TIN WAH ESTATE", "天華邨"],
+      ["TIN YUET ESTATE", "天悅邨"],
+      ["TIN CHAK ESTATE", "天澤邨"],
+      ["TIN HENG ESTATE", "天恆邨"],
+      ["TIN YAT ESTATE", "天逸邨"],
+      ["TIN CHING ESTATE", "天晴邨"],
+      ["TIN YAN ESTATE", "天恩邨"],
+      ["GRAND VIEW GARDEN", "宏景花園"],
+      ["PING YAN COURT", "屏欣苑"],
       ["GRANDEUR GARDEN", "金禧花園"],
       ["JUBILEE GARDEN", "銀禧花園"],
       ["THE GRANDVILLE", "晉名峰"],
@@ -3505,6 +3702,21 @@
     const DIST_PREFIX_RE = new RegExp("^(?:(?:" + HK_DISTRICTS_ZH + "))+");
     const ESTATE_KW_RE = /(?:苑|邨|村|花園|廣場|中心|半島|山莊|居|閣|軒|坊|豪庭|名城|天鑄|洋樓|大廈|別墅|樓|薈|岸|灣|峰|悅|築|山|然|頌|御|禧|柏|朗|海|匯|翠|雅)/;
 
+    // Filter HK_EN_TO_ZH down to estate/building/village names (excluding pure roads/districts)
+    const HK_NON_ESTATE_ZH_RE = /^(?:香港|新界|九龍|港島|大埔|元朗|屯門|荃灣|青衣|葵涌|葵芳|大窩口|上水|粉嶺|沙田|大圍|火炭|馬鞍山|深井|東涌|西貢|將軍澳|大嶼山|大嶼山南部|洪水橋|天水圍|錦田|八鄉|藍地|小欖|愉景灣|青山灣|梅窩|貝澳|馬田|香港島)$|(?:路|街|道|徑|里|大道|公路)$/;
+    const HK_ESTATE_EN_TO_ZH = HK_EN_TO_ZH.filter(([, zh]) => !HK_NON_ESTATE_ZH_RE.test(zh));
+
+    function translateEstateNameToZh(text) {
+      const raw = String(text || "").trim();
+      if (!raw || !/[A-Za-z]{2,}/.test(raw)) return "";
+      for (const [en, zh] of HK_ESTATE_EN_TO_ZH) {
+        if (new RegExp("\\b" + escapeRegExp(en) + "\\b", "i").test(raw)) {
+          return zh;
+        }
+      }
+      return "";
+    }
+
     function extractEstateForMaps(addr, zone) {
       const raw = String(addr || "").trim();
       if (!raw) return { query: "", label: "", place_id: "", lat: 22.3964, lng: 114.1095 };
@@ -3586,8 +3798,12 @@
         }
       }
 
-      // 3) English estate name extraction
+      // 3) English estate name extraction (auto-translate to Chinese estate name when available)
       const sEng = s.replace(/(\d)([A-Z][a-z])/g, "$1 $2").replace(/([a-z])([A-Z])/g, "$1 $2");
+      const rawZhEstate = translateEstateNameToZh(sEng);
+      if (rawZhEstate) {
+        return { query: rawZhEstate, label: rawZhEstate, place_id: "", lat, lng };
+      }
       for (const p of sEng.split(/[,，]+/).map((x) => x.trim()).filter(Boolean)) {
         if (/[\u4e00-\u9fff]/.test(p)) continue;
         let pc = p
@@ -3600,12 +3816,16 @@
         if (!pc || pc.length < 3) continue;
         if (/^(?:no\.?\s*)?\d+[a-z0-9-]*\s+[\w\s]+(?:road|rd|street|st|avenue|ave|lane|path|drive|dr|hill road)$/i.test(pc)) continue;
         if (/^(?:tai po|taipo|yuen long|tuen mun|tsuen wan|tsing yi|kwai chung|sheung shui|fanling|fan ling|tin shui wai|sha tin|tai wai|sham tseng|tung chung|lantau|hong kong|new territories|n\.?t\.?|tw|yl|tm|tsw|st|tp|ss|kc|ty|hung shui kiu|kwai fong)$/i.test(pc)) continue;
-        return { query: pc, label: pc, place_id: "", lat, lng };
+        const pcZh = translateEstateNameToZh(pc);
+        const finalName = pcZh || pc;
+        return { query: finalName, label: finalName, place_id: "", lat, lng };
       }
 
       if (zhStreetFallback) return { query: zhStreetFallback, label: zhStreetFallback, place_id: "", lat, lng };
       const fb = s.replace(/\s+/g, " ").replace(/^[\s,，]+|[\s,，]+$/g, "");
-      return { query: fb, label: fb, place_id: "", lat, lng };
+      const fbZh = translateEstateNameToZh(fb);
+      const finalFb = fbZh || fb;
+      return { query: finalFb, label: finalFb, place_id: "", lat, lng };
     }
 
     function buildPinUrl(geo) {
@@ -4056,7 +4276,7 @@
       svcInd: ["service indicator", "svc indicator", "服務指標"],
       delQty: ["delivery qty.", "delivery qty", "del qty", "送貨件數"],
       asmQty: ["assembly qty.", "assembly qty", "asm qty", "安裝件數"],
-      asmTime: ["assembly time", "asm time", "安裝時間"],
+      asmTime: ["assembly time", "asm time", "安裝時間", "freecap", "free cap"],
       dispQty: ["disposal qty.", "disposal qty", "棄置數量", "disposal qty (pcs)", "disp qty", "disp qty."],
       dismQty: ["dismantle qty.", "dismantle qty", "dism qty", "拆卸數量"],
       wmQty: ["wm qty.", "wm qty", "wall mount qty", "吊櫃數量"],
@@ -4536,7 +4756,7 @@
     const HEADERS = [
       "順序\n(狀態)", "時段", "客人電話", "地址", "地圖", "棄置/拆卸\n(DISP/DISM)",
       "單號", "服務指標", "貨品no.", "貨品名字", "送", "裝",
-      "單件\n安裝時間", "本單總\n安裝時間", "備註",
+      "單件\nFreeCap", "本單總\nFreeCap", "備註",
     ];
 
     function buildWorksheetXml(baseModel, orderedStops, doneSet, styles, isFirstSheet, apptMap = null) {
@@ -5143,7 +5363,7 @@
     function saveApptMap() { if (state.baseModel) safeStorageSet(apptKey(state.baseModel), JSON.stringify(Object.fromEntries(state.apptMap))); }
     function saveCustomGeoMap() { if (state.baseModel) safeStorageSet(geoKey(state.baseModel), JSON.stringify(Object.fromEntries(state.customGeoMap))); }
 
-    // ===================== v12.43 Custom Estate (定位屋苑) Voice & Manual Editor =====================
+    // ===================== v12.44 Custom Estate (定位屋苑) Voice & Manual Editor =====================
     let geoFlashKey = "";
     let geoFlashClearTimer = null;
 
@@ -5158,12 +5378,14 @@
     function applyCustomGeoToStop(stop, customLabel) {
       if (!stop) return;
       const orig = stop.origGeo || stop.geo;
-      const clean = cleanSpokenEstateText(customLabel);
+      let clean = cleanSpokenEstateText(customLabel);
       if (!clean) {
         stop.geo = { ...orig, isCustom: false };
         stop.mapUrl = buildPinUrl(stop.geo);
         return;
       }
+      const zhMapped = translateEstateNameToZh(clean);
+      if (zhMapped) clean = zhMapped;
       const low = clean.toLowerCase();
       let place_id = "";
       let lat = orig.lat;
@@ -5361,7 +5583,7 @@
       });
     }
 
-    // ===================== v12.43 Call Tracking (Grey When Dialed) =====================
+    // ===================== v12.44 Call Tracking (Grey When Dialed) =====================
     function makeCallKey(stopKey, rawDigits) {
       const d = String(rawDigits || "").replace(/\D/g, "");
       return `${stopKey}__${d || "main"}`;
@@ -5433,7 +5655,7 @@
       });
     }
 
-    // ===================== v12.43 Spoken Cantonese/Chinese Time Parser & Real-Time Overwrite Voice Recorder =====================
+    // ===================== v12.44 Spoken Cantonese/Chinese Time Parser & Real-Time Overwrite Voice Recorder =====================
     function zhNumToInt(str) {
       const s = String(str || "").trim();
       if (!s) return NaN;
@@ -5653,7 +5875,7 @@
     let apptFlashKey = "";
     let apptFlashClearTimer = null;
 
-    // ===================== v12.43 Bulletproof Native SpeechRecognition Lifecycle Engine =====================
+    // ===================== v12.44 Bulletproof Native SpeechRecognition Lifecycle Engine =====================
     // Fixes iOS Safari "only 1st recording recognizes" bug:
     // - Never calls stop/abort re-entrantly inside onresult
     // - Tracks native WebKit SpeechRecognition state until onend ACTUALLY fires (strong refs prevent premature GC)
@@ -7215,11 +7437,11 @@
         `【#${stop.seqNo}｜${stop.slotZh}】${stop.slot}${apptStr ? `｜約客：${apptStr}` : ""}｜電話：${stop.phone}`,
         `地址：${stop.addr}${stop.addrZh ? `（${stop.addrZh}）` : ""}${stop.stair > 0 ? `（樓梯×${stop.stair}）` : ""}`,
         `定位：${stop.geo.label} (${stop.mapUrl})`,
-        `棄置/拆卸：${stop.dispText.replace("\n", " ")}｜吊櫃(WM)：${stop.hasWM ? "是" : "否"}｜裝燈(LA)：${stop.hasLA ? "是" : "否"}｜鑽窿(PHD)：${stop.hasPHD ? "是" : "否"}｜總安裝時間：${stop.asmTimeSum}`,
+        `棄置/拆卸：${stop.dispText.replace("\n", " ")}｜吊櫃(WM)：${stop.hasWM ? "是" : "否"}｜裝燈(LA)：${stop.hasLA ? "是" : "否"}｜鑽窿(PHD)：${stop.hasPHD ? "是" : "否"}｜總 FreeCap：${stop.asmTimeSum}`,
       ];
       for (const ord of stop.orders) {
-        lines.push(`單號 ${ord.orderNo}（安裝時間：${ord.asmTimeSum}）`);
-        for (const it of ord.items) lines.push(`  - ${it.itemNo} ${it.itemDesc} (送${it.delQty}/裝${it.asmQty}/時${it.asmTime})`);
+        lines.push(`單號 ${ord.orderNo}（FreeCap：${ord.asmTimeSum}）`);
+        for (const it of ord.items) lines.push(`  - ${it.itemNo} ${it.svcInd ? `[${it.svcInd}] ` : ""}${it.itemDesc} (送${it.delQty}/裝${it.asmQty}/FreeCap ${it.asmTime})`);
         const rem = Array.from(new Set(ord.items.map((x) => x.remark).filter(Boolean))).join(" / ");
         if (rem) lines.push(`  備註：${rem}`);
       }
@@ -7232,7 +7454,7 @@
       const routeTargets = active.length ? active : ordered;
       const { legs } = buildRouteLegs(routeTargets);
       const out = [
-        `${state.baseModel.truck}${state.baseModel.serviceDate ? " (" + state.baseModel.serviceDate + ")" : ""}｜${state.baseModel.totalStops}站 / ${state.baseModel.totalOrders}單 / 總安裝:${state.baseModel.totalAsmT}`,
+        `${state.baseModel.truck}${state.baseModel.serviceDate ? " (" + state.baseModel.serviceDate + ")" : ""}｜${state.baseModel.totalStops}站 / ${state.baseModel.totalOrders}單 / 總 FreeCap:${state.baseModel.totalAsmT}`,
         `路線：ATL Block A → ${ordered.map((s) => `#${s.seqNo} ${s.geo.label}`).join(" → ")} → 清河邨`,
         `總需時：${formatDurationZh(estimateFullRouteMetrics(routeTargets).totalMins)}`,
       ];
@@ -7679,7 +7901,7 @@
         { lbl: "落貨(綠剔)", val: `${unloadedCnt}/${base.totalItems}`, cls: `unload-kpi${allUnloaded ? " full" : ""}` },
         { lbl: "已完成站", val: `${doneCnt}/${base.totalStops}`, cls: doneCnt === base.totalStops && base.totalStops > 0 ? "done" : "" },
         { lbl: "送 / 裝", val: `${base.totalDel}/${base.totalAsmQ}` },
-        { lbl: "總安裝時間", val: base.totalAsmT, cls: "highlight" },
+        { lbl: "總 FreeCap", val: base.totalAsmT, cls: "highlight" },
         { lbl: "DISP/DISM", svcKey: "DISP", count: dispAllStats ? dispAllStats.orders : 0, val: dispAllStats ? (dispAllStats.hasQty ? `${dispAllStats.orders}單·${dispAllStats.pieces}件` : `${dispAllStats.orders}單`) : "無", cls: dispAllStats ? "alert" : "" },
         { lbl: "WM", svcKey: "WM", count: wmAllStats ? wmAllStats.orders : 0, val: wmAllStats ? (wmAllStats.hasQty ? `${wmAllStats.orders}單·${wmAllStats.pieces}件` : `${wmAllStats.orders}單`) : "無", cls: wmAllStats ? "svc-wm" : "" },
         { lbl: "LA", svcKey: "LA", count: laAllStats ? laAllStats.orders : 0, val: laAllStats ? (laAllStats.hasQty ? `${laAllStats.orders}單·${laAllStats.pieces}件` : `${laAllStats.orders}單`) : "無", cls: laAllStats ? "svc-la" : "" },
@@ -8029,7 +8251,8 @@
                 `</div>` +
                 `<div class="m-item-meta-line">` +
                   `<span class="m-item-no">${htmlEsc(it.itemNo)}</span>` +
-                  `<span class="m-qty-chip">送${it.delQty}／裝${it.asmQty}／時${it.asmTime}</span>` +
+                  (it.svcInd ? `<span class="m-svc-chip">${htmlEsc(it.svcInd)}</span>` : "") +
+                  `<span class="m-qty-chip">送${it.delQty}／裝${it.asmQty}／FreeCap ${it.asmTime}</span>` +
                 `</div>` +
               `</div>` +
 
@@ -8048,7 +8271,7 @@
           return `<div class="m-order${isAlt ? " alt-order" : ""}">` +
             `<div class="m-order-top">` +
               `<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;"><strong style="color:${isAlt ? "#b91c1c" : "#0f172a"};font-size:14px;">${htmlEsc(ord.orderNo)} · ${htmlEsc(svcList)}</strong>${ordSvcBadges}</div>` +
-              `<span style="font-weight:800;font-size:12.5px;padding:3px 9px;border-radius:7px;background:${isAlt ? "#ffe4e6" : "#" + pal.sumBg};color:${isAlt ? "#b91c1c" : "#" + pal.sumText};">本單安裝 ${ord.asmTimeSum}</span>` +
+              `<span style="font-weight:800;font-size:12.5px;padding:3px 9px;border-radius:7px;background:${isAlt ? "#ffe4e6" : "#" + pal.sumBg};color:${isAlt ? "#b91c1c" : "#" + pal.sumText};">本單 FreeCap ${ord.asmTimeSum}</span>` +
             `</div>` +
             itemsHtml +
             (remList ? `<div class="m-rem">${htmlEsc(remList)}</div>` : "") +
@@ -8067,7 +8290,7 @@
                     `<span>${htmlEsc(stop.geo.label)}</span>` +
                     (isDone ? "" : `<span class="open-focus-hint">專注 ›</span>`) +
                   `</div>` +
-                  `<div class="m-sub-line">${htmlEsc(stop.slot)}｜總安裝 <strong>${stop.asmTimeSum}</strong>${stop.orders.length > 1 ? `｜同址${stop.orders.length}單` : ""}</div>` +
+                  `<div class="m-sub-line">${htmlEsc(stop.slot)}｜總 FreeCap <strong>${stop.asmTimeSum}</strong>${stop.orders.length > 1 ? `｜同址${stop.orders.length}單` : ""}</div>` +
                   (() => {
                     const stLoadable = getStopLoadableItems(stop);
                     const stL = stLoadable.filter((x) => state.loadedSet.has(x.itemKey)).length;
@@ -8401,9 +8624,10 @@
               `<div class="focus-item-name">${htmlEsc(it.itemDesc)}</div>` +
               `<div class="focus-item-sub">` +
                 `<span class="m-item-no">${htmlEsc(it.itemNo)}</span>` +
+                (it.svcInd ? `<span class="m-svc-chip">${htmlEsc(it.svcInd)}</span>` : "") +
                 `<span class="m-qty-chip">送 ${it.delQty}</span>` +
                 `<span class="m-qty-chip">裝 ${it.asmQty}</span>` +
-                `<span class="m-qty-chip">時 ${it.asmTime}</span>` +
+                `<span class="m-qty-chip">FreeCap ${it.asmTime}</span>` +
               `</div>` +
             `</div>` +
             renderFocusUnloadControlHtml(it, isDone) +
@@ -8422,7 +8646,7 @@
           return `<div class="focus-order-box${isAlt ? " alt" : ""}">` +
           `<div class="focus-order-hdr">` +
             `<span style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">${htmlEsc(ord.orderNo)} · ${htmlEsc(svcList)} ${fSvcBadges}</span>` +
-            `<span style="font-size:12.5px;color:#${isAlt ? "b91c1c" : pal.sumText};">安裝時間 ${ord.asmTimeSum}</span>` +
+            `<span style="font-size:12.5px;color:#${isAlt ? "b91c1c" : pal.sumText};">FreeCap ${ord.asmTimeSum}</span>` +
           `</div>` +
           `<div>${itemsHtml}</div>` +
           (remList ? `<div class="focus-rem">備註：${htmlEsc(remList)}</div>` : "") +
@@ -8575,6 +8799,7 @@
                   `<div class="stock-item-sub">` +
                     `<span class="m-item-no">${htmlEsc(it.itemNo)}</span>` +
                     `<span>${htmlEsc(it.orderNo)}</span>` +
+                    (it.svcInd ? `<span class="m-svc-chip">${htmlEsc(it.svcInd)}</span>` : "") +
                     `<span class="m-qty-chip">送 ${it.delQty}</span>` +
                   `</div>` +
                 `</div>` +
