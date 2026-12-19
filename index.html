@@ -10,7 +10,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#0f2c4c" />
   <link rel="apple-touch-icon" href="IMG_1523.jpeg" />
-  <title>MoMo Tools (v12.47 補丁)</title>
+  <title>MoMo Tools (v12.48 補丁)</title>
   <style>
     :root {
       --navy: #0f2c4c;
@@ -1378,7 +1378,7 @@
       font-family: inherit; cursor: pointer; touch-action: manipulation;
     }
     .m-pill-btn.call { background: #eff6ff; border-color: #93c5fd; color: #1d4ed8; }
-    /* ========= v12.47 Called Phone (Grey) & Voice Appointment Time Bar ========= */
+    /* ========= v12.48 Called Phone (Grey) & Voice Appointment Time Bar ========= */
     .call-btn-group {
       display: inline-flex;
       align-items: center;
@@ -1728,7 +1728,7 @@
       animation: jumpFlashPulse 0.95s ease-out;
     }
 
-    /* ========= v12.47 Focus & Stock Modal Swipe Left-to-Right Exit ========= */
+    /* ========= v12.48 Focus & Stock Modal Swipe Left-to-Right Exit ========= */
     .focus-sheet,
     .stock-sheet {
       will-change: transform;
@@ -1846,7 +1846,7 @@
     }
     .item-load-btn.lg svg { width: 16px; height: 16px; }
 
-    /* ========= v12.47 Per-Item Stock-Check Quantity Box (0/3, 0/1) ========= */
+    /* ========= v12.48 Per-Item Stock-Check Quantity Box (0/3, 0/1) ========= */
     .item-load-ctrl {
       display: inline-flex;
       align-items: center;
@@ -2013,7 +2013,7 @@
     .mini-prog.exempt { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
     .mini-prog.exempt-asa { background: #eef2ff; color: #3730a3; border: 1px solid #c7d2fe; }
 
-    /* ========= v12.47 SR (收貨) & ASA (客屋存貨) Exempt Badges ========= */
+    /* ========= v12.48 SR (收貨) & ASA (客屋存貨) Exempt Badges ========= */
     .no-load-badge {
       display: inline-flex;
       align-items: center;
@@ -2453,7 +2453,7 @@
     .stock-item-sub { margin-top: 2px; font-size: 11.5px; color: #475569; display: flex; flex-wrap: wrap; gap: 6px; }
 
 
-    /* ========= v12.47 Per-Order 🧸 IKEA Quick-Lookup Tool Button & Modal ========= */
+    /* ========= v12.48 Per-Order 🧸 IKEA Quick-Lookup Tool Button & Modal ========= */
     .ikea-tool-btn {
       font-family: inherit;
       display: inline-flex;
@@ -2683,7 +2683,7 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <h1>MoMo Tools (v12.47 補丁)</h1>
+        <h1>MoMo Tools (v12.48 補丁)</h1>
         <p>@排單路線優化 → 電話已打變灰防重覆 → 錄音轉約客時間（12:00-12:30）→ SR/ASA 免點貨 → 上貨／落貨 → 拖動排序</p>
       </div>
       <div class="badges-row">
@@ -4345,13 +4345,57 @@
       return encodeURIComponent(String(str || "").trim()).replace(/%20/g, "+");
     }
 
+    function cleanPlaceQueryForDir(pt) {
+      if (!pt) return "";
+      let s = String(pt.name || pt.short || "")
+        .replace(/[\/\\#?&=|]+/g, " ")
+        .replace(/[·•‧・]/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+      if (!s) return "";
+      if (!pt.place_id && !/(?:香港|Hong Kong)/i.test(s)) {
+        s = /[\u4e00-\u9fff]/.test(s) ? `${s} 香港` : `${s}, Hong Kong`;
+      }
+      return s;
+    }
+
+    function buildDirUrl(origin, dest, waypoints) {
+      const origQ = cleanPlaceQueryForDir(origin);
+      const destQ = cleanPlaceQueryForDir(dest);
+      if (!origQ || !destQ) return "";
+      const p = ["api=1", `origin=${fmtPlus(origQ)}`];
+      if (origin && origin.place_id) p.push(`origin_place_id=${encodeURIComponent(origin.place_id)}`);
+      p.push(`destination=${fmtPlus(destQ)}`);
+      if (dest && dest.place_id) p.push(`destination_place_id=${encodeURIComponent(dest.place_id)}`);
+
+      const dedupWps = [];
+      let prevKey = origQ.toLowerCase();
+      for (const w of (waypoints || [])) {
+        const wq = cleanPlaceQueryForDir(w);
+        if (!wq) continue;
+        const wk = wq.toLowerCase();
+        if (wk === prevKey) continue;
+        dedupWps.push({ q: wq, place_id: w.place_id || "" });
+        prevKey = wk;
+      }
+      if (dedupWps.length && dedupWps[dedupWps.length - 1].q.toLowerCase() === destQ.toLowerCase()) {
+        dedupWps.pop();
+      }
+      if (dedupWps.length) {
+        p.push(`waypoints=${dedupWps.map((x) => fmtPlus(x.q)).join("%7C")}`);
+        if (dedupWps.every((x) => x.place_id)) {
+          p.push(`waypoint_place_ids=${dedupWps.map((x) => encodeURIComponent(x.place_id)).join("%7C")}`);
+        }
+      }
+      p.push("travelmode=driving");
+      return "https://www.google.com/maps/dir/?" + p.join("&");
+    }
+
     function formatUniqueCoordParam(pt, usedCoords) {
       if (!pt) return "";
       if (Number.isFinite(pt.lat) && Number.isFinite(pt.lng)) {
         let lat = Number(pt.lat);
         let lng = Number(pt.lng);
-        // iOS Google Maps fails to render multi-stop routes if two waypoints share identical coordinates.
-        // Nudge collisions by ~18m so every stop resolves uniquely and immediately draws the route + 編輯中途點.
         let key = `${lat.toFixed(5)},${lng.toFixed(5)}`;
         let step = 0;
         while (usedCoords.has(key) && step < 20) {
@@ -4363,22 +4407,18 @@
         usedCoords.add(key);
         return `${lat.toFixed(6)}%2C${lng.toFixed(6)}`;
       }
-      const name = String(pt.name || "").trim();
-      if (!name) return "";
-      const q = /(?:香港|Hong Kong)/i.test(name) ? name : `${name} Hong Kong`;
-      return fmtPlus(q);
+      const q = cleanPlaceQueryForDir(pt);
+      return q ? fmtPlus(q) : "";
     }
 
-    function buildDirUrl(origin, dest, waypoints) {
+    function buildCoordDirUrl(origin, dest, waypoints) {
       const usedCoords = new Set();
       const origVal = formatUniqueCoordParam(origin, usedCoords);
       const destVal = formatUniqueCoordParam(dest, usedCoords);
       if (!origVal || !destVal) return "";
       const p = ["api=1", `origin=${origVal}`, `destination=${destVal}`];
       const wpList = (waypoints || []).map((w) => formatUniqueCoordParam(w, usedCoords)).filter(Boolean);
-      if (wpList.length) {
-        p.push(`waypoints=${wpList.join("%7C")}`);
-      }
+      if (wpList.length) p.push(`waypoints=${wpList.join("%7C")}`);
       p.push("travelmode=driving");
       return "https://www.google.com/maps/dir/?" + p.join("&");
     }
@@ -4414,19 +4454,19 @@
       if (n === 0) return { legs: [], omitNote: "" };
       if (n <= 8) {
         return {
-          legs: [{ label: `完整路線（ATL → #1–#${n} → 清河邨）`, url: buildDirUrl(ROUTE_ORIGIN, ROUTE_DEST, pts) }],
+          legs: [{ label: `完整路線（ATL → #1–#${n} → 清河邨）`, url: buildDirUrl(ROUTE_ORIGIN, ROUTE_DEST, pts), coordUrl: buildCoordDirUrl(ROUTE_ORIGIN, ROUTE_DEST, pts) }],
           omitNote: "",
         };
       }
       if (n === 9) {
         return {
-          legs: [{ label: "完整路線（ATL → #1–#9）", url: buildDirUrl(ROUTE_ORIGIN, pts[n - 1], pts.slice(0, -1)) }],
+          legs: [{ label: "完整路線（ATL → #1–#9）", url: buildDirUrl(ROUTE_ORIGIN, pts[n - 1], pts.slice(0, -1)), coordUrl: buildCoordDirUrl(ROUTE_ORIGIN, pts[n - 1], pts.slice(0, -1)) }],
           omitNote: "因 Google Maps 單條路線上限 10 點，連結內省略終點「清河邨」（實際行程終點仍為清河邨收工）。",
         };
       }
       if (n === 10) {
         return {
-          legs: [{ label: "完整路線（#1–#10）", url: buildDirUrl(pts[0], pts[n - 1], pts.slice(1, -1)) }],
+          legs: [{ label: "完整路線（#1–#10）", url: buildDirUrl(pts[0], pts[n - 1], pts.slice(1, -1)), coordUrl: buildCoordDirUrl(pts[0], pts[n - 1], pts.slice(1, -1)) }],
           omitNote: "因 Google Maps 單條路線上限 10 點，連結內省略起點「ATL Block A」及終點「清河邨」（實際起終點邏輯不變）。",
         };
       }
@@ -4447,11 +4487,11 @@
         const isFirst = i === 0, isLast = i === m - 1;
         const pfx = m === 2 ? (isFirst ? "前半程" : "後半程") : `第 ${i + 1} 段`;
         if (isFirst) {
-          legs.push({ label: `${pfx}（ATL → #${sNum}–#${eNum}）`, url: buildDirUrl(ROUTE_ORIGIN, seg[seg.length - 1], seg.slice(0, -1)) });
+          legs.push({ label: `${pfx}（ATL → #${sNum}–#${eNum}）`, url: buildDirUrl(ROUTE_ORIGIN, seg[seg.length - 1], seg.slice(0, -1)), coordUrl: buildCoordDirUrl(ROUTE_ORIGIN, seg[seg.length - 1], seg.slice(0, -1)) });
         } else if (isLast) {
-          legs.push({ label: `${pfx}（#${sNum}–#${eNum} → 清河邨）`, url: buildDirUrl(seg[0], ROUTE_DEST, seg.slice(1)) });
+          legs.push({ label: `${pfx}（#${sNum}–#${eNum} → 清河邨）`, url: buildDirUrl(seg[0], ROUTE_DEST, seg.slice(1)), coordUrl: buildCoordDirUrl(seg[0], ROUTE_DEST, seg.slice(1)) });
         } else {
-          legs.push({ label: `${pfx}（#${sNum}–#${eNum}）`, url: buildDirUrl(seg[0], seg[seg.length - 1], seg.slice(1, -1)) });
+          legs.push({ label: `${pfx}（#${sNum}–#${eNum}）`, url: buildDirUrl(seg[0], seg[seg.length - 1], seg.slice(1, -1)), coordUrl: buildCoordDirUrl(seg[0], seg[seg.length - 1], seg.slice(1, -1)) });
         }
         idx += cnt;
       }
@@ -5734,7 +5774,7 @@
     function saveApptMap() { if (state.baseModel) safeStorageSet(apptKey(state.baseModel), JSON.stringify(Object.fromEntries(state.apptMap))); }
     function saveCustomGeoMap() { if (state.baseModel) safeStorageSet(geoKey(state.baseModel), JSON.stringify(Object.fromEntries(state.customGeoMap))); }
 
-    // ===================== v12.47 Custom Estate (定位屋苑) Voice & Manual Editor =====================
+    // ===================== v12.48 Custom Estate (定位屋苑) Voice & Manual Editor =====================
     let geoFlashKey = "";
     let geoFlashClearTimer = null;
 
@@ -5955,7 +5995,7 @@
       });
     }
 
-    // ===================== v12.47 Call Tracking (Grey When Dialed) =====================
+    // ===================== v12.48 Call Tracking (Grey When Dialed) =====================
     function makeCallKey(stopKey, rawDigits) {
       const d = String(rawDigits || "").replace(/\D/g, "");
       return `${stopKey}__${d || "main"}`;
@@ -6027,7 +6067,7 @@
       });
     }
 
-    // ===================== v12.47 Spoken Cantonese/Chinese Time Parser & Real-Time Overwrite Voice Recorder =====================
+    // ===================== v12.48 Spoken Cantonese/Chinese Time Parser & Real-Time Overwrite Voice Recorder =====================
     function zhNumToInt(str) {
       const s = String(str || "").trim();
       if (!s) return NaN;
@@ -6247,7 +6287,7 @@
     let apptFlashKey = "";
     let apptFlashClearTimer = null;
 
-    // ===================== v12.47 Bulletproof Native SpeechRecognition Lifecycle Engine =====================
+    // ===================== v12.48 Bulletproof Native SpeechRecognition Lifecycle Engine =====================
     // Fixes iOS Safari "only 1st recording recognizes" bug:
     // - Never calls stop/abort re-entrantly inside onresult
     // - Tracks native WebKit SpeechRecognition state until onend ACTUALLY fires (strong refs prevent premature GC)
@@ -8444,7 +8484,10 @@
       const routeTargets = activeStops.length ? activeStops : orderedStops;
       const { legs, omitNote } = buildRouteLegs(routeTargets);      const etaBadgeHtml = `<span class="route-link-eta">⏱ ${htmlEsc(formatDurationZh(curEta.totalMins))}</span>`;
       el.routeLinks.innerHTML = activeStops.length
-        ? legs.map((lg, li) => `<a class="route-link-btn" href="${htmlEsc(lg.url)}" target="_blank" rel="noopener noreferrer">🧭 ${htmlEsc(lg.label)}${li === 0 ? " " + etaBadgeHtml : ""}</a>`).join("")
+        ? legs.map((lg, li) =>
+            `<a class="route-link-btn" href="${htmlEsc(lg.url)}" target="_blank" rel="noopener noreferrer">🧭 ${htmlEsc(lg.label)}${li === 0 ? " " + etaBadgeHtml : ""}</a>` +
+            (lg.coordUrl ? `<a class="btn btn-outline btn-sm" href="${htmlEsc(lg.coordUrl)}" target="_blank" rel="noopener noreferrer" title="若個別偏僻村屋令地圖卡住，可改用純座標備用連結">📍 圖釘備用</a>` : "")
+          ).join("")
         : `<span class="mini-prog unload full" style="font-size:13px;padding:6px 12px;">✅ 全部 ${base.totalStops} 站已完成，可以返清河邨收工！</span>`;
       const extraNote = (doneStops.length && activeStops.length) ? `（路線導航已自動略過底部 ${doneStops.length} 個已完成站點）` : "";
       const fullOmitNote = [omitNote, extraNote].filter(Boolean).join(" ");
