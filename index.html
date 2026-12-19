@@ -10,7 +10,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#0f2c4c" />
   <link rel="apple-touch-icon" href="IMG_1523.jpeg" />
-  <title>MoMo Tools (v12.42 補丁)</title>
+  <title>MoMo Tools (v12.43 補丁)</title>
   <style>
     :root {
       --navy: #0f2c4c;
@@ -993,16 +993,136 @@
       text-align: center;
       word-break: break-word;
     }
+    .m-map-hint-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
     .m-map-hint {
       font-size: 11.5px;
       color: #334155;
       background: #f1f5f9;
       border: 1px solid #cbd5e1;
-      padding: 3px 8px;
+      padding: 4px 8px;
       border-radius: 7px;
-      margin-bottom: 8px;
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
       line-height: 1.3;
+      cursor: pointer;
+      max-width: 100%;
+      word-break: break-word;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .m-map-hint.is-custom {
+      background: #eff6ff;
+      border-color: #93c5fd;
+      color: #1e40af;
+      font-weight: 700;
+    }
+    .m-map-hint.is-recording {
+      background: #fef2f2;
+      border-color: #ef4444;
+      color: #b91c1c;
+      font-weight: 800;
+      box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.15);
+    }
+    .m-map-hint.just-filled {
+      animation: apptFilledFlash 1.3s ease-out;
+    }
+    .geo-voice-btn {
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      min-width: 34px;
+      height: 28px;
+      padding: 0 8px;
+      border-radius: 8px;
+      border: 1.5px solid #93c5fd;
+      background: #eff6ff;
+      color: #1d4ed8;
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1;
+      cursor: pointer;
+      touch-action: manipulation;
+      flex-shrink: 0;
+      transition: background 0.14s, color 0.14s, border-color 0.14s, transform 0.1s;
+    }
+    .geo-voice-btn:active { transform: scale(0.92); }
+    .geo-voice-btn.recording {
+      background: #dc2626;
+      border-color: #b91c1c;
+      color: #ffffff;
+      font-size: 12px;
+      padding: 0 9px;
+      animation: micPulse 1.15s infinite;
+    }
+    .geo-reset-btn {
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      padding: 0;
+      border-radius: 7px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #64748b;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      touch-action: manipulation;
+      flex-shrink: 0;
+    }
+    .geo-reset-btn:active { background: #e2e8f0; }
+    .geo-inline-editor {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      width: 100%;
+      margin-top: 2px;
+    }
+    .geo-inline-editor input.geo-inline-input {
+      flex: 1 1 120px;
+      min-width: 0;
+      min-height: 36px;
+      height: 36px;
+      padding: 4px 8px;
+      border-radius: 8px;
+      border: 1.5px solid #60a5fa;
+      background: #ffffff;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .geo-inline-btn {
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      touch-action: manipulation;
+      flex-shrink: 0;
+    }
+    .geo-inline-btn.save {
+      background: #2563eb;
+      border-color: #1d4ed8;
+      color: #ffffff;
     }
 
     /* ========= Desktop Excel Floating Card Table (15 cols A:O) ========= */
@@ -1258,7 +1378,7 @@
       font-family: inherit; cursor: pointer; touch-action: manipulation;
     }
     .m-pill-btn.call { background: #eff6ff; border-color: #93c5fd; color: #1d4ed8; }
-    /* ========= v12.42 Called Phone (Grey) & Voice Appointment Time Bar ========= */
+    /* ========= v12.43 Called Phone (Grey) & Voice Appointment Time Bar ========= */
     .call-btn-group {
       display: inline-flex;
       align-items: center;
@@ -1608,7 +1728,7 @@
       animation: jumpFlashPulse 0.95s ease-out;
     }
 
-    /* ========= v12.42 Focus & Stock Modal Swipe Left-to-Right Exit ========= */
+    /* ========= v12.43 Focus & Stock Modal Swipe Left-to-Right Exit ========= */
     .focus-sheet,
     .stock-sheet {
       will-change: transform;
@@ -1726,7 +1846,7 @@
     }
     .item-load-btn.lg svg { width: 16px; height: 16px; }
 
-    /* ========= v12.42 Per-Item Stock-Check Quantity Box (0/3, 0/1) ========= */
+    /* ========= v12.43 Per-Item Stock-Check Quantity Box (0/3, 0/1) ========= */
     .item-load-ctrl {
       display: inline-flex;
       align-items: center;
@@ -1893,7 +2013,7 @@
     .mini-prog.exempt { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
     .mini-prog.exempt-asa { background: #eef2ff; color: #3730a3; border: 1px solid #c7d2fe; }
 
-    /* ========= v12.42 SR (收貨) & ASA (客屋存貨) Exempt Badges ========= */
+    /* ========= v12.43 SR (收貨) & ASA (客屋存貨) Exempt Badges ========= */
     .no-load-badge {
       display: inline-flex;
       align-items: center;
@@ -2322,7 +2442,7 @@
     .stock-item-sub { margin-top: 2px; font-size: 11.5px; color: #475569; display: flex; flex-wrap: wrap; gap: 6px; }
 
 
-    /* ========= v12.42 Per-Order 🧸 IKEA Quick-Lookup Tool Button & Modal ========= */
+    /* ========= v12.43 Per-Order 🧸 IKEA Quick-Lookup Tool Button & Modal ========= */
     .ikea-tool-btn {
       font-family: inherit;
       display: inline-flex;
@@ -2552,7 +2672,7 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <h1>MoMo Tools (v12.42 補丁)</h1>
+        <h1>MoMo Tools (v12.43 補丁)</h1>
         <p>@排單路線優化 → 電話已打變灰防重覆 → 錄音轉約客時間（12:00-12:30）→ SR/ASA 免點貨 → 上貨／落貨 → 拖動排序</p>
       </div>
       <div class="badges-row">
@@ -4279,6 +4399,7 @@
         s.addrZh = translateAddressToZh(s.addr, s.zone);
         s.addrFull = s.addrZh ? `${s.addr}\n（${s.addrZh}）` : s.addr;
         s.geo = extractEstateForMaps(s.addr, s.zone);
+        s.origGeo = { ...s.geo };
         s.mapUrl = buildPinUrl(s.geo);
         const telDigits = String(s.phone || "").replace(/\D/g, "");
         s.telUrl = telDigits ? `tel:${telDigits}` : "";
@@ -4753,6 +4874,7 @@
     const STORAGE_UNLDQTY_PFX = "dispatch_v12_unldqty_";
     const STORAGE_CALLED_PFX  = "dispatch_v12_called_";
     const STORAGE_APPT_PFX    = "dispatch_v12_appt_";
+    const STORAGE_GEO_PFX     = "dispatch_v12_geo_";
     const STORAGE_AUTO_REOPT = "dispatch_v8_auto_reopt";
     const isLikelyMobile = window.innerWidth <= 900 || /iPhone|iPod|Android/i.test(navigator.userAgent || "");
     const SUPPORTS_FILE_SHARE = canNativeShareFile();
@@ -4787,6 +4909,8 @@
       unloadedQtyMap: new Map(), // itemKey -> unloaded count (number)
       calledSet: new Set(),    // callKeys: stopKey__phoneDigits (greyed once dialed)
       apptMap: new Map(),      // stopKey -> appointment time string (e.g. "12:00-12:30")
+      customGeoMap: new Map(), // stopKey -> driver-corrected estate name for Google Maps pin
+      editingGeoStopKey: "",   // stopKey currently showing inline manual geo editor
       focusStopKey: null,
       stockModalOpen: false,
       stockFilter: "ALL",      // "ALL" | "TODO" | "DONE"
@@ -4897,6 +5021,7 @@
     const unldQtyKey = (m) => `${STORAGE_UNLDQTY_PFX}${m.serviceDate || "nodate"}_${m.truck}`;
     const calledKey = (m) => `${STORAGE_CALLED_PFX}${m.serviceDate || "nodate"}_${m.truck}`;
     const apptKey = (m) => `${STORAGE_APPT_PFX}${m.serviceDate || "nodate"}_${m.truck}`;
+    const geoKey  = (m) => `${STORAGE_GEO_PFX}${m.serviceDate || "nodate"}_${m.truck}`;
 
     function loadTruckPrefs(model) {
       stopActiveVoiceRec(true);
@@ -4912,6 +5037,18 @@
           }
         }
       } catch (_e) { state.apptMap = new Map(); }
+      state.customGeoMap = new Map();
+      state.editingGeoStopKey = "";
+      try {
+        const rawGeo = JSON.parse(safeStorageGet(geoKey(model)) || "{}");
+        if (rawGeo && typeof rawGeo === "object") {
+          for (const [k, v] of Object.entries(rawGeo)) {
+            const tv = String(v || "").trim();
+            if (tv) state.customGeoMap.set(k, tv);
+          }
+        }
+      } catch (_e) { state.customGeoMap = new Map(); }
+      applyAllCustomGeos(model);
       try { state.unloadedSet = new Set(JSON.parse(safeStorageGet(unldKey(model)) || "[]")); } catch (_e) { state.unloadedSet = new Set(); }
       state.unloadedQtyMap = new Map();
       try {
@@ -5004,8 +5141,227 @@
     function saveDoneSet() { if (state.baseModel) safeStorageSet(doneKey(state.baseModel), JSON.stringify(Array.from(state.doneSet))); }
     function saveCalledSet() { if (state.baseModel) safeStorageSet(calledKey(state.baseModel), JSON.stringify(Array.from(state.calledSet))); }
     function saveApptMap() { if (state.baseModel) safeStorageSet(apptKey(state.baseModel), JSON.stringify(Object.fromEntries(state.apptMap))); }
+    function saveCustomGeoMap() { if (state.baseModel) safeStorageSet(geoKey(state.baseModel), JSON.stringify(Object.fromEntries(state.customGeoMap))); }
 
-    // ===================== v12.42 Call Tracking (Grey When Dialed) =====================
+    // ===================== v12.43 Custom Estate (定位屋苑) Voice & Manual Editor =====================
+    let geoFlashKey = "";
+    let geoFlashClearTimer = null;
+
+    function cleanSpokenEstateText(raw) {
+      let s = String(raw || "").trim();
+      if (!s) return "";
+      s = s.replace(/^(?:定位屋苑|屋苑係|屋苑名|改做|改為|改成|定位做|定位去|去)\s*[:：]?\s*/i, "");
+      s = s.replace(/[。，,！!？?、；;.\s]+$/g, "").replace(/^[。，,！!？?、；;.\s]+/g, "");
+      return s.trim();
+    }
+
+    function applyCustomGeoToStop(stop, customLabel) {
+      if (!stop) return;
+      const orig = stop.origGeo || stop.geo;
+      const clean = cleanSpokenEstateText(customLabel);
+      if (!clean) {
+        stop.geo = { ...orig, isCustom: false };
+        stop.mapUrl = buildPinUrl(stop.geo);
+        return;
+      }
+      const low = clean.toLowerCase();
+      let place_id = "";
+      let lat = orig.lat;
+      let lng = orig.lng;
+      let matchedVerified = false;
+      for (const vp of VERIFIED_PLACES) {
+        if (vp.keys.some((k) => low.includes(k)) || clean === vp.short || low === vp.name.toLowerCase()) {
+          place_id = vp.place_id;
+          lat = vp.lat;
+          lng = vp.lng;
+          matchedVerified = true;
+          break;
+        }
+      }
+      if (!matchedVerified) {
+        for (const g of HK_GAZETTEER) {
+          if (g.keys.some((k) => low.includes(k))) {
+            lat = g.lat;
+            lng = g.lng;
+            break;
+          }
+        }
+      }
+      stop.geo = { query: clean, label: clean, place_id, lat, lng, isCustom: true };
+      stop.mapUrl = buildPinUrl(stop.geo);
+    }
+
+    function applyAllCustomGeos(model) {
+      if (!model) return;
+      let changed = false;
+      for (const s of model.allStops) {
+        const customVal = state.customGeoMap.get(s.key) || "";
+        if (customVal) {
+          applyCustomGeoToStop(s, customVal);
+          changed = true;
+        } else if (s.origGeo) {
+          s.geo = { ...s.origGeo, isCustom: false };
+          s.mapUrl = buildPinUrl(s.geo);
+        }
+      }
+      if (changed) {
+        model.autoKeys = autoArrangeByPaiDan(model.allStops);
+        model.fastestKeys = autoArrangeFastestNoSlot(model.allStops);
+      }
+    }
+
+    function syncGeoDomPreview(stopKey, previewText) {
+      document.querySelectorAll("[data-geo-label]").forEach((elLbl) => {
+        if (elLbl.getAttribute("data-geo-label") !== stopKey) return;
+        elLbl.textContent = previewText;
+      });
+    }
+
+    function commitCustomGeoValue(stopKey, rawText, { fromVoice = false } = {}) {
+      if (!state.baseModel) return "";
+      const stop = state.baseModel.stopMap.get(stopKey);
+      if (!stop) return "";
+      const clean = cleanSpokenEstateText(rawText);
+      if (!clean) {
+        state.customGeoMap.delete(stopKey);
+        applyCustomGeoToStop(stop, "");
+      } else {
+        state.customGeoMap.set(stopKey, clean);
+        applyCustomGeoToStop(stop, clean);
+      }
+      saveCustomGeoMap();
+      state.baseModel.autoKeys = autoArrangeByPaiDan(state.baseModel.allStops);
+      state.baseModel.fastestKeys = autoArrangeFastestNoSlot(state.baseModel.allStops);
+      state.editingGeoStopKey = "";
+
+      geoFlashKey = stopKey;
+      if (geoFlashClearTimer) clearTimeout(geoFlashClearTimer);
+      geoFlashClearTimer = setTimeout(() => { geoFlashKey = ""; }, 1400);
+
+      renderResultPanel();
+      if (clean) {
+        showToast(`${fromVoice ? "🔖 " : ""}已修改 #${stop.seqNo} 定位屋苑：${clean}`);
+      } else {
+        showToast(`已還原 #${stop.seqNo} 原定位屋苑：${stop.geo.label}`);
+      }
+      return clean;
+    }
+
+    function resetCustomGeoValue(stopKey) {
+      if (!state.baseModel) return;
+      const stop = state.baseModel.stopMap.get(stopKey);
+      if (!stop) return;
+      state.customGeoMap.delete(stopKey);
+      applyCustomGeoToStop(stop, "");
+      saveCustomGeoMap();
+      state.baseModel.autoKeys = autoArrangeByPaiDan(state.baseModel.allStops);
+      state.baseModel.fastestKeys = autoArrangeFastestNoSlot(state.baseModel.allStops);
+      state.editingGeoStopKey = "";
+      renderResultPanel();
+      showToast(`已還原 #${stop.seqNo} 原定位屋苑：${stop.geo.label}`);
+    }
+
+    function renderMapHintRowHtml(stop, isDone = false) {
+      const isCustom = Boolean(stop.geo && stop.geo.isCustom);
+      const isRec = isGeoVoiceActive(stop.key);
+      const isLive = isRec && isVoiceLiveReady(stop.key, "geo");
+      const isFlashed = Boolean(geoFlashKey && geoFlashKey === stop.key);
+      const isEditing = !isDone && state.editingGeoStopKey === stop.key;
+      const disAttr = isDone ? ' disabled tabindex="-1" aria-disabled="true"' : "";
+      const pillCls = `m-map-hint${isCustom ? " is-custom" : ""}${isRec ? " is-recording" : ""}${isFlashed ? " just-filled" : ""}`;
+      const lblTxt = isRec
+        ? (isLive ? "🎤 聆聽中…請講屋苑名" : "🎤 正在開啟咪高峰…")
+        : stop.geo.label;
+      const btnTxt = isRec ? (isLive ? "⏹ 聆聽中" : "⏹ 啟動中") : "🔖";
+      const resetHtml = (isCustom && !isDone && !isRec)
+        ? `<button type="button" class="geo-reset-btn" data-geo-reset="${htmlEsc(stop.key)}" title="還原原定位屋苑" aria-label="還原原定位屋苑">↺</button>`
+        : "";
+      const editorHtml = isEditing
+        ? `<div class="geo-inline-editor" data-geo-editor="${htmlEsc(stop.key)}">` +
+            `<input type="text" class="geo-inline-input" data-geo-input="${htmlEsc(stop.key)}" value="${htmlEsc(stop.geo.label)}" placeholder="輸入或用語音講出正確屋苑名" autocomplete="off" />` +
+            `<button type="button" class="geo-inline-btn save" data-geo-save="${htmlEsc(stop.key)}">儲存</button>` +
+            `<button type="button" class="geo-inline-btn" data-geo-cancel="${htmlEsc(stop.key)}">取消</button>` +
+          `</div>`
+        : "";
+      return `<div class="m-map-hint-row" data-geo-row="${htmlEsc(stop.key)}">` +
+        `<div class="${pillCls}" data-geo-pill="${htmlEsc(stop.key)}" title="點一下可手動修改屋苑名">定位屋苑：<span data-geo-label="${htmlEsc(stop.key)}">${htmlEsc(lblTxt)}</span></div>` +
+        `<button type="button" class="geo-voice-btn${isRec ? " recording" : ""}" data-geo-voice="${htmlEsc(stop.key)}" title="錄音即時修改定位屋苑" aria-label="錄音即時修改定位屋苑"${disAttr}>${btnTxt}</button>` +
+        resetHtml +
+        editorHtml +
+      `</div>`;
+    }
+
+    function bindGeoControls(container, isLockedFn) {
+      container.querySelectorAll("[data-geo-row]").forEach((row) => {
+        row.addEventListener("click", (e) => e.stopPropagation());
+      });
+      container.querySelectorAll("[data-geo-voice]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          if (isLockedFn && isLockedFn(btn)) return;
+          const sKey = btn.getAttribute("data-geo-voice");
+          toggleGeoVoiceRecord(sKey);
+        });
+      });
+      container.querySelectorAll("[data-geo-reset]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          if (isLockedFn && isLockedFn(btn)) return;
+          resetCustomGeoValue(btn.getAttribute("data-geo-reset"));
+        });
+      });
+      container.querySelectorAll("[data-geo-pill]").forEach((pill) => {
+        pill.addEventListener("click", (e) => {
+          e.stopPropagation();
+          if (isLockedFn && isLockedFn(pill)) return;
+          const sKey = pill.getAttribute("data-geo-pill");
+          if (isGeoVoiceActive(sKey)) {
+            stopActiveVoiceRec(false);
+            return;
+          }
+          state.editingGeoStopKey = (state.editingGeoStopKey === sKey) ? "" : sKey;
+          renderResultPanel();
+          if (state.editingGeoStopKey === sKey) {
+            const inp = document.querySelector(`[data-geo-input="${CSS.escape(sKey)}"]`);
+            if (inp) {
+              inp.focus();
+              try { inp.select(); inp.setSelectionRange(0, inp.value.length); } catch (_e) {}
+            }
+          }
+        });
+      });
+      container.querySelectorAll("[data-geo-input]").forEach((inp) => {
+        inp.addEventListener("click", (e) => e.stopPropagation());
+        inp.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            commitCustomGeoValue(inp.getAttribute("data-geo-input"), inp.value, { fromVoice: false });
+          } else if (e.key === "Escape") {
+            e.preventDefault();
+            state.editingGeoStopKey = "";
+            renderResultPanel();
+          }
+        });
+      });
+      container.querySelectorAll("[data-geo-save]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const sKey = btn.getAttribute("data-geo-save");
+          const editor = btn.closest("[data-geo-editor]");
+          const inp = editor ? editor.querySelector("[data-geo-input]") : null;
+          if (inp) commitCustomGeoValue(sKey, inp.value, { fromVoice: false });
+        });
+      });
+      container.querySelectorAll("[data-geo-cancel]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          state.editingGeoStopKey = "";
+          renderResultPanel();
+        });
+      });
+    }
+
+    // ===================== v12.43 Call Tracking (Grey When Dialed) =====================
     function makeCallKey(stopKey, rawDigits) {
       const d = String(rawDigits || "").replace(/\D/g, "");
       return `${stopKey}__${d || "main"}`;
@@ -5077,7 +5433,7 @@
       });
     }
 
-    // ===================== v12.42 Spoken Cantonese/Chinese Time Parser & Real-Time Overwrite Voice Recorder =====================
+    // ===================== v12.43 Spoken Cantonese/Chinese Time Parser & Real-Time Overwrite Voice Recorder =====================
     function zhNumToInt(str) {
       const s = String(str || "").trim();
       if (!s) return NaN;
@@ -5297,7 +5653,7 @@
     let apptFlashKey = "";
     let apptFlashClearTimer = null;
 
-    // ===================== v12.42 Bulletproof Native SpeechRecognition Lifecycle Engine =====================
+    // ===================== v12.43 Bulletproof Native SpeechRecognition Lifecycle Engine =====================
     // Fixes iOS Safari "only 1st recording recognizes" bug:
     // - Never calls stop/abort re-entrantly inside onresult
     // - Tracks native WebKit SpeechRecognition state until onend ACTUALLY fires (strong refs prevent premature GC)
@@ -5351,8 +5707,13 @@
       if (voiceEngine.pendingStart) {
         const ps = voiceEngine.pendingStart;
         voiceEngine.pendingStart = null;
-        const curSaved = state.apptMap.get(ps.stopKey) || ps.prevSavedVal || "";
-        syncApptDomInPlace(ps.stopKey, curSaved, { flash: false, updatePill: true });
+        if (ps.kind === "geo") {
+          const st = state.baseModel ? state.baseModel.stopMap.get(ps.stopKey) : null;
+          if (st) syncGeoDomPreview(ps.stopKey, st.geo.label);
+        } else {
+          const curSaved = state.apptMap.get(ps.stopKey) || ps.prevSavedVal || "";
+          syncApptDomInPlace(ps.stopKey, curSaved, { flash: false, updatePill: true });
+        }
       }
     }
 
@@ -5370,14 +5731,28 @@
       } catch (_e) {}
     }
 
-    function getActiveVoiceStopKey() {
-      if (voiceRecState && !voiceRecState.stopping && !voiceRecState.committed) return voiceRecState.stopKey;
-      if (voiceEngine.pendingStart) return voiceEngine.pendingStart.stopKey;
-      return "";
+    function getActiveVoiceInfo() {
+      if (voiceRecState && !voiceRecState.stopping && !voiceRecState.committed) {
+        return { kind: voiceRecState.kind || "appt", stopKey: voiceRecState.stopKey };
+      }
+      if (voiceEngine.pendingStart) {
+        return { kind: voiceEngine.pendingStart.kind || "appt", stopKey: voiceEngine.pendingStart.stopKey };
+      }
+      return null;
     }
 
-    function isVoiceLiveReady(stopKey) {
-      return Boolean(voiceRecState && voiceRecState.stopKey === stopKey && voiceRecState.micLive && !voiceRecState.stopping && !voiceRecState.committed);
+    function getActiveVoiceStopKey(kind = "appt") {
+      const info = getActiveVoiceInfo();
+      return (info && info.kind === kind) ? info.stopKey : "";
+    }
+
+    function isGeoVoiceActive(stopKey) {
+      const info = getActiveVoiceInfo();
+      return Boolean(info && info.kind === "geo" && info.stopKey === stopKey);
+    }
+
+    function isVoiceLiveReady(stopKey, kind = "appt") {
+      return Boolean(voiceRecState && (voiceRecState.kind || "appt") === kind && voiceRecState.stopKey === stopKey && voiceRecState.micLive && !voiceRecState.stopping && !voiceRecState.committed);
     }
 
     function clearApptStopValue(stopKey) {
@@ -5458,11 +5833,11 @@
     }
 
     function syncVoiceRecVisuals() {
-      const activeKey = getActiveVoiceStopKey();
+      const activeApptKey = getActiveVoiceStopKey("appt");
       document.querySelectorAll("[data-appt-bar]").forEach((bar) => {
         const k = bar.getAttribute("data-appt-bar");
-        const isRec = Boolean(activeKey && k === activeKey);
-        const isLive = isRec && isVoiceLiveReady(k);
+        const isRec = Boolean(activeApptKey && k === activeApptKey);
+        const isLive = isRec && isVoiceLiveReady(k, "appt");
         const isCmp = bar.classList.contains("compact");
         bar.classList.toggle("is-recording", isRec);
         const btn = bar.querySelector("[data-appt-mic]");
@@ -5475,6 +5850,31 @@
           inp.placeholder = isRec
             ? (isCmp ? (isLive ? "請講時間…" : "啟動中…") : (isLive ? "🎤 聆聽中…請講時間（即時輸入覆蓋）" : "🎤 正在開啟咪高峰…"))
             : (isCmp ? "12:00-12:30" : "約客時間 如 12:00-12:30");
+        }
+      });
+
+      const activeGeoKey = getActiveVoiceStopKey("geo");
+      document.querySelectorAll("[data-geo-row]").forEach((row) => {
+        const k = row.getAttribute("data-geo-row");
+        const isRec = Boolean(activeGeoKey && k === activeGeoKey);
+        const isLive = isRec && isVoiceLiveReady(k, "geo");
+        const pill = row.querySelector("[data-geo-pill]");
+        if (pill) pill.classList.toggle("is-recording", isRec);
+        const btn = row.querySelector("[data-geo-voice]");
+        if (btn) {
+          btn.classList.toggle("recording", isRec);
+          btn.textContent = isRec ? (isLive ? "⏹ 聆聽中" : "⏹ 啟動中") : "🔖";
+        }
+        const lbl = row.querySelector("[data-geo-label]");
+        if (lbl) {
+          if (isRec) {
+            if (!voiceRecState || voiceRecState.stopKey !== k || !voiceRecState.hasNewCapture) {
+              lbl.textContent = isLive ? "🎤 聆聽中…請講屋苑名" : "🎤 正在開啟咪高峰…";
+            }
+          } else if (state.baseModel) {
+            const st = state.baseModel.stopMap.get(k);
+            if (st) lbl.textContent = st.geo.label;
+          }
         }
       });
     }
@@ -5581,16 +5981,26 @@
       clearVoiceTimers(session);
       if (voiceRecState === session) voiceRecState = null;
 
-      const chosen = String(overrideText || session.bestParsed || session.lastTranscript || "").trim();
-      if (chosen) {
-        const hadOld = Boolean(session.prevSavedVal && session.prevSavedVal !== chosen);
-        commitApptValue(session.stopKey, chosen, { fromVoice: true, replacedOld: hadOld });
+      if (session.kind === "geo") {
+        const chosenGeo = cleanSpokenEstateText(overrideText || session.lastTranscript || "");
+        if (chosenGeo) {
+          commitCustomGeoValue(session.stopKey, chosenGeo, { fromVoice: true });
+        } else if (state.baseModel) {
+          const st = state.baseModel.stopMap.get(session.stopKey);
+          if (st) syncGeoDomPreview(session.stopKey, st.geo.label);
+        }
       } else {
-        const prev = session.prevSavedVal || "";
-        if (prev) state.apptMap.set(session.stopKey, prev);
-        else state.apptMap.delete(session.stopKey);
-        saveApptMap();
-        syncApptDomInPlace(session.stopKey, prev, { flash: false });
+        const chosen = String(overrideText || session.bestParsed || session.lastTranscript || "").trim();
+        if (chosen) {
+          const hadOld = Boolean(session.prevSavedVal && session.prevSavedVal !== chosen);
+          commitApptValue(session.stopKey, chosen, { fromVoice: true, replacedOld: hadOld });
+        } else {
+          const prev = session.prevSavedVal || "";
+          if (prev) state.apptMap.set(session.stopKey, prev);
+          else state.apptMap.delete(session.stopKey);
+          saveApptMap();
+          syncApptDomInPlace(session.stopKey, prev, { flash: false });
+        }
       }
 
       syncVoiceRecVisuals();
@@ -5624,11 +6034,16 @@
       if (abortWithoutCommit) {
         cur.committed = true;
         voiceRecState = null;
-        const fallbackVal = cur.hasNewCapture ? (cur.bestParsed || cur.lastTranscript) : (cur.prevSavedVal || "");
-        if (fallbackVal) state.apptMap.set(cur.stopKey, fallbackVal);
-        else state.apptMap.delete(cur.stopKey);
-        saveApptMap();
-        syncApptDomInPlace(cur.stopKey, fallbackVal, { flash: false });
+        if (cur.kind === "geo") {
+          const st = state.baseModel ? state.baseModel.stopMap.get(cur.stopKey) : null;
+          if (st) syncGeoDomPreview(cur.stopKey, st.geo.label);
+        } else {
+          const fallbackVal = cur.hasNewCapture ? (cur.bestParsed || cur.lastTranscript) : (cur.prevSavedVal || "");
+          if (fallbackVal) state.apptMap.set(cur.stopKey, fallbackVal);
+          else state.apptMap.delete(cur.stopKey);
+          saveApptMap();
+          syncApptDomInPlace(cur.stopKey, fallbackVal, { flash: false });
+        }
         syncVoiceRecVisuals();
         if (cur.rec && !cur.nativeEnded) releaseNativeRecognizer(cur.rec, "abort", cur);
         return;
@@ -5673,6 +6088,7 @@
       if (!session || session.committed || session.hasNewCapture) return false;
       if (session.retryCount >= 2) return false;
       const nextReq = {
+        kind: session.kind || "appt",
         stopKey: session.stopKey,
         barEl: session.barEl,
         prevSavedVal: session.prevSavedVal,
@@ -5708,22 +6124,34 @@
     }
 
     function launchVoiceSession(req) {
-      const { stopKey, barEl, prevSavedVal, retryCount = 0 } = req;
+      const { kind = "appt", stopKey, barEl = null, prevSavedVal = "", retryCount = 0 } = req;
+      const isGeo = kind === "geo";
       const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SpeechRec) {
-        const inp = barEl ? barEl.querySelector(".appt-input") : null;
-        if (inp) {
-          inp.focus();
-          try { inp.select(); inp.setSelectionRange(0, inp.value.length); } catch (_e) {}
+        if (isGeo) {
+          state.editingGeoStopKey = stopKey;
+          renderResultPanel();
+          const gInp = document.querySelector(`[data-geo-input="${CSS.escape(stopKey)}"]`);
+          if (gInp) {
+            gInp.focus();
+            try { gInp.select(); gInp.setSelectionRange(0, gInp.value.length); } catch (_e) {}
+          }
+          showToast("此瀏覽器唔支援網頁錄音，請直接用鍵盤🎤講出正確屋苑名");
+        } else {
+          const inp = barEl ? barEl.querySelector(".appt-input") : null;
+          if (inp) {
+            inp.focus();
+            try { inp.select(); inp.setSelectionRange(0, inp.value.length); } catch (_e) {}
+          }
+          showToast("此瀏覽器唔支援網頁錄音，請直接用鍵盤🎤講時間（會自動覆蓋舊時間）");
         }
-        showToast("此瀏覽器唔支援網頁錄音，請直接用鍵盤🎤講時間（會自動覆蓋舊時間）");
         return;
       }
 
       // Guard: if a previous native recognizer is somehow still alive, wait for its teardown cleanly
       if (voiceEngine.nativeState !== "idle" && voiceEngine.nativeRec) {
-        voiceEngine.pendingStart = { stopKey, barEl, prevSavedVal, retryCount };
-        syncApptDomInPlace(stopKey, "", { flash: false, updatePill: false });
+        voiceEngine.pendingStart = { kind, stopKey, barEl, prevSavedVal, retryCount };
+        if (!isGeo) syncApptDomInPlace(stopKey, "", { flash: false, updatePill: false });
         syncVoiceRecVisuals();
         releaseNativeRecognizer(voiceEngine.nativeRec, "abort");
         if (voiceEngine.teardownTimer) clearTimeout(voiceEngine.teardownTimer);
@@ -5742,6 +6170,7 @@
         rec.maxAlternatives = 1;
 
         const session = {
+          kind,
           stopKey,
           barEl,
           rec,
@@ -5768,7 +6197,7 @@
         voiceEngine.nativeState = "starting";
 
         // Clear box immediately on start so new speech clearly overwrites old time
-        syncApptDomInPlace(stopKey, "", { flash: false, updatePill: false });
+        if (!isGeo) syncApptDomInPlace(stopKey, "", { flash: false, updatePill: false });
         syncVoiceRecVisuals();
 
         const markMicLive = () => {
@@ -5807,6 +6236,26 @@
           if (session.committed || voiceRecState !== session) return;
           const snap = extractRecognitionSnapshot(e.results);
           if (snap.fullRaw) session.lastTranscript = snap.fullRaw;
+
+          if (isGeo) {
+            const liveGeo = cleanSpokenEstateText(session.lastTranscript);
+            if (liveGeo) {
+              session.hasNewCapture = true;
+              syncGeoDomPreview(stopKey, `🎤 ${liveGeo}`);
+            }
+            if (session.silenceTimer) { clearTimeout(session.silenceTimer); session.silenceTimer = null; }
+            if (snap.allFinal && liveGeo) {
+              finalizeVoiceSession(session, { overrideText: liveGeo, stopMode: "stop", deferStopMs: 140 });
+              return;
+            }
+            session.silenceTimer = setTimeout(() => {
+              if (voiceRecState === session && !session.committed) {
+                finalizeVoiceSession(session, { stopMode: "stop", deferStopMs: 0 });
+              }
+            }, 950);
+            return;
+          }
+
           if (snap.bestParsed) {
             if (isCompleteTimeRangeStr(snap.bestParsed) || !isCompleteTimeRangeStr(session.bestParsed)) {
               session.bestParsed = snap.bestParsed;
@@ -5859,13 +6308,13 @@
           session.committed = true;
           if (voiceRecState === session) voiceRecState = null;
           syncVoiceRecVisuals();
-          syncApptDomInPlace(stopKey, prevSavedVal, { flash: false });
+          if (!isGeo) syncApptDomInPlace(stopKey, prevSavedVal, { flash: false });
           if (code === "not-allowed" || code === "service-not-allowed") {
-            showToast("請允許咪高峰／語音識別權限，或直接撳框用鍵盤🎤講時間");
+            showToast(isGeo ? "請允許咪高峰權限，或點一下「定位屋苑」手動輸入" : "請允許咪高峰／語音識別權限，或直接撳框用鍵盤🎤講時間");
           } else if (code === "no-speech") {
-            showToast("未聽到聲音，請再撳🎤講出時間");
+            showToast(isGeo ? "未聽到聲音，請再撳🔖講出屋苑名" : "未聽到聲音，請再撳🎤講出時間");
           } else {
-            showToast("語音識別中斷，請再撳🎤試多一次");
+            showToast(isGeo ? "語音識別中斷，請再撳🔖試多一次" : "語音識別中斷，請再撳🎤試多一次");
           }
         };
 
@@ -5900,17 +6349,28 @@
           if (voiceEngine.cooldownTimer) clearTimeout(voiceEngine.cooldownTimer);
           voiceEngine.cooldownTimer = setTimeout(() => {
             voiceEngine.cooldownTimer = null;
-            launchVoiceSession({ stopKey, barEl, prevSavedVal, retryCount: retryCount + 1 });
+            launchVoiceSession({ kind, stopKey, barEl, prevSavedVal, retryCount: retryCount + 1 });
           }, 240);
           return;
         }
-        syncApptDomInPlace(stopKey, prevSavedVal, { flash: false });
-        const inp = barEl ? barEl.querySelector(".appt-input") : null;
-        if (inp) {
-          inp.focus();
-          try { inp.select(); inp.setSelectionRange(0, inp.value.length); } catch (_e) {}
+        if (isGeo) {
+          state.editingGeoStopKey = stopKey;
+          renderResultPanel();
+          const gInp = document.querySelector(`[data-geo-input="${CSS.escape(stopKey)}"]`);
+          if (gInp) {
+            gInp.focus();
+            try { gInp.select(); gInp.setSelectionRange(0, gInp.value.length); } catch (_e) {}
+          }
+          showToast("無法啟動網頁錄音，請直接用鍵盤🎤講出正確屋苑名");
+        } else {
+          syncApptDomInPlace(stopKey, prevSavedVal, { flash: false });
+          const inp = barEl ? barEl.querySelector(".appt-input") : null;
+          if (inp) {
+            inp.focus();
+            try { inp.select(); inp.setSelectionRange(0, inp.value.length); } catch (_e) {}
+          }
+          showToast("無法啟動網頁錄音，請直接用鍵盤🎤講時間（會自動覆蓋舊時間）");
         }
-        showToast("無法啟動網頁錄音，請直接用鍵盤🎤講時間（會自動覆蓋舊時間）");
       }
     }
 
@@ -5923,14 +6383,14 @@
       }
 
       // Tapping the currently-queued card cancels pending start
-      if (voiceEngine.pendingStart && voiceEngine.pendingStart.stopKey === stopKey) {
+      if (voiceEngine.pendingStart && (voiceEngine.pendingStart.kind || "appt") === "appt" && voiceEngine.pendingStart.stopKey === stopKey) {
         clearPendingVoiceStart();
         syncVoiceRecVisuals();
         return;
       }
 
       // Tapping the currently-listening card stops it gracefully
-      if (voiceRecState && voiceRecState.stopKey === stopKey) {
+      if (voiceRecState && (voiceRecState.kind || "appt") === "appt" && voiceRecState.stopKey === stopKey) {
         stopActiveVoiceRec(false);
         return;
       }
@@ -5950,7 +6410,7 @@
       // Keep microphone permission stream warm during this session (helps avoid repeated browser prompts)
       primePersistentMicStream();
 
-      const req = { stopKey, barEl, prevSavedVal, retryCount: 0 };
+      const req = { kind: "appt", stopKey, barEl, prevSavedVal, retryCount: 0 };
 
       // If previous native SpeechRecognition is still tearing down, queue behind its onend (max 280ms)
       if (voiceEngine.nativeState !== "idle" && voiceEngine.nativeRec) {
@@ -5984,6 +6444,69 @@
       }
 
       // Native engine is 100% idle -> launch SYNCHRONOUSLY inside user tap gesture!
+      launchVoiceSession(req);
+    }
+
+    function toggleGeoVoiceRecord(stopKey) {
+      cancelApptBlurRender();
+      if (document.activeElement && document.activeElement.tagName === "INPUT") {
+        try { document.activeElement.blur(); } catch (_e) {}
+      }
+
+      if (voiceEngine.pendingStart && voiceEngine.pendingStart.kind === "geo" && voiceEngine.pendingStart.stopKey === stopKey) {
+        clearPendingVoiceStart();
+        syncVoiceRecVisuals();
+        return;
+      }
+
+      if (voiceRecState && voiceRecState.kind === "geo" && voiceRecState.stopKey === stopKey) {
+        stopActiveVoiceRec(false);
+        return;
+      }
+
+      if (voiceRecState) {
+        if (voiceRecState.hasNewCapture) finalizeVoiceSession(voiceRecState, { stopMode: "abort" });
+        else stopActiveVoiceRec(true);
+      } else {
+        clearPendingVoiceStart();
+      }
+
+      const stop = state.baseModel ? state.baseModel.stopMap.get(stopKey) : null;
+      const prevSavedVal = stop ? stop.geo.label : "";
+      try { if (navigator.vibrate) navigator.vibrate(10); } catch (_e) {}
+      showToast("🔖 聆聽中…請講出正確屋苑名（例：太和邨／大埔中心）");
+
+      primePersistentMicStream();
+
+      const req = { kind: "geo", stopKey, barEl: null, prevSavedVal, retryCount: 0 };
+
+      if (voiceEngine.nativeState !== "idle" && voiceEngine.nativeRec) {
+        voiceEngine.pendingStart = req;
+        syncVoiceRecVisuals();
+        releaseNativeRecognizer(voiceEngine.nativeRec, "abort");
+        if (voiceEngine.teardownTimer) clearTimeout(voiceEngine.teardownTimer);
+        voiceEngine.teardownTimer = setTimeout(() => {
+          voiceEngine.teardownTimer = null;
+          if (voiceEngine.pendingStart === req) onNativeRecEnded(voiceEngine.nativeRec);
+        }, 280);
+        return;
+      }
+
+      const sinceEnd = Date.now() - voiceEngine.lastEndTs;
+      if (voiceEngine.lastEndTs > 0 && sinceEnd < 150) {
+        voiceEngine.pendingStart = req;
+        syncVoiceRecVisuals();
+        if (voiceEngine.cooldownTimer) clearTimeout(voiceEngine.cooldownTimer);
+        voiceEngine.cooldownTimer = setTimeout(() => {
+          voiceEngine.cooldownTimer = null;
+          if (voiceEngine.pendingStart === req) {
+            voiceEngine.pendingStart = null;
+            launchVoiceSession(req);
+          }
+        }, 150 - sinceEnd);
+        return;
+      }
+
       launchVoiceSession(req);
     }
 
@@ -7564,7 +8087,7 @@
             `</div>` +
             `<div class="m-card-body lock-zone" data-open-focus="${htmlEsc(stop.key)}">` +
               `<div class="m-addr">${htmlEsc(stop.addr)}${stop.addrZh ? `<span class="addr-zh">（${htmlEsc(stop.addrZh)}）</span>` : ""} ${stairHtml}</div>` +
-              `<div class="m-map-hint">定位屋苑：${htmlEsc(stop.geo.label)}</div>` +
+              renderMapHintRowHtml(stop, isDone) +
               `<div class="m-action-row">` +
                 (stop.telUrl ? renderPhoneBtnHtml(stop, { digits: stop.phone, label: stop.phone, variant: "card", isDone, isAlt: false }) : "") +
                 altBtns +
@@ -7692,7 +8215,7 @@
       // Bind tap-to-open Single-Order Focus View (ignore interactive controls inside!)
       el.previewRoot.querySelectorAll("[data-open-focus]").forEach((zone) => {
         zone.addEventListener("click", (e) => {
-          if (e.target.closest("a, button, input, label, .drag-handle, .item-load-ctrl, .appt-bar, .call-btn-group")) return;
+          if (e.target.closest("a, button, input, label, .drag-handle, .item-load-ctrl, .appt-bar, .call-btn-group, .m-map-hint-row, .geo-voice-btn, .geo-reset-btn, .geo-inline-editor")) return;
           const key = zone.getAttribute("data-open-focus");
           if (!key || state.doneSet.has(key)) return;
           state.focusStopKey = key;
@@ -7704,6 +8227,10 @@
       // Bind one-tap phone call (grey once dialed) & voice appointment controls
       bindCallButtons(el.previewRoot);
       bindApptControls(el.previewRoot, (node) => {
+        const card = node.closest("[data-stop-card]");
+        return Boolean(card && card.classList.contains("is-done-card"));
+      });
+      bindGeoControls(el.previewRoot, (node) => {
         const card = node.closest("[data-stop-card]");
         return Boolean(card && card.classList.contains("is-done-card"));
       });
@@ -7908,6 +8435,7 @@
           `<div class="focus-card-info">` +
             `<div class="focus-addr-raw">${htmlEsc(stop.addr)} ${stairHtml}</div>` +
             (stop.addrZh ? `<div class="focus-addr-zh">（${htmlEsc(stop.addrZh)}）</div>` : "") +
+            `<div style="margin-top:7px;">${renderMapHintRowHtml(stop, isDone)}</div>` +
             `<div class="focus-actions">` +
               (stop.telUrl ? renderPhoneBtnHtml(stop, { digits: stop.phone, label: stop.phone, variant: "card", isDone, isAlt: false }) : "") +
               altBtns +
@@ -7944,6 +8472,7 @@
       bindFocusUnloadQtyInputs(el.focusBody, () => isDone);
       bindCallButtons(el.focusBody);
       bindApptControls(el.focusBody, () => isDone);
+      bindGeoControls(el.focusBody, () => isDone);
       el.focusBody.querySelectorAll("[data-open-ikea-tool]").forEach((btn) => {
         btn.addEventListener("click", (e) => {
           e.stopPropagation();
