@@ -10,7 +10,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#0f2c4c" />
   <link rel="apple-touch-icon" href="IMG_1523.jpeg" />
-  <title>MoMo Tools (v12.49 補丁)</title>
+  <title>MoMo Tools (v12.50 補丁)</title>
   <style>
     :root {
       --navy: #0f2c4c;
@@ -1378,7 +1378,7 @@
       font-family: inherit; cursor: pointer; touch-action: manipulation;
     }
     .m-pill-btn.call { background: #eff6ff; border-color: #93c5fd; color: #1d4ed8; }
-    /* ========= v12.49 Called Phone (Grey) & Voice Appointment Time Bar ========= */
+    /* ========= v12.50 Called Phone (Grey) & Voice Appointment Time Bar ========= */
     .call-btn-group {
       display: inline-flex;
       align-items: center;
@@ -1728,7 +1728,7 @@
       animation: jumpFlashPulse 0.95s ease-out;
     }
 
-    /* ========= v12.49 Focus & Stock Modal Swipe Left-to-Right Exit ========= */
+    /* ========= v12.50 Focus & Stock Modal Swipe Left-to-Right Exit ========= */
     .focus-sheet,
     .stock-sheet {
       will-change: transform;
@@ -1846,7 +1846,7 @@
     }
     .item-load-btn.lg svg { width: 16px; height: 16px; }
 
-    /* ========= v12.49 Per-Item Stock-Check Quantity Box (0/3, 0/1) ========= */
+    /* ========= v12.50 Per-Item Stock-Check Quantity Box (0/3, 0/1) ========= */
     .item-load-ctrl {
       display: inline-flex;
       align-items: center;
@@ -2013,7 +2013,7 @@
     .mini-prog.exempt { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
     .mini-prog.exempt-asa { background: #eef2ff; color: #3730a3; border: 1px solid #c7d2fe; }
 
-    /* ========= v12.49 SR (收貨) & ASA (客屋存貨) Exempt Badges ========= */
+    /* ========= v12.50 SR (收貨) & ASA (客屋存貨) Exempt Badges ========= */
     .no-load-badge {
       display: inline-flex;
       align-items: center;
@@ -2453,7 +2453,7 @@
     .stock-item-sub { margin-top: 2px; font-size: 11.5px; color: #475569; display: flex; flex-wrap: wrap; gap: 6px; }
 
 
-    /* ========= v12.49 Per-Order 🧸 IKEA Quick-Lookup Tool Button & Modal ========= */
+    /* ========= v12.50 Per-Order 🧸 IKEA Quick-Lookup Tool Button & Modal ========= */
     .ikea-tool-btn {
       font-family: inherit;
       display: inline-flex;
@@ -2668,6 +2668,251 @@
       display: block;
     }
 
+    /* ========= v12.50 Fleet Report 2-Step Picker & Auto-Fill Helper ========= */
+    .report-pick-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: #f1f5f9;
+      overflow: hidden;
+      min-height: 0;
+    }
+    .report-pick-body {
+      flex: 1;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 12px calc(12px + var(--safe-right)) 18px calc(12px + var(--safe-left));
+    }
+    .report-meta-card {
+      background: #ffffff;
+      border-radius: 12px;
+      border: 1.5px solid #cbd5e1;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+    .report-meta-stop {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .report-meta-grid {
+      display: grid;
+      grid-template-columns: 112px 1fr;
+      gap: 8px;
+      align-items: end;
+    }
+    .report-field-lbl {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #475569;
+      margin-bottom: 3px;
+    }
+    .report-meta-grid input.report-meta-inp {
+      width: 100%;
+      min-height: 38px;
+      height: 38px;
+      padding: 4px 9px;
+      border-radius: 8px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 16px;
+      font-weight: 800;
+      color: #0f172a;
+      font-variant-numeric: tabular-nums;
+    }
+    .report-meta-grid input.report-meta-inp:focus {
+      background: #ffffff;
+      border-color: var(--blue);
+    }
+    .report-pick-note {
+      margin-top: 7px;
+      font-size: 11.5px;
+      color: #64748b;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+    .report-pick-item {
+      padding: 11px 12px;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      background: #ffffff;
+      transition: background 0.12s;
+    }
+    .report-pick-item:first-child { border-top: none; }
+    .report-pick-item.is-picked { background: #fef2f2; }
+    .report-pick-chk {
+      appearance: none;
+      -webkit-appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 2px solid #dc2626;
+      background: #ffffff;
+      color: #ffffff;
+      padding: 0;
+      margin: 0;
+      cursor: pointer;
+      touch-action: manipulation;
+      flex-shrink: 0;
+    }
+    .report-pick-chk.checked {
+      background: #dc2626;
+      border-color: #b91c1c;
+    }
+    .report-pick-chk svg { width: 16px; height: 16px; display: block; }
+    .report-pick-item.is-picked .focus-item-name { color: #991b1b; }
+    .report-pick-ctrl .load-qty-wrap {
+      border-color: #fca5a5;
+      color: #991b1b;
+    }
+    .report-pick-ctrl .load-qty-wrap.is-partial {
+      border-color: #f59e0b;
+      background: #fffbeb;
+      color: #b45309;
+    }
+    .report-pick-ctrl .load-qty-wrap.is-full {
+      border-color: #dc2626;
+      background: #fee2e2;
+      color: #991b1b;
+    }
+    .report-pick-foot {
+      background: #ffffff;
+      border-top: 1px solid #cbd5e1;
+      padding: 9px calc(12px + var(--safe-right)) calc(9px + var(--safe-bottom)) calc(12px + var(--safe-left));
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .report-pick-summary {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .report-pick-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: auto;
+    }
+    .report-form-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: #ffffff;
+      overflow: hidden;
+      min-height: 0;
+    }
+    .report-helper-bar {
+      background: #eff6ff;
+      border-bottom: 1.5px solid #bfdbfe;
+      padding: 7px calc(10px + var(--safe-right)) 7px calc(10px + var(--safe-left));
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .report-helper-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #1e3a8a;
+    }
+    .report-helper-chips {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      gap: 6px;
+      padding-bottom: 2px;
+    }
+    .report-copy-chip {
+      font-family: inherit;
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 32px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      border: 1.5px solid #93c5fd;
+      background: #ffffff;
+      color: #1e40af;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      touch-action: manipulation;
+      white-space: nowrap;
+    }
+    .report-copy-chip.is-copied {
+      background: #16a34a;
+      border-color: #15803d;
+      color: #ffffff;
+    }
+    .report-copy-chip.primary {
+      background: #dc2626;
+      border-color: #b91c1c;
+      color: #ffffff;
+    }
+    .report-cfg-panel {
+      background: #fffbeb;
+      border-bottom: 1.5px solid #fcd34d;
+      padding: 9px calc(12px + var(--safe-right)) 10px calc(12px + var(--safe-left));
+      font-size: 12px;
+      color: #78350f;
+      flex-shrink: 0;
+    }
+    .report-cfg-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .report-cfg-panel input {
+      width: 100%;
+      min-height: 34px;
+      height: 34px;
+      padding: 4px 7px;
+      font-size: 13px;
+      border-radius: 7px;
+      border: 1px solid #f59e0b;
+      background: #ffffff;
+    }
+    .report-cfg-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      margin-top: 6px;
+    }
+    .ikea-head-btn.cfg {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+      padding: 5px 9px;
+      min-width: 36px;
+    }
+
     .hidden { display: none !important; }
     .footer-hint { text-align: center; font-size: 12px; color: #64748b; margin: 12px 0 6px; }
   </style>
@@ -2683,7 +2928,7 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <h1>MoMo Tools (v12.49 補丁)</h1>
+        <h1>MoMo Tools (v12.50 補丁)</h1>
         <p>@排單路線優化 → 電話已打變灰防重覆 → 錄音轉約客時間（12:00-12:30）→ SR/ASA 免點貨 → 上貨／落貨 → 拖動排序</p>
       </div>
       <div class="badges-row">
@@ -2903,16 +3148,56 @@
     </div>
   </div>
 
-  <!-- Fleet Report Modal (🚨, same size & exit logic as 🧸) -->
+  <!-- Fleet Report Modal (🚨, Step 1: Item & Qty Picker -> Step 2: Microsoft Form + Auto-Fill Helper) -->
   <div id="reportToolOverlay" class="modal-overlay report-tool-overlay hidden" role="dialog" aria-modal="true" aria-label="車隊匯報">
     <div class="modal-sheet report-tool-sheet">
       <div class="sheet-swipe-edge" data-swipe-edge="report" title="向右滑動退出" aria-label="向右滑動退出"></div>
       <div class="ikea-tool-head">
         <button id="reportToolBackBtn" type="button" class="ikea-head-btn back">← 返回</button>
-        <div class="ikea-tool-title">🚨 車隊匯報</div>
+        <div id="reportToolTitle" class="ikea-tool-title">🚨 車隊匯報・揀選貨品</div>
+        <button id="reportToolCfgBtn" type="button" class="ikea-head-btn cfg" title="設定 Microsoft Forms 自動填入欄位 ID" aria-label="設定自動填入">⚙️</button>
         <button id="reportToolCloseBtn" type="button" class="ikea-head-btn close">✕ 關閉</button>
       </div>
-      <iframe id="reportToolFrame" class="ikea-tool-frame" title="車隊匯報表單"></iframe>
+
+      <!-- Optional Microsoft Forms Pre-fill Field ID Config -->
+      <div id="reportCfgPanel" class="report-cfg-panel hidden">
+        <div style="font-weight:800;margin-bottom:4px;">⚙️ Microsoft Forms 自動填入設定（設定一次即永久生效）</div>
+        <div style="font-size:11.5px;line-height:1.4;">貼上 Microsoft Forms「取得預先填入的連結」即可自動辨識欄位 ID，或手動輸入 3 個 <code>r...</code> 欄位代碼：</div>
+        <div class="report-cfg-row">
+          <input id="reportPrefillUrlInp" type="text" placeholder="貼上含 &r...= 嘅 Microsoft Forms 預先填入連結" />
+          <button id="reportParseUrlBtn" type="button" class="btn btn-outline btn-sm">自動解析</button>
+        </div>
+        <div class="report-cfg-grid">
+          <input id="reportCfgTruckId" type="text" placeholder="車號欄位ID (r...)" />
+          <input id="reportCfgOrderId" type="text" placeholder="單號欄位ID (r...)" />
+          <input id="reportCfgItemsId" type="text" placeholder="貨品件數ID (r...)" />
+        </div>
+        <div class="report-cfg-row" style="justify-content:flex-end;">
+          <button id="reportCfgClearBtn" type="button" class="btn btn-outline btn-sm">清除</button>
+          <button id="reportCfgSaveBtn" type="button" class="btn btn-primary btn-sm">儲存設定</button>
+        </div>
+      </div>
+
+      <!-- Step 1: Pick items & quantities (Focus-style) -->
+      <div id="reportPickView" class="report-pick-wrap">
+        <div id="reportPickBody" class="report-pick-body"></div>
+        <div class="report-pick-foot">
+          <div class="report-pick-summary">
+            <span id="reportPickSummary">已揀 0 款（共 0 件）</span>
+          </div>
+          <div class="report-pick-actions">
+            <button id="reportPickAllBtn" type="button" class="btn btn-outline btn-sm">全選</button>
+            <button id="reportClearAllBtn" type="button" class="btn btn-outline btn-sm">清空</button>
+            <button id="reportEnterFormBtn" type="button" class="btn btn-red btn-sm">進入匯報連結 →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2: Microsoft Form + Auto-Fill / 1-Tap Copy Bar -->
+      <div id="reportFormView" class="report-form-wrap hidden">
+        <div id="reportHelperBar" class="report-helper-bar"></div>
+        <iframe id="reportToolFrame" class="ikea-tool-frame" title="車隊匯報表單"></iframe>
+      </div>
     </div>
   </div>
 
@@ -5659,6 +5944,13 @@
       ikeaToolLoaded: false,
       reportToolOpen: false,
       reportToolLoaded: false,
+      reportStopKey: "",
+      reportStep: "pick",
+      reportQtyMap: new Map(),
+      reportTruckVal: "727",
+      reportOrderVal: "",
+      reportOrderEdited: false,
+      reportCfgOpen: false,
     };
 
     const el = {
@@ -5741,7 +6033,25 @@
       ikeaToolFrame: document.getElementById("ikeaToolFrame"),
       reportToolOverlay: document.getElementById("reportToolOverlay"),
       reportToolBackBtn: document.getElementById("reportToolBackBtn"),
+      reportToolTitle: document.getElementById("reportToolTitle"),
+      reportToolCfgBtn: document.getElementById("reportToolCfgBtn"),
       reportToolCloseBtn: document.getElementById("reportToolCloseBtn"),
+      reportCfgPanel: document.getElementById("reportCfgPanel"),
+      reportPrefillUrlInp: document.getElementById("reportPrefillUrlInp"),
+      reportParseUrlBtn: document.getElementById("reportParseUrlBtn"),
+      reportCfgTruckId: document.getElementById("reportCfgTruckId"),
+      reportCfgOrderId: document.getElementById("reportCfgOrderId"),
+      reportCfgItemsId: document.getElementById("reportCfgItemsId"),
+      reportCfgClearBtn: document.getElementById("reportCfgClearBtn"),
+      reportCfgSaveBtn: document.getElementById("reportCfgSaveBtn"),
+      reportPickView: document.getElementById("reportPickView"),
+      reportPickBody: document.getElementById("reportPickBody"),
+      reportPickSummary: document.getElementById("reportPickSummary"),
+      reportPickAllBtn: document.getElementById("reportPickAllBtn"),
+      reportClearAllBtn: document.getElementById("reportClearAllBtn"),
+      reportEnterFormBtn: document.getElementById("reportEnterFormBtn"),
+      reportFormView: document.getElementById("reportFormView"),
+      reportHelperBar: document.getElementById("reportHelperBar"),
       reportToolFrame: document.getElementById("reportToolFrame"),
       scrollGlowTop: document.getElementById("scrollGlowTop"),
       scrollGlowBottom: document.getElementById("scrollGlowBottom"),
@@ -5884,7 +6194,7 @@
     function saveApptMap() { if (state.baseModel) safeStorageSet(apptKey(state.baseModel), JSON.stringify(Object.fromEntries(state.apptMap))); }
     function saveCustomGeoMap() { if (state.baseModel) safeStorageSet(geoKey(state.baseModel), JSON.stringify(Object.fromEntries(state.customGeoMap))); }
 
-    // ===================== v12.49 Custom Estate (定位屋苑) Voice & Manual Editor =====================
+    // ===================== v12.50 Custom Estate (定位屋苑) Voice & Manual Editor =====================
     let geoFlashKey = "";
     let geoFlashClearTimer = null;
 
@@ -6105,7 +6415,7 @@
       });
     }
 
-    // ===================== v12.49 Call Tracking (Grey When Dialed) =====================
+    // ===================== v12.50 Call Tracking (Grey When Dialed) =====================
     function makeCallKey(stopKey, rawDigits) {
       const d = String(rawDigits || "").replace(/\D/g, "");
       return `${stopKey}__${d || "main"}`;
@@ -6177,7 +6487,7 @@
       });
     }
 
-    // ===================== v12.49 Spoken Cantonese/Chinese Time Parser & Real-Time Overwrite Voice Recorder =====================
+    // ===================== v12.50 Spoken Cantonese/Chinese Time Parser & Real-Time Overwrite Voice Recorder =====================
     function zhNumToInt(str) {
       const s = String(str || "").trim();
       if (!s) return NaN;
@@ -6397,7 +6707,7 @@
     let apptFlashKey = "";
     let apptFlashClearTimer = null;
 
-    // ===================== v12.49 Bulletproof Native SpeechRecognition Lifecycle Engine =====================
+    // ===================== v12.50 Bulletproof Native SpeechRecognition Lifecycle Engine =====================
     // Fixes iOS Safari "only 1st recording recognizes" bug:
     // - Never calls stop/abort re-entrantly inside onresult
     // - Tracks native WebKit SpeechRecognition state until onend ACTUALLY fires (strong refs prevent premature GC)
@@ -7745,15 +8055,380 @@
       document.body.classList.toggle("modal-open", open);
     }
 
-    function openReportToolModal() {
-      stopActiveVoiceRec(true);
-      if (!state.reportToolLoaded) {
-        el.reportToolFrame.src = FLEET_REPORT_URL;
-        state.reportToolLoaded = true;
+    const STORAGE_REPORT_PREFILL_CFG = "dispatch_v12_report_prefill_cfg";
+
+    function loadReportPrefillCfg() {
+      try {
+        const obj = JSON.parse(safeStorageGet(STORAGE_REPORT_PREFILL_CFG) || "{}");
+        return {
+          truckKey: String(obj.truckKey || "").trim(),
+          orderKey: String(obj.orderKey || "").trim(),
+          itemsKey: String(obj.itemsKey || "").trim(),
+        };
+      } catch (_e) {
+        return { truckKey: "", orderKey: "", itemsKey: "" };
       }
+    }
+
+    function saveReportPrefillCfg(cfg) {
+      safeStorageSet(STORAGE_REPORT_PREFILL_CFG, JSON.stringify({
+        truckKey: normalizeMsFormParamKey(cfg.truckKey),
+        orderKey: normalizeMsFormParamKey(cfg.orderKey),
+        itemsKey: normalizeMsFormParamKey(cfg.itemsKey),
+      }));
+    }
+
+    function normalizeMsFormParamKey(raw) {
+      let s = String(raw || "").trim().replace(/^[?&]/, "").split("=")[0].trim();
+      if (!s) return "";
+      if (/^[a-f0-9]{16,}$/i.test(s)) s = "r" + s;
+      return s;
+    }
+
+    function hasAnyReportPrefillKey(cfg) {
+      const c = cfg || loadReportPrefillCfg();
+      return Boolean(c.truckKey || c.orderKey || c.itemsKey);
+    }
+
+    function parsePrefillUrlToCfg(urlStr) {
+      const s = String(urlStr || "").trim();
+      if (!s) return null;
+      let params;
+      try {
+        const u = new URL(s);
+        params = Array.from(u.searchParams.entries());
+      } catch (_e) {
+        const qPart = s.includes("?") ? s.slice(s.indexOf("?") + 1) : s;
+        params = Array.from(new URLSearchParams(qPart).entries());
+      }
+      const rParams = params.filter(([k]) => /^r[a-f0-9]{10,}$/i.test(k));
+      if (!rParams.length) return null;
+      const out = { truckKey: "", orderKey: "", itemsKey: "" };
+      const unused = [];
+      for (const [k, v] of rParams) {
+        const val = String(v || "").trim();
+        if (!out.truckKey && (/727|車號|truck/i.test(val))) { out.truckKey = k; continue; }
+        if (!out.orderKey && (/^(?:WS|SR|SO|DO|IK)\d|單號|order/i.test(val))) { out.orderKey = k; continue; }
+        if (!out.itemsKey && (/貨品|件數|item|x\d/i.test(val) || val.includes("
+"))) { out.itemsKey = k; continue; }
+        unused.push(k);
+      }
+      if (!out.truckKey && unused.length) out.truckKey = unused.shift();
+      if (!out.orderKey && unused.length) out.orderKey = unused.shift();
+      if (!out.itemsKey && unused.length) out.itemsKey = unused.shift();
+      return out;
+    }
+
+    function getReportStop() {
+      if (!state.baseModel || !state.reportStopKey) return null;
+      return state.baseModel.stopMap.get(state.reportStopKey) || null;
+    }
+
+    function getReportSelectedRows(stop) {
+      if (!stop) return [];
+      const rows = [];
+      for (const ord of (stop.orders || [])) {
+        for (const it of (ord.items || [])) {
+          const qty = Math.max(0, Math.floor(Number(state.reportQtyMap.get(it.itemKey)) || 0));
+          if (qty > 0) {
+            rows.push({ ord, it, qty, target: getItemTargetQty(it) });
+          }
+        }
+      }
+      return rows;
+    }
+
+    function computeReportOrderNo(stop) {
+      if (state.reportOrderEdited) return String(state.reportOrderVal || "").trim();
+      if (!stop) return "";
+      const picked = getReportSelectedRows(stop);
+      if (picked.length) {
+        return Array.from(new Set(picked.map((r) => r.ord.orderNo).filter(Boolean))).join(" / ");
+      }
+      return Array.from(new Set((stop.orders || []).map((o) => o.orderNo).filter(Boolean))).join(" / ");
+    }
+
+    function formatReportItemsText(stop) {
+      const picked = getReportSelectedRows(stop);
+      if (!picked.length) return "";
+      return picked.map(({ it, qty }) => {
+        const prefix = it.itemNo ? `${it.itemNo} ` : "";
+        return `${prefix}${it.itemDesc} x${qty}`;
+      }).join("
+");
+    }
+
+    function buildFleetReportUrl(truckNo, orderNo, itemsText) {
+      const cfg = loadReportPrefillCfg();
+      const extra = [];
+      if (cfg.truckKey && truckNo) extra.push(`${encodeURIComponent(cfg.truckKey)}=${encodeURIComponent(truckNo)}`);
+      if (cfg.orderKey && orderNo) extra.push(`${encodeURIComponent(cfg.orderKey)}=${encodeURIComponent(orderNo)}`);
+      if (cfg.itemsKey && itemsText) extra.push(`${encodeURIComponent(cfg.itemsKey)}=${encodeURIComponent(itemsText)}`);
+      if (!extra.length) return FLEET_REPORT_URL;
+      const sep = FLEET_REPORT_URL.includes("?") ? "&" : "?";
+      return `${FLEET_REPORT_URL}${sep}${extra.join("&")}`;
+    }
+
+    function syncReportCfgInputs() {
+      const cfg = loadReportPrefillCfg();
+      if (el.reportCfgTruckId) el.reportCfgTruckId.value = cfg.truckKey;
+      if (el.reportCfgOrderId) el.reportCfgOrderId.value = cfg.orderKey;
+      if (el.reportCfgItemsId) el.reportCfgItemsId.value = cfg.itemsKey;
+      if (el.reportCfgPanel) el.reportCfgPanel.classList.toggle("hidden", !state.reportCfgOpen);
+    }
+
+    function updateReportPickSummaryOnly() {
+      const stop = getReportStop();
+      const picked = getReportSelectedRows(stop);
+      const totalPcs = picked.reduce((a, r) => a + r.qty, 0);
+      if (el.reportPickSummary) {
+        el.reportPickSummary.textContent = `已揀 ${picked.length} 款（共 ${totalPcs} 件）`;
+      }
+      if (!state.reportOrderEdited && el.reportPickBody) {
+        const ordInp = el.reportPickBody.querySelector("#reportOrderInp");
+        const autoOrd = computeReportOrderNo(stop);
+        state.reportOrderVal = autoOrd;
+        if (ordInp && document.activeElement !== ordInp) ordInp.value = autoOrd;
+      }
+    }
+
+    function renderReportPickView() {
+      const stop = getReportStop();
+      state.reportStep = "pick";
+      el.reportPickView.classList.remove("hidden");
+      el.reportFormView.classList.add("hidden");
+      el.reportToolBackBtn.textContent = "← 返回";
+      el.reportToolTitle.textContent = stop ? `🚨 車隊匯報・#${stop.seqNo} 揀選貨品` : "🚨 車隊匯報";
+      syncReportCfgInputs();
+
+      if (!stop) {
+        el.reportPickBody.innerHTML = `<div class="report-meta-card" style="text-align:center;color:#64748b;font-weight:700;">搵唔到該單資料，請直接點「進入匯報連結」。</div>`;
+        updateReportPickSummaryOnly();
+        return;
+      }
+
+      const orderVal = computeReportOrderNo(stop);
+      state.reportOrderVal = orderVal;
+      const truckVal = state.reportTruckVal || "727";
+
+      let htmlParts =
+        `<div class="report-meta-card">` +
+          `<div class="report-meta-stop">` +
+            `<span>#${stop.seqNo}｜${htmlEsc(stop.geo.label)}</span>` +
+            `<span class="slot-pill-sm" style="background:#${stop.palette.bandBg};margin:0;">${htmlEsc(stop.slotZh)} ${htmlEsc(stop.slot)}</span>` +
+          `</div>` +
+          `<div class="report-meta-grid">` +
+            `<div>` +
+              `<label class="report-field-lbl" for="reportTruckInp">車號（自動填入）</label>` +
+              `<input id="reportTruckInp" type="text" class="report-meta-inp" value="${htmlEsc(truckVal)}" autocomplete="off" />` +
+            `</div>` +
+            `<div>` +
+              `<label class="report-field-lbl" for="reportOrderInp">單號（自動跟該單）</label>` +
+              `<input id="reportOrderInp" type="text" class="report-meta-inp" value="${htmlEsc(orderVal)}" autocomplete="off" />` +
+            `</div>` +
+          `</div>` +
+          `<div class="report-pick-note">揀選需要匯報嘅貨品同件數（用 ➖ / ➕ 或直接輸入數字），撳「進入匯報連結」後再喺表單揀「原因」同填「備註」。</div>` +
+        `</div>`;
+
+      htmlParts += (stop.orders || []).map((ord, oi) => {
+        const isAlt = oi % 2 === 1;
+        const rowsHtml = (ord.items || []).map((it) => {
+          const target = getItemTargetQty(it);
+          const cur = Math.min(target, Math.max(0, Math.floor(Number(state.reportQtyMap.get(it.itemKey)) || 0)));
+          const isPicked = cur > 0;
+          const isFull = cur >= target;
+          const isPartial = cur > 0 && cur < target;
+          return `<div class="report-pick-item${isPicked ? " is-picked" : ""}" data-rp-row="${htmlEsc(it.itemKey)}">` +
+            `<button type="button" role="checkbox" aria-checked="${isPicked ? "true" : "false"}" class="report-pick-chk${isPicked ? " checked" : ""}" data-rp-toggle="${htmlEsc(it.itemKey)}" aria-label="揀選貨品">${isPicked ? SVG_CHECK_SM : ""}</button>` +
+            `<div class="focus-item-main" data-rp-toggle="${htmlEsc(it.itemKey)}" style="cursor:pointer;">` +
+              `<div class="focus-item-name">${htmlEsc(it.itemDesc)}</div>` +
+              `<div class="focus-item-sub">` +
+                `<span class="m-item-no">${htmlEsc(it.itemNo)}</span>` +
+                (it.svcInd ? `<span class="m-svc-chip">${htmlEsc(it.svcInd)}</span>` : "") +
+                `<span class="m-qty-chip">送${it.delQty} / 裝${it.asmQty}</span>` +
+              `</div>` +
+            `</div>` +
+            `<div class="item-load-ctrl lg report-pick-ctrl">` +
+              `<button type="button" class="qty-step-btn minus" data-rp-step="${htmlEsc(it.itemKey)}" data-step-dir="-1" aria-label="減少件數"${cur <= 0 ? " disabled" : ""}>➖</button>` +
+              `<label class="load-qty-wrap${isFull ? " is-full" : (isPartial ? " is-partial" : "")}" title="輸入匯報件數（最多 ${target} 件）">` +
+                `<input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" class="load-qty-input" data-rp-qty="${htmlEsc(it.itemKey)}" value="${cur}" aria-label="匯報件數（共 ${target} 件）" />` +
+                `<span class="load-qty-denom">/${target}</span>` +
+              `</label>` +
+              `<button type="button" class="qty-step-btn plus" data-rp-step="${htmlEsc(it.itemKey)}" data-step-dir="1" aria-label="增加件數"${cur >= target ? " disabled" : ""}>➕</button>` +
+            `</div>` +
+          `</div>`;
+        }).join("");
+
+        return `<div class="focus-order-box${isAlt ? " alt" : ""}">` +
+          `<div class="focus-order-hdr">` +
+            `<span>${htmlEsc(ord.orderNo)}</span>` +
+            `<span>共 ${ord.items.length} 行貨品</span>` +
+          `</div>` +
+          `<div>${rowsHtml}</div>` +
+        `</div>`;
+      }).join("");
+
+      el.reportPickBody.innerHTML = htmlParts;
+      updateReportPickSummaryOnly();
+
+      const truckInp = el.reportPickBody.querySelector("#reportTruckInp");
+      if (truckInp) {
+        truckInp.addEventListener("input", () => { state.reportTruckVal = truckInp.value.trim(); });
+      }
+      const ordInp = el.reportPickBody.querySelector("#reportOrderInp");
+      if (ordInp) {
+        ordInp.addEventListener("input", () => {
+          state.reportOrderEdited = true;
+          state.reportOrderVal = ordInp.value.trim();
+        });
+      }
+
+      const setRpQty = (ik, nextQty, rerender = true) => {
+        const it = state.baseModel ? state.baseModel.itemMap.get(ik) : null;
+        if (!it) return;
+        const target = getItemTargetQty(it);
+        const clean = Math.min(target, Math.max(0, Math.floor(Number(nextQty) || 0)));
+        if (clean > 0) state.reportQtyMap.set(ik, clean);
+        else state.reportQtyMap.delete(ik);
+        if (rerender) renderReportPickView();
+        else updateReportPickSummaryOnly();
+      };
+
+      el.reportPickBody.querySelectorAll("[data-rp-toggle]").forEach((node) => {
+        node.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const ik = node.getAttribute("data-rp-toggle");
+          const it = state.baseModel ? state.baseModel.itemMap.get(ik) : null;
+          if (!it) return;
+          const cur = Math.floor(Number(state.reportQtyMap.get(ik)) || 0);
+          setRpQty(ik, cur > 0 ? 0 : getItemTargetQty(it), true);
+        });
+      });
+
+      el.reportPickBody.querySelectorAll("[data-rp-step]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const ik = btn.getAttribute("data-rp-step");
+          const dir = parseInt(btn.getAttribute("data-step-dir") || "0", 10);
+          const cur = Math.floor(Number(state.reportQtyMap.get(ik)) || 0);
+          setRpQty(ik, cur + dir, true);
+        });
+      });
+
+      el.reportPickBody.querySelectorAll("[data-rp-qty]").forEach((inp) => {
+        inp.addEventListener("click", (e) => e.stopPropagation());
+        inp.addEventListener("focus", () => {
+          setTimeout(() => { try { inp.select(); inp.setSelectionRange(0, inp.value.length); } catch (_e) {} }, 0);
+        });
+        inp.addEventListener("input", () => {
+          const ik = inp.getAttribute("data-rp-qty");
+          const it = state.baseModel ? state.baseModel.itemMap.get(ik) : null;
+          if (!it) return;
+          const target = getItemTargetQty(it);
+          const raw = inp.value.replace(/\D/g, "");
+          const n = raw === "" ? 0 : Math.min(target, Math.max(0, parseInt(raw, 10) || 0));
+          if (raw !== "" && inp.value !== String(n)) inp.value = String(n);
+          setRpQty(ik, n, false);
+          const row = inp.closest(".report-pick-item");
+          const wrap = inp.closest(".load-qty-wrap");
+          const chk = row ? row.querySelector(".report-pick-chk") : null;
+          const minusBtn = row ? row.querySelector(".qty-step-btn.minus") : null;
+          const plusBtn = row ? row.querySelector(".qty-step-btn.plus") : null;
+          if (row) row.classList.toggle("is-picked", n > 0);
+          if (wrap) {
+            wrap.classList.toggle("is-full", n >= target);
+            wrap.classList.toggle("is-partial", n > 0 && n < target);
+          }
+          if (chk) {
+            chk.classList.toggle("checked", n > 0);
+            chk.setAttribute("aria-checked", n > 0 ? "true" : "false");
+            chk.innerHTML = n > 0 ? SVG_CHECK_SM : "";
+          }
+          if (minusBtn) minusBtn.disabled = n <= 0;
+          if (plusBtn) plusBtn.disabled = n >= target;
+        });
+        inp.addEventListener("blur", () => {
+          const ik = inp.getAttribute("data-rp-qty");
+          inp.value = String(Math.floor(Number(state.reportQtyMap.get(ik)) || 0));
+        });
+      });
+    }
+
+    function enterReportFormView() {
+      const stop = getReportStop();
+      const truckNo = String(state.reportTruckVal || "727").trim() || "727";
+      const orderNo = computeReportOrderNo(stop);
+      const picked = getReportSelectedRows(stop);
+      const totalPcs = picked.reduce((a, r) => a + r.qty, 0);
+      const itemsText = formatReportItemsText(stop);
+      const fullSummary = [
+        `車號：${truckNo}`,
+        orderNo ? `單號：${orderNo}` : "",
+        itemsText ? `貨品及件數：
+${itemsText}` : "",
+      ].filter(Boolean).join("
+");
+
+      state.reportStep = "form";
+      el.reportPickView.classList.add("hidden");
+      el.reportFormView.classList.remove("hidden");
+      el.reportToolBackBtn.textContent = "← 重選貨品";
+      el.reportToolTitle.textContent = "🚨 車隊匯報表單";
+
+      const cfg = loadReportPrefillCfg();
+      const hasPrefill = hasAnyReportPrefillKey(cfg);
+      const targetUrl = buildFleetReportUrl(truckNo, orderNo, itemsText);
+      el.reportToolFrame.src = targetUrl;
+      state.reportToolLoaded = true;
+
+      const statusHtml = hasPrefill
+        ? `<span style="color:#15803d;">✅ 已按設定自動帶入表單（原因及備註請於下方填寫）</span>`
+        : `<span>📋 點掣即複製貼入表單（按右上 ⚙️ 可設定全自動填入）</span>`;
+
+      el.reportHelperBar.innerHTML =
+        `<div class="report-helper-top">` +
+          statusHtml +
+          `<a class="btn btn-outline btn-sm" style="min-height:28px;padding:2px 8px;font-size:11.5px;" href="${htmlEsc(targetUrl)}" target="_blank" rel="noopener noreferrer">↗ 外開表單</a>` +
+        `</div>` +
+        `<div class="report-helper-chips">` +
+          `<button type="button" class="report-copy-chip" data-rcopy="truck">📋 車號：${htmlEsc(truckNo)}</button>` +
+          (orderNo ? `<button type="button" class="report-copy-chip" data-rcopy="order">📋 單號：${htmlEsc(orderNo)}</button>` : "") +
+          (itemsText ? `<button type="button" class="report-copy-chip primary" data-rcopy="items">📋 貨品及件數（${picked.length}款・${totalPcs}件）</button>` : "") +
+          `<button type="button" class="report-copy-chip" data-rcopy="all">📋 複製全部</button>` +
+        `</div>`;
+
+      const copyMap = { truck: truckNo, order: orderNo, items: itemsText, all: fullSummary };
+      el.reportHelperBar.querySelectorAll("[data-rcopy]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const kind = btn.getAttribute("data-rcopy");
+          const txt = copyMap[kind] || "";
+          if (!txt) return;
+          await copyText(txt, kind === "truck" ? `已複製車號：${truckNo}` : (kind === "order" ? `已複製單號：${orderNo}` : "已複製，直接貼上表單即可"));
+          btn.classList.add("is-copied");
+          setTimeout(() => btn.classList.remove("is-copied"), 1200);
+        });
+      });
+
+      if (itemsText && !hasPrefill) {
+        copyText(itemsText, `已複製已揀貨品（${picked.length}款・${totalPcs}件），進入表單直接貼上`);
+      } else if (hasPrefill) {
+        showToast("已自動帶入車號、單號及貨品，請於表單揀原因及填備註");
+      }
+    }
+
+    function openReportToolModal(stopKey) {
+      stopActiveVoiceRec(true);
+      const resolvedKey = (stopKey && stopKey !== "1") ? stopKey : (state.focusStopKey || "");
+      state.reportStopKey = resolvedKey;
+      state.reportQtyMap = new Map();
+      state.reportTruckVal = "727";
+      state.reportOrderEdited = false;
+      state.reportOrderVal = "";
+      state.reportCfgOpen = false;
       state.reportToolOpen = true;
       el.reportToolOverlay.classList.remove("hidden");
       syncModalBodyLock();
+      renderReportPickView();
     }
 
     let reportSwipeCloseTimer = null;
@@ -7770,6 +8445,7 @@
     function closeReportToolModal() {
       resetReportSheetMotion();
       state.reportToolOpen = false;
+      state.reportCfgOpen = false;
       el.reportToolOverlay.classList.add("hidden");
       syncModalBodyLock();
       if (state.baseModel) renderResultPanel();
@@ -8697,7 +9373,7 @@
             `<div class="sc-ctrl-col">` +
               `<div class="sc-ctrl-row">` +
                 `<div class="drag-handle${isDone ? " is-locked" : ""}" data-locked="${isDone ? "1" : "0"}" aria-label="拖動排序">${SVG_DRAG}</div>` +
-                `<button type="button" class="report-tool-btn compact-tbl" data-open-report-tool="1" title="車隊匯報" aria-label="車隊匯報"${disAttr}>🚨</button>` +
+                `<button type="button" class="report-tool-btn compact-tbl" data-open-report-tool="${htmlEsc(stop.key)}" title="車隊匯報" aria-label="車隊匯報"${disAttr}>🚨</button>` +
                 renderDoneBtnHtml(stop.key, isDone, stop.seqNo, true) +
               `</div>` +
               `<div class="lock-zone" style="display:flex;flex-direction:column;align-items:center;">` +
@@ -8831,7 +9507,7 @@
                   })() +
                 `</div>` +
               `</div>` +
-              `<button type="button" class="report-tool-btn" data-open-report-tool="1" title="車隊匯報" aria-label="車隊匯報"${disAttr}>🚨</button>` +
+              `<button type="button" class="report-tool-btn" data-open-report-tool="${htmlEsc(stop.key)}" title="車隊匯報" aria-label="車隊匯報"${disAttr}>🚨</button>` +
               renderDoneBtnHtml(stop.key, isDone, stop.seqNo, false) +
             `</div>` +
             `<div class="m-card-body lock-zone" data-open-focus="${htmlEsc(stop.key)}">` +
@@ -8869,7 +9545,7 @@
           e.stopPropagation();
           const card = btn.closest("[data-stop-card]");
           if (card && card.classList.contains("is-done-card")) return;
-          openReportToolModal();
+          openReportToolModal(btn.getAttribute("data-open-report-tool") || (card ? card.getAttribute("data-stop-key") : ""));
         });
       });
 
@@ -9991,11 +10667,66 @@
         if (rBtn.getAttribute("aria-disabled") === "true") return;
         e.stopPropagation();
         e.preventDefault();
-        openReportToolModal();
+        let sKey = "";
+        if (rBtn.id === "focusReportBtn") sKey = state.focusStopKey || "";
+        else {
+          const attr = rBtn.getAttribute("data-open-report-tool") || "";
+          const card = rBtn.closest("[data-stop-card]");
+          sKey = (attr && attr !== "1") ? attr : (card ? card.getAttribute("data-stop-key") : "");
+        }
+        openReportToolModal(sKey);
       }
     }, true);
-    el.reportToolBackBtn.addEventListener("click", closeReportToolModal);
+    el.reportToolBackBtn.addEventListener("click", () => {
+      if (state.reportStep === "form") renderReportPickView();
+      else closeReportToolModal();
+    });
     el.reportToolCloseBtn.addEventListener("click", closeReportToolModal);
+    el.reportToolCfgBtn.addEventListener("click", () => {
+      state.reportCfgOpen = !state.reportCfgOpen;
+      syncReportCfgInputs();
+    });
+    el.reportParseUrlBtn.addEventListener("click", () => {
+      const parsed = parsePrefillUrlToCfg(el.reportPrefillUrlInp.value);
+      if (!parsed) { showToast("搵唔到 &r...= 欄位參數，請貼上 Microsoft Forms 預先填入連結"); return; }
+      el.reportCfgTruckId.value = parsed.truckKey;
+      el.reportCfgOrderId.value = parsed.orderKey;
+      el.reportCfgItemsId.value = parsed.itemsKey;
+      showToast("已解析欄位 ID，請核對後撳「儲存設定」");
+    });
+    el.reportCfgSaveBtn.addEventListener("click", () => {
+      saveReportPrefillCfg({
+        truckKey: el.reportCfgTruckId.value,
+        orderKey: el.reportCfgOrderId.value,
+        itemsKey: el.reportCfgItemsId.value,
+      });
+      state.reportCfgOpen = false;
+      syncReportCfgInputs();
+      showToast("已儲存 Microsoft Forms 自動填入設定");
+      if (state.reportStep === "form") enterReportFormView();
+    });
+    el.reportCfgClearBtn.addEventListener("click", () => {
+      saveReportPrefillCfg({ truckKey: "", orderKey: "", itemsKey: "" });
+      el.reportPrefillUrlInp.value = "";
+      syncReportCfgInputs();
+      showToast("已清除自動填入欄位設定");
+      if (state.reportStep === "form") enterReportFormView();
+    });
+    el.reportPickAllBtn.addEventListener("click", () => {
+      const stop = getReportStop();
+      if (!stop) return;
+      for (const ord of (stop.orders || [])) {
+        for (const it of (ord.items || [])) {
+          state.reportQtyMap.set(it.itemKey, getItemTargetQty(it));
+        }
+      }
+      renderReportPickView();
+    });
+    el.reportClearAllBtn.addEventListener("click", () => {
+      state.reportQtyMap.clear();
+      renderReportPickView();
+    });
+    el.reportEnterFormBtn.addEventListener("click", enterReportFormView);
     attachLeftToRightSwipe({
       overlay: el.reportToolOverlay,
       sheet: el.reportToolOverlay.querySelector(".report-tool-sheet"),
