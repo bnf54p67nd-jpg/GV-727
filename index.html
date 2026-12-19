@@ -10,7 +10,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#0f2c4c" />
   <link rel="apple-touch-icon" href="IMG_1523.jpeg" />
-  <title>MoMo Tools (v12.53 補丁)</title>
+  <title>MoMo Tools (v12.55 補丁)</title>
   <style>
     :root {
       --navy: #0f2c4c;
@@ -120,39 +120,6 @@
       margin-bottom: 12px;
       border: 1px solid #e2e8f0;
     }
-
-    /* Accordion */
-    .ios-guide {
-      margin-top: 10px;
-      border: 1px solid #dbeafe;
-      background: #f8fafc;
-      border-radius: 10px;
-      overflow: hidden;
-    }
-    .ios-guide summary {
-      list-style: none;
-      padding: 10px 12px;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--navy);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      user-select: none;
-    }
-    .ios-guide summary::-webkit-details-marker { display: none; }
-    .ios-guide summary::after { content: "展開 ▾"; font-size: 11.5px; color: var(--blue); font-weight: 600; }
-    .ios-guide[open] summary::after { content: "收起 ▴"; }
-    .ios-guide-body {
-      padding: 0 12px 12px;
-      font-size: 12.5px;
-      color: #334155;
-      line-height: 1.55;
-      border-top: 1px solid #e2e8f0;
-    }
-    .ios-guide-body ol { margin: 8px 0 0; padding-left: 18px; }
-    .ios-guide-body li { margin-bottom: 4px; }
 
     /* Dropzone */
     .dropzone {
@@ -1378,7 +1345,7 @@
       font-family: inherit; cursor: pointer; touch-action: manipulation;
     }
     .m-pill-btn.call { background: #eff6ff; border-color: #93c5fd; color: #1d4ed8; }
-    /* ========= v12.53 Called Phone (Grey) & Voice Appointment Time Bar ========= */
+    /* ========= v12.55 Called Phone (Grey) & Voice Appointment Time Bar ========= */
     .call-btn-group {
       display: inline-flex;
       align-items: center;
@@ -1728,7 +1695,7 @@
       animation: jumpFlashPulse 0.95s ease-out;
     }
 
-    /* ========= v12.53 Focus & Stock Modal Swipe Left-to-Right Exit ========= */
+    /* ========= v12.55 Focus & Stock Modal Swipe Left-to-Right Exit ========= */
     .focus-sheet,
     .stock-sheet {
       will-change: transform;
@@ -1846,7 +1813,7 @@
     }
     .item-load-btn.lg svg { width: 16px; height: 16px; }
 
-    /* ========= v12.53 Per-Item Stock-Check Quantity Box (0/3, 0/1) ========= */
+    /* ========= v12.55 Per-Item Stock-Check Quantity Box (0/3, 0/1) ========= */
     .item-load-ctrl {
       display: inline-flex;
       align-items: center;
@@ -1991,6 +1958,12 @@
     .item-name-text { flex: 1; min-width: 0; line-height: 1.32; }
     .item-is-unloaded .item-name-text { color: #15803d; }
 
+    /* ========= v12.55 P1 Mandatory Product Name Highlight (Red Text Only, No Border) ========= */
+    .is-p1-item {
+      color: #dc2626 !important;
+    }
+
+
     /* Mini progress badges on each stop card */
     .stop-prog-row {
       display: flex;
@@ -2013,7 +1986,7 @@
     .mini-prog.exempt { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
     .mini-prog.exempt-asa { background: #eef2ff; color: #3730a3; border: 1px solid #c7d2fe; }
 
-    /* ========= v12.53 SR (收貨) & ASA (客屋存貨) Exempt Badges ========= */
+    /* ========= v12.55 SR (收貨) & ASA (客屋存貨) Exempt Badges ========= */
     .no-load-badge {
       display: inline-flex;
       align-items: center;
@@ -2453,7 +2426,7 @@
     .stock-item-sub { margin-top: 2px; font-size: 11.5px; color: #475569; display: flex; flex-wrap: wrap; gap: 6px; }
 
 
-    /* ========= v12.53 Per-Order 🧸 IKEA Quick-Lookup Tool Button & Modal ========= */
+    /* ========= v12.55 Per-Order 🧸 IKEA Quick-Lookup Tool Button & Modal ========= */
     .ikea-tool-btn {
       font-family: inherit;
       display: inline-flex;
@@ -2668,7 +2641,7 @@
       display: block;
     }
 
-    /* ========= v12.53 Fleet Report 2-Step Picker & Auto-Fill Helper ========= */
+    /* ========= v12.55 Fleet Report 2-Step Picker & Auto-Fill Helper ========= */
     .report-pick-wrap {
       flex: 1;
       display: flex;
@@ -2915,7 +2888,7 @@
 
     .hidden { display: none !important; }
     
-    /* ========= v12.53 Holiday Schedule (📅 假期表) ========= */
+    /* ========= v12.55 Holiday Schedule (📅 假期表) ========= */
     .holiday-entry-btn {
       font-family: inherit;
       display: inline-flex;
@@ -3320,7 +3293,7 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <h1>MoMo Tools (v12.53 補丁)</h1>
+        <h1>MoMo Tools (v12.55 補丁)</h1>
         <p>@排單路線優化 → 電話已打變灰防重覆 → 錄音轉約客時間（12:00-12:30）→ SR/ASA 免點貨 → 上貨／落貨 → 拖動排序</p>
       </div>
       <div class="badges-row">
@@ -3360,22 +3333,6 @@
         </div>
       </div>
       <div id="statusMsg" class="status-msg"></div>
-
-      <details class="ios-guide">
-        <summary>📱 操作貼士（拖動排單・完成鎖定・iPhone 開啟）</summary>
-        <div class="ios-guide-body">
-          <ol>
-            <li><strong>拖動改順序</strong>：按住每張單左邊嘅 <strong>≡（三條橫線）</strong>上下拖動，會有浮動卡片同藍色「放呢度 → #X」提示線，放手即自動重編並即時更新上方路線。</li>
-            <li><strong>出車點貨（SR／ASA 自動免點＋數量輸入＋右滑退出）</strong>：<strong>SR 開頭單號</strong>（收貨無需上貨）及 <strong>ASA 單</strong>（貨在客人家中、無需送貨）會自動標示免點貨並<strong>唔列入點貨清單</strong>（若為 <strong>ASD+ASA</strong> 換貨送新件仍會保留點貨）；其餘貨品右邊設有數量輸入框（如 <strong>0/3</strong>、<strong>0/1</strong>）同 <strong>「點貨」</strong> 按鈕，點貨面板亦支援<strong>從左往右滑退出</strong>。</li>
-            <li><strong>落貨核對（綠剔）</strong>：貨品名前有小方格，到客後落完貨撳一下即顯示 <strong>綠剔</strong>，確保無漏落貨。</li>
-            <li><strong>單張專注模式</strong>：直接<strong>點擊任何一張未完成嘅單</strong>，即刻進入精簡貨品列表，專心核對當前單嘅地址、電話、地圖同貨物（支援上/下一單切換，以及<strong>從左往右滑退出專注</strong>）。</li>
-            <li><strong>一鍵打電話防重覆＋錄音即時輸入自動覆蓋</strong>：撳電話按鈕致電後會自動<strong>變灰色並顯示「✓ 已打」</strong>（旁邊 ↺ 可重設，仍可再撳重撥）；每張單均設有 <strong>🎤 錄音</strong> 約客時間欄，講粵語（如「十二點至十二點半」、「兩點半到三點」、「兩點廿五分至三點」、「兩點搭三至兩點搭九」）會<strong>即時直接輸入框內並自動覆蓋舊時間</strong>，轉成 <strong>12:00-12:30</strong> 格式同步儲存，亦支援 iPhone 鍵盤 🎤 語音即時覆蓋。</li>
-            <li><strong>一鍵快速跳轉</strong>：右下角設有 <strong>⬆️（一鍵回 #1）</strong> 同 <strong>⬇️（一鍵跳至已完成單位置）</strong>，單多時隨時秒速跳轉。</li>
-            <li><strong>完成自動置底＋英文地址譯址</strong>：點選完成方格顯示 <strong>綠剔 ✅</strong> 後，全單會灰掉鎖定並<strong>自動順序移去最下方</strong>，唔再頂住未送嘅單；取消綠剔即刻<strong>復位返去原本位置</strong>。含英文地址會自動喺括號附上中文譯址。</li>
-            <li><strong>🧸 一鍵開 IKEA 師傅速查工具</strong>：每張單（卡片、表格及專注模式）均附有 <strong>🧸</strong> 按鈕，點一下即全螢幕彈出 <code>ikea_master_tool.html</code>，關掉後保留你原本嘅點貨與排單進度（兩個 HTML 請放於同一資料夾或 GitHub 倉庫）。</li>
-          </ol>
-        </div>
-      </details>
     </section>
 
     <!-- Step 2: Truck Picker -->
@@ -6316,6 +6273,62 @@
     const isLikelyMobile = window.innerWidth <= 900 || /iPhone|iPod|Android/i.test(navigator.userAgent || "");
     const SUPPORTS_FILE_SHARE = canNativeShareFile();
 
+
+    // ===================== v12.55 IKEA 必須 P1 清單（內建 368 筆 + 自動同步 ikea_master_tool.html） =====================
+    const BUILTIN_P1_CODES = "00162097 00169560 00178994 00182750 00210343 00216905 00217679 00245960 00247412 00248119 00254884 00267607 00270935 00270940 00271015 00271020 00275928 00308702 00330425 00334758 00345634 00349948 00351352 00351432 00351564 00351601 00355109 00355133 00360733 00366117 00392319 00399660 00421067 00477375 00492899 00508701 00516008 00516094 10210328 10217669 10217674 10247416 10253068 10268003 10270930 10270968 10271005 10328672 10332117 10334606 10355123 10355137 10396642 10404294 10440579 10481616 10483880 10492752 10492827 10508668 10508710 10530264 10550898 20161209 20165165 20165170 20228714 20248118 20248123 20251894 20254883 20270939 20271019 20271024 20281099 20296171 20329794 20334286 20334757 20346939 20346963 20351431 20352567 20355108 20355113 20355132 20360732 20361878 20368832 20404279 20417309 20440574 20451609 20462962 20466267 20481611 20492756 20492902 20525276 20530230 20531654 30178092 30178172 30192578 30210365 30242738 30256179 30258668 30267998 30270934 30271009 30271014 30271028 30275559 30275620 30322853 30332121 30334281 30346948 30351586 30351591 30352883 30355122 30355136 30373705 30373734 30404293 30409889 30421056 30428840 30433484 30440583 30460892 30477369 30480376 30481601 30481615 30492751 30516097 30516101 30538594 40161208 40164909 40165169 40240673 40245920 40245958 40248122 40254882 40264013 40267605 40270938 40270943 40271004 40271018 40271023 40282187 40304354 40319973 40323649 40328675 40330433 40334285 40334563 40346957 40351350 40351430 40351562 40351604 40352566 40355112 40368831 40430593 40440573 40440592 40440629 40470862 40476524 40477359 40481610 40481629 40494028 40508676 40508704 40530253 40530267 40538598 50214999 50217525 50217672 50217686 50254886 50270933 50270966 50271008 50271013 50271027 50271032 50330423 50342082 50344062 50351585 50355121 50355135 50368835 50373728 50392246 50396640 50404292 50417299 50465493 50483982 50492750 50492892 50497333 50530219 50530257 60204928 60217681 60242204 60254881 60270937 60270942 60271017 60271022 60275685 60296169 60321022 60330427 60344066 60346942 60351349 60351429 60351537 60351599 60351603 60355111 60355125 60372224 60373704 60385617 60386990 60394221 60396649 60399662 60404277 60433487 60440572 60440586 60480394 60481628 60483986 60484778 60492759 60492896 60516091 60525279 70165163 70178995 70210354 70219000 70226185 70245947 70268000 70270932 70271012 70271026 70271031 70275618 70279758 70299450 70334279 70334284 70342081 70351508 70351594 70352904 70354861 70355120 70391000 70392245 70404291 70409887 70411244 70440576 70454568 70477372 70483882 70492749 70492834 70496479 70508665 70517245 70538592 80189026 80217680 80242203 80245843 80245918 80248375 80254880 80256450 80270936 80270941 80271016 80271021 80317533 80319136 80330431 80334759 80344070 80351353 80351433 80351536 80351602 80352871 80355110 80355134 80360734 80368834 80372223 80392278 80415604 80433523 80440632 80472703 80477362 80481627 80484089 80492758 80494267 80530227 80573170 90210334 90211041 90230228 90242740 90268004 90270931 90270969 90271011 90271025 90279738 90304356 90318179 90322850 90332123 90334278 90344060 90346945 90351588 90352903 90355124 90362450 90364454 90365793 90396638 90404290 90430595 90460889 90477366 90481603 90492753 90496478 90508914 90528506 90530222 90530260".split(" ");
+    const P1_CODE_SET = new Set(BUILTIN_P1_CODES);
+
+    function normIkeaArticleCode(raw) {
+      const s = String(raw == null ? "" : raw).trim().replace(/\.0+$/, "");
+      const digits = s.replace(/\D/g, "");
+      if (digits.length >= 5 && digits.length <= 8) return digits.padStart(8, "0");
+      return "";
+    }
+
+    function isP1Item(it) {
+      if (!it) return false;
+      const code = normIkeaArticleCode(it.itemNo);
+      if (code && P1_CODE_SET.has(code)) return true;
+      const desc = String(it.itemDesc || "");
+      const m = desc.match(/\b(\d{3}[. -]?\d{3}[. -]?\d{2})\b/);
+      if (m) {
+        const c2 = normIkeaArticleCode(m[1]);
+        if (c2 && P1_CODE_SET.has(c2)) return true;
+      }
+      return false;
+    }
+
+    // Automatically sync any newly added P1 article codes from ./ikea_master_tool.html (same origin on GitHub Pages)
+    async function syncP1CodesFromIkeaTool() {
+      try {
+        if (typeof fetch !== "function" || location.protocol === "file:") return;
+        const res = await fetch("./ikea_master_tool.html", { cache: "no-cache" });
+        if (!res || !res.ok) return;
+        const txt = await res.text();
+        if (!txt) return;
+        let added = 0;
+        // Scan P1-related blocks/arrays inside ikea_master_tool.html so we only pull P1 article numbers
+        const p1BlockRe = /(?:p1Data|P1_LIST|p1List|mustP1|必須\s*P1)[\s\S]{0,60000}?(?:\];|<\/section>|<\/div>\s*<!--|$)/gi;
+        const blocks = txt.match(p1BlockRe) || [];
+        const scanTargets = blocks.length ? blocks : [];
+        for (const blk of scanTargets) {
+          const matches = blk.match(/\b\d{3}[.\s-]?\d{3}[.\s-]?\d{2}\b/g) || [];
+          for (const rawCode of matches) {
+            const c = normIkeaArticleCode(rawCode);
+            if (c && !P1_CODE_SET.has(c)) {
+              P1_CODE_SET.add(c);
+              added++;
+            }
+          }
+        }
+        if (added > 0 && state.baseModel) {
+          renderResultPanel();
+          if (state.focusStopKey) renderFocusModal();
+          if (state.stockModalOpen) renderStockModal();
+        }
+      } catch (_e) {}
+    }
+
     const SVG_CHECK_SM = `<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M5 12.6l4.4 4.4L19 7.4" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
     const state = {
@@ -6621,7 +6634,7 @@
     function saveApptMap() { if (state.baseModel) safeStorageSet(apptKey(state.baseModel), JSON.stringify(Object.fromEntries(state.apptMap))); }
     function saveCustomGeoMap() { if (state.baseModel) safeStorageSet(geoKey(state.baseModel), JSON.stringify(Object.fromEntries(state.customGeoMap))); }
 
-    // ===================== v12.53 Custom Estate (定位屋苑) Voice & Manual Editor =====================
+    // ===================== v12.55 Custom Estate (定位屋苑) Voice & Manual Editor =====================
     let geoFlashKey = "";
     let geoFlashClearTimer = null;
 
@@ -6842,7 +6855,7 @@
       });
     }
 
-    // ===================== v12.53 Call Tracking (Grey When Dialed) =====================
+    // ===================== v12.55 Call Tracking (Grey When Dialed) =====================
     function makeCallKey(stopKey, rawDigits) {
       const d = String(rawDigits || "").replace(/\D/g, "");
       return `${stopKey}__${d || "main"}`;
@@ -6914,7 +6927,7 @@
       });
     }
 
-    // ===================== v12.53 Spoken Cantonese/Chinese Time Parser & Real-Time Overwrite Voice Recorder =====================
+    // ===================== v12.55 Spoken Cantonese/Chinese Time Parser & Real-Time Overwrite Voice Recorder =====================
     function zhNumToInt(str) {
       const s = String(str || "").trim();
       if (!s) return NaN;
@@ -7134,7 +7147,7 @@
     let apptFlashKey = "";
     let apptFlashClearTimer = null;
 
-    // ===================== v12.53 Bulletproof Native SpeechRecognition Lifecycle Engine =====================
+    // ===================== v12.55 Bulletproof Native SpeechRecognition Lifecycle Engine =====================
     // Fixes iOS Safari "only 1st recording recognizes" bug:
     // - Never calls stop/abort re-entrantly inside onresult
     // - Tracks native WebKit SpeechRecognition state until onend ACTUALLY fires (strong refs prevent premature GC)
@@ -8666,7 +8679,7 @@
           return `<div class="report-pick-item${isPicked ? " is-picked" : ""}" data-rp-row="${htmlEsc(it.itemKey)}">` +
             `<button type="button" role="checkbox" aria-checked="${isPicked ? "true" : "false"}" class="report-pick-chk${isPicked ? " checked" : ""}" data-rp-toggle="${htmlEsc(it.itemKey)}" aria-label="揀選貨品">${isPicked ? SVG_CHECK_SM : ""}</button>` +
             `<div class="focus-item-main" data-rp-toggle="${htmlEsc(it.itemKey)}" style="cursor:pointer;">` +
-              `<div class="focus-item-name">${htmlEsc(it.itemDesc)}</div>` +
+              `<div class="focus-item-name${isP1Item(it) ? " is-p1-item" : ""}"${isP1Item(it) ? " title=\"必須 P1 貨品\"" : ""}>${htmlEsc(it.itemDesc)}</div>` +
               `<div class="focus-item-sub">` +
                 `<span class="m-item-no">${htmlEsc(it.itemNo)}</span>` +
                 (it.svcInd ? `<span class="m-svc-chip">${htmlEsc(it.svcInd)}</span>` : "") +
@@ -9764,7 +9777,7 @@
               `<div class="ir-cell mono">${htmlEsc(it.itemNo)}</div>` +
               `<div class="ir-cell desc"><div class="item-name-flex">` +
                 `<button type="button" role="checkbox" aria-checked="${isU ? "true" : "false"}" class="item-unload-chk${isU ? " checked" : ""}" data-toggle-unload="${htmlEsc(it.itemKey)}" aria-label="已落貨"${disAttr}>${isU ? SVG_CHECK_SM : ""}</button>` +
-                `<span class="item-name-text">${htmlEsc(it.itemDesc)}</span>` +
+                `<span class="item-name-text${isP1Item(it) ? " is-p1-item" : ""}"${isP1Item(it) ? " title=\"必須 P1 貨品\"" : ""}>${htmlEsc(it.itemDesc)}</span>` +
                 renderLoadControlHtml(it, { btnAttr: "data-toggle-load", inputAttr: "data-load-qty", large: false, isDone }) +
               `</div></div>` +
               `<div class="ir-cell">${it.delQty}</div>` +
@@ -9872,7 +9885,7 @@
               `<div class="m-item-main">` +
                 `<div class="m-item-title-row">` +
                   `<button type="button" role="checkbox" aria-checked="${isU ? "true" : "false"}" class="item-unload-chk${isU ? " checked" : ""}" data-toggle-unload="${htmlEsc(it.itemKey)}" aria-label="已落貨"${disAttr}>${isU ? SVG_CHECK_SM : ""}</button>` +
-                  `<span class="item-name-text">${htmlEsc(it.itemDesc)}</span>` +
+                  `<span class="item-name-text${isP1Item(it) ? " is-p1-item" : ""}"${isP1Item(it) ? " title=\"必須 P1 貨品\"" : ""}>${htmlEsc(it.itemDesc)}</span>` +
                 `</div>` +
                 `<div class="m-item-meta-line">` +
                   `<span class="m-item-no">${htmlEsc(it.itemNo)}</span>` +
@@ -10165,7 +10178,7 @@
 
       if (el.legendNote) el.legendNote.textContent = base.legendText;
   
-    // ===================== v12.53 Holiday Schedule (📅 假期表) Engine =====================
+    // ===================== v12.55 Holiday Schedule (📅 假期表) Engine =====================
     const STORAGE_HOLIDAY_DATA = "dispatch_v12_holiday_data";
     const STORAGE_HOLIDAY_HL   = "dispatch_v12_holiday_highlights";
     const IDB_HOLIDAY_KEY      = "last_holiday_workbook";
@@ -10622,8 +10635,9 @@
       }
     }
 
-    function renderHolidayModal() {
+    function renderHolidayModal(opts = {}) {
       if (!el.holidayContent) return;
+      const preserveInput = Boolean(opts && opts.preserveInput);
       const data = state.holidayData;
       const today = getLocalTodayIso();
 
@@ -10700,15 +10714,6 @@
       });
       const filteredTrucks = sortedTrucks.filter((t) => !q || t.toLowerCase().includes(q));
 
-      const controlsHtml =
-        `<div class="holiday-controls">` +
-          `<input id="holidaySearchInp" type="search" class="holiday-search-inp" value="${htmlEsc(state.holidaySearch)}" placeholder="搜尋其他車號（例：727、728…）" autocomplete="off" />` +
-          `<div class="seg-group">` +
-            `<button type="button" class="seg-btn${state.holidayView === "list" ? " active" : ""}" data-hview="list">📋 列表</button>` +
-            `<button type="button" class="seg-btn${state.holidayView === "cal" ? " active" : ""}" data-hview="cal">🗓 月曆</button>` +
-          `</div>` +
-        `</div>`;
-
       const chipsHtml =
         `<div class="holiday-chip-bar">` +
           `<button type="button" class="h-truck-chip${!state.holidaySelectedTruck ? " active" : ""}" data-hchip="">全部 (${filteredTrucks.length})</button>` +
@@ -10735,7 +10740,7 @@
             const cdTag = st.daysLeft === 0
               ? `<span class="mini-prog unload full">🎉 今日放假</span>`
               : (st.daysLeft !== null
-                ? `<span class="mini-prog load${isHl ? "" : ""}">⏳ 仲有 ${st.daysLeft} 日</span>`
+                ? `<span class="mini-prog load">⏳ 仲有 ${st.daysLeft} 日</span>`
                 : `<span class="mini-prog exempt">已過完</span>`);
             const hlBtn = is727
               ? `<span class="h-hl-btn is-on" title="727 默認醒目標記">⭐ 默認醒目</span>`
@@ -10838,78 +10843,107 @@
           selDetailHtml;
       }
 
-      el.holidayContent.innerHTML =
-        importBarHtml +
-        `<div class="holiday-countdown-grid">${cdCardsHtml}</div>` +
-        controlsHtml +
-        chipsHtml +
-        mainViewHtml;
+      // Preserve #holidaySearchInp DOM node so iOS keyboard never resets from 123 back to ABC/Chinese while typing
+      const existingShell = document.getElementById("holidayDynamicWrap");
+      const existingInput = document.getElementById("holidaySearchInp");
+      const canReuseShell = Boolean(existingShell && existingInput);
 
-      // Bind events inside Holiday Modal
-      const reimp = document.getElementById("holidayReimportBtn");
-      if (reimp) reimp.addEventListener("click", () => el.holidayFileInput.click());
+      if (!canReuseShell) {
+        const controlsHtml =
+          `<div class="holiday-controls">` +
+            `<input id="holidaySearchInp" type="search" inputmode="text" enterkeyhint="search" class="holiday-search-inp" value="${htmlEsc(state.holidaySearch)}" placeholder="搜尋其他車號（例：727、728…）" autocomplete="off" autocorrect="off" autocapitalize="characters" />` +
+            `<div class="seg-group">` +
+              `<button type="button" class="seg-btn${state.holidayView === "list" ? " active" : ""}" data-hview="list">📋 列表</button>` +
+              `<button type="button" class="seg-btn${state.holidayView === "cal" ? " active" : ""}" data-hview="cal">🗓 月曆</button>` +
+            `</div>` +
+          `</div>`;
 
-      const shSel = document.getElementById("holidaySheetSel");
-      if (shSel) {
-        shSel.addEventListener("change", async () => {
-          await switchHolidaySheet(shSel.value);
+        el.holidayContent.innerHTML =
+          `<div id="holidayImportWrap">${importBarHtml}</div>` +
+          `<div id="holidayCountdownGrid" class="holiday-countdown-grid">${cdCardsHtml}</div>` +
+          controlsHtml +
+          `<div id="holidayDynamicWrap">${chipsHtml}${mainViewHtml}</div>`;
+
+        const sInp = document.getElementById("holidaySearchInp");
+        if (sInp) {
+          sInp.addEventListener("input", () => {
+            state.holidaySearch = sInp.value;
+            renderHolidayModal({ preserveInput: true });
+          });
+        }
+
+        el.holidayContent.querySelectorAll("[data-hview]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.holidayView = btn.getAttribute("data-hview") || "list";
+            renderHolidayModal({ preserveInput: true });
+          });
         });
-      }
-
-      const sInp = document.getElementById("holidaySearchInp");
-      if (sInp) {
-        sInp.addEventListener("input", () => {
-          state.holidaySearch = sInp.value;
-          const pos = sInp.selectionStart;
-          renderHolidayModal();
-          const refreshed = document.getElementById("holidaySearchInp");
-          if (refreshed) {
-            refreshed.focus();
-            try { refreshed.setSelectionRange(pos, pos); } catch (_e) {}
+      } else {
+        if (!preserveInput) {
+          const impWrap = document.getElementById("holidayImportWrap");
+          if (impWrap) impWrap.innerHTML = importBarHtml;
+          const cdGrid = document.getElementById("holidayCountdownGrid");
+          if (cdGrid) cdGrid.innerHTML = cdCardsHtml;
+          if (existingInput.value !== state.holidaySearch && document.activeElement !== existingInput) {
+            existingInput.value = state.holidaySearch;
           }
+        }
+        el.holidayContent.querySelectorAll("[data-hview]").forEach((btn) => {
+          btn.classList.toggle("active", (btn.getAttribute("data-hview") || "list") === state.holidayView);
         });
+        existingShell.innerHTML = chipsHtml + mainViewHtml;
       }
 
-      el.holidayContent.querySelectorAll("[data-hview]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          state.holidayView = btn.getAttribute("data-hview") || "list";
-          renderHolidayModal();
-        });
-      });
+      // Bind import bar events when freshly rendered
+      if (!canReuseShell || !preserveInput) {
+        const reimp = document.getElementById("holidayReimportBtn");
+        if (reimp) reimp.addEventListener("click", () => el.holidayFileInput.click());
 
-      el.holidayContent.querySelectorAll("[data-hchip]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const v = btn.getAttribute("data-hchip") || "";
-          state.holidaySelectedTruck = (state.holidaySelectedTruck === v) ? "" : v;
-          renderHolidayModal();
-        });
-      });
+        const shSel = document.getElementById("holidaySheetSel");
+        if (shSel) {
+          shSel.addEventListener("change", async () => {
+            await switchHolidaySheet(shSel.value);
+          });
+        }
+      }
 
-      el.holidayContent.querySelectorAll("[data-h-hl]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          toggleHolidayHighlight(btn.getAttribute("data-h-hl"));
+      // Bind dynamic body events (chips, highlight toggles, calendar cells & nav)
+      const dynWrap = document.getElementById("holidayDynamicWrap");
+      if (dynWrap) {
+        dynWrap.querySelectorAll("[data-hchip]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const v = btn.getAttribute("data-hchip") || "";
+            state.holidaySelectedTruck = (state.holidaySelectedTruck === v) ? "" : v;
+            renderHolidayModal({ preserveInput: true });
+          });
         });
-      });
 
-      el.holidayContent.querySelectorAll("[data-hcal-date]").forEach((cell) => {
-        cell.addEventListener("click", () => {
-          const iso = cell.getAttribute("data-hcal-date");
-          state.holidayCalSelectedDate = (state.holidayCalSelectedDate === iso) ? "" : iso;
-          renderHolidayModal();
+        dynWrap.querySelectorAll("[data-h-hl]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            toggleHolidayHighlight(btn.getAttribute("data-h-hl"));
+          });
         });
-      });
 
-      const prevBtn = document.getElementById("hCalPrevBtn");
-      const nextBtn = document.getElementById("hCalNextBtn");
-      if (prevBtn || nextBtn) {
-        const months = data.months || [];
-        const curIdx = months.indexOf(state.holidayCalMonth);
-        if (prevBtn) prevBtn.addEventListener("click", () => {
-          if (curIdx > 0) { state.holidayCalMonth = months[curIdx - 1]; state.holidayCalSelectedDate = ""; renderHolidayModal(); }
+        dynWrap.querySelectorAll("[data-hcal-date]").forEach((cell) => {
+          cell.addEventListener("click", () => {
+            const iso = cell.getAttribute("data-hcal-date");
+            state.holidayCalSelectedDate = (state.holidayCalSelectedDate === iso) ? "" : iso;
+            renderHolidayModal({ preserveInput: true });
+          });
         });
-        if (nextBtn) nextBtn.addEventListener("click", () => {
-          if (curIdx < months.length - 1) { state.holidayCalMonth = months[curIdx + 1]; state.holidayCalSelectedDate = ""; renderHolidayModal(); }
-        });
+
+        const prevBtn = document.getElementById("hCalPrevBtn");
+        const nextBtn = document.getElementById("hCalNextBtn");
+        if (prevBtn || nextBtn) {
+          const months = data.months || [];
+          const curIdx = months.indexOf(state.holidayCalMonth);
+          if (prevBtn) prevBtn.addEventListener("click", () => {
+            if (curIdx > 0) { state.holidayCalMonth = months[curIdx - 1]; state.holidayCalSelectedDate = ""; renderHolidayModal({ preserveInput: true }); }
+          });
+          if (nextBtn) nextBtn.addEventListener("click", () => {
+            if (curIdx < months.length - 1) { state.holidayCalMonth = months[curIdx + 1]; state.holidayCalSelectedDate = ""; renderHolidayModal({ preserveInput: true }); }
+          });
+        }
       }
     }
 
@@ -11132,7 +11166,7 @@
           return `<div class="focus-item${isU ? " is-unloaded" : ""}">` +
             `<span role="checkbox" aria-checked="${isU ? "true" : "false"}" aria-disabled="true" class="item-unload-chk lg focus-unload-chk${isU ? " checked" : ""}" aria-label="落貨齊數自動打勾">${isU ? SVG_CHECK_SM : ""}</span>` +
             `<div class="focus-item-main">` +
-              `<div class="focus-item-name">${htmlEsc(it.itemDesc)}</div>` +
+              `<div class="focus-item-name${isP1Item(it) ? " is-p1-item" : ""}"${isP1Item(it) ? " title=\"必須 P1 貨品\"" : ""}>${htmlEsc(it.itemDesc)}</div>` +
               `<div class="focus-item-sub">` +
                 `<span class="m-item-no">${htmlEsc(it.itemNo)}</span>` +
                 (it.svcInd ? `<span class="m-svc-chip">${htmlEsc(it.svcInd)}</span>` : "") +
@@ -11306,7 +11340,7 @@
               const isL = state.loadedSet.has(it.itemKey);
               return `<div class="stock-item${isL ? " is-loaded" : ""}">` +
                 `<div class="stock-item-main">` +
-                  `<div class="stock-item-name">${htmlEsc(it.itemDesc)}</div>` +
+                  `<div class="stock-item-name${isP1Item(it) ? " is-p1-item" : ""}"${isP1Item(it) ? " title=\"必須 P1 貨品\"" : ""}>${htmlEsc(it.itemDesc)}</div>` +
                   `<div class="stock-item-sub">` +
                     `<span class="m-item-no">${htmlEsc(it.itemNo)}</span>` +
                     `<span>${htmlEsc(it.orderNo)}</span>` +
@@ -12106,6 +12140,7 @@
       }
     }
 
+    syncP1CodesFromIkeaTool();
     restoreLastWorkbookOnStartup();
   })();
   </script>
