@@ -10,7 +10,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#0f2c4c" />
   <link rel="apple-touch-icon" href="IMG_1523.jpeg" />
-  <title>MoMo Tools (v12.50 補丁)</title>
+  <title>MoMo Tools (v12.51 補丁)</title>
   <style>
     :root {
       --navy: #0f2c4c;
@@ -1378,7 +1378,7 @@
       font-family: inherit; cursor: pointer; touch-action: manipulation;
     }
     .m-pill-btn.call { background: #eff6ff; border-color: #93c5fd; color: #1d4ed8; }
-    /* ========= v12.50 Called Phone (Grey) & Voice Appointment Time Bar ========= */
+    /* ========= v12.51 Called Phone (Grey) & Voice Appointment Time Bar ========= */
     .call-btn-group {
       display: inline-flex;
       align-items: center;
@@ -1728,7 +1728,7 @@
       animation: jumpFlashPulse 0.95s ease-out;
     }
 
-    /* ========= v12.50 Focus & Stock Modal Swipe Left-to-Right Exit ========= */
+    /* ========= v12.51 Focus & Stock Modal Swipe Left-to-Right Exit ========= */
     .focus-sheet,
     .stock-sheet {
       will-change: transform;
@@ -1846,7 +1846,7 @@
     }
     .item-load-btn.lg svg { width: 16px; height: 16px; }
 
-    /* ========= v12.50 Per-Item Stock-Check Quantity Box (0/3, 0/1) ========= */
+    /* ========= v12.51 Per-Item Stock-Check Quantity Box (0/3, 0/1) ========= */
     .item-load-ctrl {
       display: inline-flex;
       align-items: center;
@@ -2013,7 +2013,7 @@
     .mini-prog.exempt { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
     .mini-prog.exempt-asa { background: #eef2ff; color: #3730a3; border: 1px solid #c7d2fe; }
 
-    /* ========= v12.50 SR (收貨) & ASA (客屋存貨) Exempt Badges ========= */
+    /* ========= v12.51 SR (收貨) & ASA (客屋存貨) Exempt Badges ========= */
     .no-load-badge {
       display: inline-flex;
       align-items: center;
@@ -2453,7 +2453,7 @@
     .stock-item-sub { margin-top: 2px; font-size: 11.5px; color: #475569; display: flex; flex-wrap: wrap; gap: 6px; }
 
 
-    /* ========= v12.50 Per-Order 🧸 IKEA Quick-Lookup Tool Button & Modal ========= */
+    /* ========= v12.51 Per-Order 🧸 IKEA Quick-Lookup Tool Button & Modal ========= */
     .ikea-tool-btn {
       font-family: inherit;
       display: inline-flex;
@@ -2668,7 +2668,7 @@
       display: block;
     }
 
-    /* ========= v12.50 Fleet Report 2-Step Picker & Auto-Fill Helper ========= */
+    /* ========= v12.51 Fleet Report 2-Step Picker & Auto-Fill Helper ========= */
     .report-pick-wrap {
       flex: 1;
       display: flex;
@@ -2928,7 +2928,7 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <h1>MoMo Tools (v12.50 補丁)</h1>
+        <h1>MoMo Tools (v12.51 補丁)</h1>
         <p>@排單路線優化 → 電話已打變灰防重覆 → 錄音轉約客時間（12:00-12:30）→ SR/ASA 免點貨 → 上貨／落貨 → 拖動排序</p>
       </div>
       <div class="badges-row">
@@ -6194,7 +6194,7 @@
     function saveApptMap() { if (state.baseModel) safeStorageSet(apptKey(state.baseModel), JSON.stringify(Object.fromEntries(state.apptMap))); }
     function saveCustomGeoMap() { if (state.baseModel) safeStorageSet(geoKey(state.baseModel), JSON.stringify(Object.fromEntries(state.customGeoMap))); }
 
-    // ===================== v12.50 Custom Estate (定位屋苑) Voice & Manual Editor =====================
+    // ===================== v12.51 Custom Estate (定位屋苑) Voice & Manual Editor =====================
     let geoFlashKey = "";
     let geoFlashClearTimer = null;
 
@@ -6415,7 +6415,7 @@
       });
     }
 
-    // ===================== v12.50 Call Tracking (Grey When Dialed) =====================
+    // ===================== v12.51 Call Tracking (Grey When Dialed) =====================
     function makeCallKey(stopKey, rawDigits) {
       const d = String(rawDigits || "").replace(/\D/g, "");
       return `${stopKey}__${d || "main"}`;
@@ -6487,7 +6487,7 @@
       });
     }
 
-    // ===================== v12.50 Spoken Cantonese/Chinese Time Parser & Real-Time Overwrite Voice Recorder =====================
+    // ===================== v12.51 Spoken Cantonese/Chinese Time Parser & Real-Time Overwrite Voice Recorder =====================
     function zhNumToInt(str) {
       const s = String(str || "").trim();
       if (!s) return NaN;
@@ -6707,7 +6707,7 @@
     let apptFlashKey = "";
     let apptFlashClearTimer = null;
 
-    // ===================== v12.50 Bulletproof Native SpeechRecognition Lifecycle Engine =====================
+    // ===================== v12.51 Bulletproof Native SpeechRecognition Lifecycle Engine =====================
     // Fixes iOS Safari "only 1st recording recognizes" bug:
     // - Never calls stop/abort re-entrantly inside onresult
     // - Tracks native WebKit SpeechRecognition state until onend ACTUALLY fires (strong refs prevent premature GC)
@@ -8109,8 +8109,7 @@
         const val = String(v || "").trim();
         if (!out.truckKey && (/727|車號|truck/i.test(val))) { out.truckKey = k; continue; }
         if (!out.orderKey && (/^(?:WS|SR|SO|DO|IK)\d|單號|order/i.test(val))) { out.orderKey = k; continue; }
-        if (!out.itemsKey && (/貨品|件數|item|x\d/i.test(val) || val.includes("
-"))) { out.itemsKey = k; continue; }
+        if (!out.itemsKey && (/貨品|件數|item|x\d/i.test(val) || val.includes("\n"))) { out.itemsKey = k; continue; }
         unused.push(k);
       }
       if (!out.truckKey && unused.length) out.truckKey = unused.shift();
@@ -8152,10 +8151,9 @@
       const picked = getReportSelectedRows(stop);
       if (!picked.length) return "";
       return picked.map(({ it, qty }) => {
-        const prefix = it.itemNo ? `${it.itemNo} ` : "";
-        return `${prefix}${it.itemDesc} x${qty}`;
-      }).join("
-");
+        const code = String(it.itemNo || it.itemDesc || "").trim();
+        return `${code} x${qty}`;
+      }).join("\n");
     }
 
     function buildFleetReportUrl(truckNo, orderNo, itemsText) {
@@ -8364,10 +8362,8 @@
       const fullSummary = [
         `車號：${truckNo}`,
         orderNo ? `單號：${orderNo}` : "",
-        itemsText ? `貨品及件數：
-${itemsText}` : "",
-      ].filter(Boolean).join("
-");
+        itemsText ? `貨品及件數：\n${itemsText}` : "",
+      ].filter(Boolean).join("\n");
 
       state.reportStep = "form";
       el.reportPickView.classList.add("hidden");
