@@ -10,7 +10,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#0f2c4c" />
   <link rel="apple-touch-icon" href="IMG_1523.jpeg" />
-  <title>MoMo Tools (v12.51 補丁)</title>
+  <title>MoMo Tools (v12.53 補丁)</title>
   <style>
     :root {
       --navy: #0f2c4c;
@@ -1378,7 +1378,7 @@
       font-family: inherit; cursor: pointer; touch-action: manipulation;
     }
     .m-pill-btn.call { background: #eff6ff; border-color: #93c5fd; color: #1d4ed8; }
-    /* ========= v12.51 Called Phone (Grey) & Voice Appointment Time Bar ========= */
+    /* ========= v12.53 Called Phone (Grey) & Voice Appointment Time Bar ========= */
     .call-btn-group {
       display: inline-flex;
       align-items: center;
@@ -1728,7 +1728,7 @@
       animation: jumpFlashPulse 0.95s ease-out;
     }
 
-    /* ========= v12.51 Focus & Stock Modal Swipe Left-to-Right Exit ========= */
+    /* ========= v12.53 Focus & Stock Modal Swipe Left-to-Right Exit ========= */
     .focus-sheet,
     .stock-sheet {
       will-change: transform;
@@ -1846,7 +1846,7 @@
     }
     .item-load-btn.lg svg { width: 16px; height: 16px; }
 
-    /* ========= v12.51 Per-Item Stock-Check Quantity Box (0/3, 0/1) ========= */
+    /* ========= v12.53 Per-Item Stock-Check Quantity Box (0/3, 0/1) ========= */
     .item-load-ctrl {
       display: inline-flex;
       align-items: center;
@@ -2013,7 +2013,7 @@
     .mini-prog.exempt { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
     .mini-prog.exempt-asa { background: #eef2ff; color: #3730a3; border: 1px solid #c7d2fe; }
 
-    /* ========= v12.51 SR (收貨) & ASA (客屋存貨) Exempt Badges ========= */
+    /* ========= v12.53 SR (收貨) & ASA (客屋存貨) Exempt Badges ========= */
     .no-load-badge {
       display: inline-flex;
       align-items: center;
@@ -2453,7 +2453,7 @@
     .stock-item-sub { margin-top: 2px; font-size: 11.5px; color: #475569; display: flex; flex-wrap: wrap; gap: 6px; }
 
 
-    /* ========= v12.51 Per-Order 🧸 IKEA Quick-Lookup Tool Button & Modal ========= */
+    /* ========= v12.53 Per-Order 🧸 IKEA Quick-Lookup Tool Button & Modal ========= */
     .ikea-tool-btn {
       font-family: inherit;
       display: inline-flex;
@@ -2668,7 +2668,7 @@
       display: block;
     }
 
-    /* ========= v12.51 Fleet Report 2-Step Picker & Auto-Fill Helper ========= */
+    /* ========= v12.53 Fleet Report 2-Step Picker & Auto-Fill Helper ========= */
     .report-pick-wrap {
       flex: 1;
       display: flex;
@@ -2703,7 +2703,7 @@
     }
     .report-meta-grid {
       display: grid;
-      grid-template-columns: 112px 1fr;
+      grid-template-columns: 1fr 112px;
       gap: 8px;
       align-items: end;
     }
@@ -2914,6 +2914,398 @@
     }
 
     .hidden { display: none !important; }
+    
+    /* ========= v12.53 Holiday Schedule (📅 假期表) ========= */
+    .holiday-entry-btn {
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1.5px solid #fcd34d;
+      background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+      color: #78350f;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      touch-action: manipulation;
+      white-space: nowrap;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+      transition: transform 0.1s, opacity 0.15s;
+    }
+    .holiday-entry-btn:active { transform: scale(0.95); opacity: 0.88; }
+    .holiday-entry-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: #b45309;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .holiday-entry-pill.is-today {
+      background: #15803d;
+    }
+    .holiday-overlay {
+      z-index: 320;
+    }
+    .holiday-sheet {
+      will-change: transform;
+      touch-action: pan-y;
+    }
+    .holiday-sheet.is-swiping { transition: none !important; }
+    .holiday-sheet.is-returning { transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
+    .holiday-sheet.is-closing { transition: transform 0.18s ease-out; }
+    .holiday-import-bar {
+      background: #ffffff;
+      border-radius: 12px;
+      border: 1.5px solid #bfdbfe;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .holiday-import-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      flex: 1 1 180px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .holiday-import-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .holiday-sheet-sel {
+      min-height: 36px;
+      height: 36px;
+      padding: 4px 24px 4px 8px;
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: 8px;
+      flex: 0 1 auto;
+    }
+    .holiday-countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(148px, 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .h-cd-card {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border: 2px solid #f59e0b;
+      border-radius: 12px;
+      padding: 9px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      box-shadow: 0 2px 8px rgba(245, 158, 11, 0.15);
+    }
+    .h-cd-card.is-today {
+      background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+      border-color: #16a34a;
+      box-shadow: 0 2px 8px rgba(22, 163, 74, 0.18);
+    }
+    .h-cd-card.is-none {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+      box-shadow: none;
+    }
+    .h-cd-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #92400e;
+    }
+    .h-cd-card.is-today .h-cd-top { color: #15803d; }
+    .h-cd-card.is-none .h-cd-top { color: #475569; }
+    .h-cd-big {
+      font-size: 19px;
+      font-weight: 900;
+      color: #b45309;
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+    }
+    .h-cd-card.is-today .h-cd-big { color: #15803d; }
+    .h-cd-card.is-none .h-cd-big { font-size: 14px; color: #64748b; }
+    .h-cd-sub {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #78350f;
+      line-height: 1.3;
+    }
+    .h-cd-card.is-today .h-cd-sub { color: #166534; }
+    .h-cd-card.is-none .h-cd-sub { color: #64748b; }
+    .holiday-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 8px;
+    }
+    .holiday-search-inp {
+      flex: 1 1 170px;
+      min-width: 140px;
+      min-height: 40px;
+      height: 40px;
+      padding: 6px 11px;
+      font-weight: 700;
+    }
+    .holiday-chip-bar {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      gap: 6px;
+      padding: 2px 1px 6px;
+      margin-bottom: 8px;
+    }
+    .h-truck-chip {
+      font-family: inherit;
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 34px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: #1e293b;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .h-truck-chip.is-hl {
+      background: #fef3c7;
+      border-color: #f59e0b;
+      color: #92400e;
+      font-weight: 800;
+    }
+    .h-truck-chip.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #ffffff;
+    }
+    .h-truck-card {
+      background: #ffffff;
+      border-radius: 12px;
+      border: 1.5px solid #cbd5e1;
+      overflow: hidden;
+      margin-bottom: 9px;
+    }
+    .h-truck-card.is-hl {
+      border: 2px solid #f59e0b;
+      box-shadow: 0 3px 12px rgba(245, 158, 11, 0.14);
+    }
+    .h-truck-card.is-727 {
+      border: 2.5px solid #ea580c;
+      box-shadow: 0 4px 14px rgba(234, 88, 12, 0.18);
+    }
+    .h-truck-head {
+      padding: 9px 11px;
+      background: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .h-truck-card.is-hl .h-truck-head {
+      background: #fffbeb;
+      border-bottom-color: #fde68a;
+    }
+    .h-truck-card.is-727 .h-truck-head {
+      background: linear-gradient(135deg, #fff7ed 0%, #fef3c7 100%);
+      border-bottom-color: #fdba74;
+    }
+    .h-truck-title {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--navy);
+      min-width: 0;
+    }
+    .h-truck-card.is-727 .h-truck-title { color: #9a3412; }
+    .h-hl-btn {
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      min-height: 30px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: #475569;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      touch-action: manipulation;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .h-hl-btn.is-on {
+      background: #f59e0b;
+      border-color: #d97706;
+      color: #ffffff;
+    }
+    .h-dates-wrap {
+      padding: 9px 11px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .h-date-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 9px;
+      border-radius: 8px;
+      border: 1px solid #bfdbfe;
+      background: #eff6ff;
+      color: #1e3a8a;
+      font-size: 12.5px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .h-date-pill.is-hl-item {
+      border-color: #fcd34d;
+      background: #fffbeb;
+      color: #92400e;
+    }
+    .h-date-pill.is-today {
+      border-color: #16a34a;
+      background: #dcfce7;
+      color: #15803d;
+    }
+    .h-date-pill.is-past {
+      border-color: #cbd5e1;
+      background: #f1f5f9;
+      color: #64748b;
+      font-weight: 600;
+    }
+    .h-date-rel {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.08);
+    }
+    .h-date-pill.is-today .h-date-rel {
+      background: #16a34a;
+      color: #ffffff;
+    }
+    .h-cal-box {
+      background: #ffffff;
+      border-radius: 12px;
+      border: 1.5px solid #cbd5e1;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+    .h-cal-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .h-cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 4px;
+    }
+    .h-cal-dow {
+      text-align: center;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #64748b;
+      padding: 3px 0;
+    }
+    .h-cal-cell {
+      min-height: 50px;
+      padding: 4px 3px;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .h-cal-cell.empty {
+      background: transparent;
+      border-color: transparent;
+      cursor: default;
+    }
+    .h-cal-cell.is-today {
+      border: 2px solid #2563eb;
+      background: #eff6ff;
+    }
+    .h-cal-cell.has-hl {
+      background: #fef3c7;
+      border-color: #f59e0b;
+    }
+    .h-cal-cell.is-selected {
+      box-shadow: 0 0 0 2px #0f2c4c;
+    }
+    .h-cal-day {
+      font-size: 12px;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.1;
+    }
+    .h-cal-tag {
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 1px 4px;
+      border-radius: 4px;
+      background: #e2e8f0;
+      color: #334155;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      line-height: 1.2;
+    }
+    .h-cal-tag.is-hl {
+      background: #ea580c;
+      color: #ffffff;
+    }
+    .h-empty-box {
+      background: #ffffff;
+      border: 2px dashed #94a3b8;
+      border-radius: 12px;
+      padding: 26px 16px;
+      text-align: center;
+      color: #475569;
+    }
+
     .footer-hint { text-align: center; font-size: 12px; color: #64748b; margin: 12px 0 6px; }
   </style>
 </head>
@@ -2928,12 +3320,15 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <h1>MoMo Tools (v12.51 補丁)</h1>
+        <h1>MoMo Tools (v12.53 補丁)</h1>
         <p>@排單路線優化 → 電話已打變灰防重覆 → 錄音轉約客時間（12:00-12:30）→ SR/ASA 免點貨 → 上貨／落貨 → 拖動排序</p>
       </div>
       <div class="badges-row">
+        <button id="openHolidayBtn" type="button" class="holiday-entry-btn" aria-label="開啟假期表">
+          <span>📅 假期表</span>
+          <span id="topbarHolidayPill" class="holiday-entry-pill hidden"></span>
+        </button>
         <span class="privacy-badge">本機離線處理・唔會上傳</span>
-        <span class="privacy-badge">iPhone 觸控拖動最佳化</span>
       </div>
     </div>
   </header>
@@ -3168,8 +3563,8 @@
           <button id="reportParseUrlBtn" type="button" class="btn btn-outline btn-sm">自動解析</button>
         </div>
         <div class="report-cfg-grid">
-          <input id="reportCfgTruckId" type="text" placeholder="車號欄位ID (r...)" />
           <input id="reportCfgOrderId" type="text" placeholder="單號欄位ID (r...)" />
+          <input id="reportCfgTruckId" type="text" placeholder="車號欄位ID (r...)" />
           <input id="reportCfgItemsId" type="text" placeholder="貨品件數ID (r...)" />
         </div>
         <div class="report-cfg-row" style="justify-content:flex-end;">
@@ -3200,6 +3595,22 @@
       </div>
     </div>
   </div>
+
+  <!-- Holiday Schedule Modal (📅 假期表) -->
+  <div id="holidayOverlay" class="modal-overlay holiday-overlay hidden" role="dialog" aria-modal="true" aria-label="車隊假期表">
+    <div class="modal-sheet holiday-sheet">
+      <div class="modal-head">
+        <button id="holidayCloseBtn" type="button" class="btn btn-outline btn-sm">← 返回</button>
+        <div class="modal-head-title">📅 車隊假期表</div>
+        <button id="holidayImportHeadBtn" type="button" class="btn btn-orange btn-sm">📅 匯入表格</button>
+      </div>
+      <div id="holidayBody" class="modal-body">
+        <input id="holidayFileInput" type="file" accept=".xlsx,.xls,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" class="hidden" />
+        <div id="holidayContent"></div>
+      </div>
+    </div>
+  </div>
+
 
   <div id="scrollGlowTop" class="scroll-glow top"></div>
   <div id="scrollGlowBottom" class="scroll-glow bottom"></div>
@@ -5951,6 +6362,15 @@
       reportOrderVal: "",
       reportOrderEdited: false,
       reportCfgOpen: false,
+      holidayModalOpen: false,
+      holidayWb: null,
+      holidayData: null,        // { fileName, sheetName, sheetNames, importedAt, entries, trucks, months }
+      holidayHighlights: new Set(["727"]),
+      holidaySearch: "",
+      holidaySelectedTruck: "",
+      holidayView: "list",      // "list" | "cal"
+      holidayCalMonth: "",      // "YYYY-MM"
+      holidayCalSelectedDate: "",
     };
 
     const el = {
@@ -6053,6 +6473,13 @@
       reportFormView: document.getElementById("reportFormView"),
       reportHelperBar: document.getElementById("reportHelperBar"),
       reportToolFrame: document.getElementById("reportToolFrame"),
+      openHolidayBtn: document.getElementById("openHolidayBtn"),
+      topbarHolidayPill: document.getElementById("topbarHolidayPill"),
+      holidayOverlay: document.getElementById("holidayOverlay"),
+      holidayCloseBtn: document.getElementById("holidayCloseBtn"),
+      holidayImportHeadBtn: document.getElementById("holidayImportHeadBtn"),
+      holidayFileInput: document.getElementById("holidayFileInput"),
+      holidayContent: document.getElementById("holidayContent"),
       scrollGlowTop: document.getElementById("scrollGlowTop"),
       scrollGlowBottom: document.getElementById("scrollGlowBottom"),
       svcFilterBanner: document.getElementById("svcFilterBanner"),
@@ -6194,7 +6621,7 @@
     function saveApptMap() { if (state.baseModel) safeStorageSet(apptKey(state.baseModel), JSON.stringify(Object.fromEntries(state.apptMap))); }
     function saveCustomGeoMap() { if (state.baseModel) safeStorageSet(geoKey(state.baseModel), JSON.stringify(Object.fromEntries(state.customGeoMap))); }
 
-    // ===================== v12.51 Custom Estate (定位屋苑) Voice & Manual Editor =====================
+    // ===================== v12.53 Custom Estate (定位屋苑) Voice & Manual Editor =====================
     let geoFlashKey = "";
     let geoFlashClearTimer = null;
 
@@ -6415,7 +6842,7 @@
       });
     }
 
-    // ===================== v12.51 Call Tracking (Grey When Dialed) =====================
+    // ===================== v12.53 Call Tracking (Grey When Dialed) =====================
     function makeCallKey(stopKey, rawDigits) {
       const d = String(rawDigits || "").replace(/\D/g, "");
       return `${stopKey}__${d || "main"}`;
@@ -6487,7 +6914,7 @@
       });
     }
 
-    // ===================== v12.51 Spoken Cantonese/Chinese Time Parser & Real-Time Overwrite Voice Recorder =====================
+    // ===================== v12.53 Spoken Cantonese/Chinese Time Parser & Real-Time Overwrite Voice Recorder =====================
     function zhNumToInt(str) {
       const s = String(str || "").trim();
       if (!s) return NaN;
@@ -6707,7 +7134,7 @@
     let apptFlashKey = "";
     let apptFlashClearTimer = null;
 
-    // ===================== v12.51 Bulletproof Native SpeechRecognition Lifecycle Engine =====================
+    // ===================== v12.53 Bulletproof Native SpeechRecognition Lifecycle Engine =====================
     // Fixes iOS Safari "only 1st recording recognizes" bug:
     // - Never calls stop/abort re-entrantly inside onresult
     // - Tracks native WebKit SpeechRecognition state until onend ACTUALLY fires (strong refs prevent premature GC)
@@ -8051,7 +8478,7 @@
     const FLEET_REPORT_URL = "https://forms.cloud.microsoft/pages/responsepage.aspx?id=xdbAniWKj0GzhBx3xVWEwjStreXN2GhCi8-th--4uotURFdCWEc3WkpCVk5VUzdPNERDV0JKVzhVMy4u&route=shorturl";
 
     function syncModalBodyLock() {
-      const open = Boolean(state.focusStopKey) || Boolean(state.stockModalOpen) || Boolean(state.ikeaToolOpen) || Boolean(state.reportToolOpen);
+      const open = Boolean(state.focusStopKey) || Boolean(state.stockModalOpen) || Boolean(state.ikeaToolOpen) || Boolean(state.reportToolOpen) || Boolean(state.holidayModalOpen);
       document.body.classList.toggle("modal-open", open);
     }
 
@@ -8112,8 +8539,8 @@
         if (!out.itemsKey && (/貨品|件數|item|x\d/i.test(val) || val.includes("\n"))) { out.itemsKey = k; continue; }
         unused.push(k);
       }
-      if (!out.truckKey && unused.length) out.truckKey = unused.shift();
       if (!out.orderKey && unused.length) out.orderKey = unused.shift();
+      if (!out.truckKey && unused.length) out.truckKey = unused.shift();
       if (!out.itemsKey && unused.length) out.itemsKey = unused.shift();
       return out;
     }
@@ -8159,8 +8586,8 @@
     function buildFleetReportUrl(truckNo, orderNo, itemsText) {
       const cfg = loadReportPrefillCfg();
       const extra = [];
-      if (cfg.truckKey && truckNo) extra.push(`${encodeURIComponent(cfg.truckKey)}=${encodeURIComponent(truckNo)}`);
       if (cfg.orderKey && orderNo) extra.push(`${encodeURIComponent(cfg.orderKey)}=${encodeURIComponent(orderNo)}`);
+      if (cfg.truckKey && truckNo) extra.push(`${encodeURIComponent(cfg.truckKey)}=${encodeURIComponent(truckNo)}`);
       if (cfg.itemsKey && itemsText) extra.push(`${encodeURIComponent(cfg.itemsKey)}=${encodeURIComponent(itemsText)}`);
       if (!extra.length) return FLEET_REPORT_URL;
       const sep = FLEET_REPORT_URL.includes("?") ? "&" : "?";
@@ -8217,12 +8644,12 @@
           `</div>` +
           `<div class="report-meta-grid">` +
             `<div>` +
-              `<label class="report-field-lbl" for="reportTruckInp">車號（自動填入）</label>` +
-              `<input id="reportTruckInp" type="text" class="report-meta-inp" value="${htmlEsc(truckVal)}" autocomplete="off" />` +
-            `</div>` +
-            `<div>` +
               `<label class="report-field-lbl" for="reportOrderInp">單號（自動跟該單）</label>` +
               `<input id="reportOrderInp" type="text" class="report-meta-inp" value="${htmlEsc(orderVal)}" autocomplete="off" />` +
+            `</div>` +
+            `<div>` +
+              `<label class="report-field-lbl" for="reportTruckInp">車號（自動填入）</label>` +
+              `<input id="reportTruckInp" type="text" class="report-meta-inp" value="${htmlEsc(truckVal)}" autocomplete="off" />` +
             `</div>` +
           `</div>` +
           `<div class="report-pick-note">揀選需要匯報嘅貨品同件數（用 ➖ / ➕ 或直接輸入數字），撳「進入匯報連結」後再喺表單揀「原因」同填「備註」。</div>` +
@@ -8360,8 +8787,8 @@
       const totalPcs = picked.reduce((a, r) => a + r.qty, 0);
       const itemsText = formatReportItemsText(stop);
       const fullSummary = [
-        `車號：${truckNo}`,
         orderNo ? `單號：${orderNo}` : "",
+        `車號：${truckNo}`,
         itemsText ? `貨品及件數：\n${itemsText}` : "",
       ].filter(Boolean).join("\n");
 
@@ -8387,8 +8814,8 @@
           `<a class="btn btn-outline btn-sm" style="min-height:28px;padding:2px 8px;font-size:11.5px;" href="${htmlEsc(targetUrl)}" target="_blank" rel="noopener noreferrer">↗ 外開表單</a>` +
         `</div>` +
         `<div class="report-helper-chips">` +
-          `<button type="button" class="report-copy-chip" data-rcopy="truck">📋 車號：${htmlEsc(truckNo)}</button>` +
           (orderNo ? `<button type="button" class="report-copy-chip" data-rcopy="order">📋 單號：${htmlEsc(orderNo)}</button>` : "") +
+          `<button type="button" class="report-copy-chip" data-rcopy="truck">📋 車號：${htmlEsc(truckNo)}</button>` +
           (itemsText ? `<button type="button" class="report-copy-chip primary" data-rcopy="items">📋 貨品及件數（${picked.length}款・${totalPcs}件）</button>` : "") +
           `<button type="button" class="report-copy-chip" data-rcopy="all">📋 複製全部</button>` +
         `</div>`;
@@ -8408,7 +8835,7 @@
       if (itemsText && !hasPrefill) {
         copyText(itemsText, `已複製已揀貨品（${picked.length}款・${totalPcs}件），進入表單直接貼上`);
       } else if (hasPrefill) {
-        showToast("已自動帶入車號、單號及貨品，請於表單揀原因及填備註");
+        showToast("已自動帶入單號、車號及貨品，請於表單揀原因及填備註");
       }
     }
 
@@ -9737,7 +10164,893 @@
       });
 
       if (el.legendNote) el.legendNote.textContent = base.legendText;
-      applyViewMode();
+  
+    // ===================== v12.53 Holiday Schedule (📅 假期表) Engine =====================
+    const STORAGE_HOLIDAY_DATA = "dispatch_v12_holiday_data";
+    const STORAGE_HOLIDAY_HL   = "dispatch_v12_holiday_highlights";
+    const IDB_HOLIDAY_KEY      = "last_holiday_workbook";
+    const WK_ZH = ["日", "一", "二", "三", "四", "五", "六"];
+
+    function getLocalTodayIso() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    function diffCalendarDays(fromIso, toIso) {
+      const [y1, m1, d1] = fromIso.split("-").map(Number);
+      const [y2, m2, d2] = toIso.split("-").map(Number);
+      const t1 = Date.UTC(y1, m1 - 1, d1);
+      const t2 = Date.UTC(y2, m2 - 1, d2);
+      return Math.round((t2 - t1) / 86400000);
+    }
+
+    function isoWeekdayZh(iso) {
+      const [y, m, d] = iso.split("-").map(Number);
+      return WK_ZH[new Date(Date.UTC(y, m - 1, d)).getUTCDay()] || "";
+    }
+
+    function formatShortDateMd(iso) {
+      const p = String(iso || "").split("-");
+      if (p.length !== 3) return iso;
+      return `${parseInt(p[1], 10)}/${parseInt(p[2], 10)}`;
+    }
+
+    function isTruck727(truckStr) {
+      const s = String(truckStr || "").trim().toUpperCase();
+      if (!s) return false;
+      if (s === "727") return true;
+      return /(?:^|[^\d])727(?:$|[^\d])/.test(s);
+    }
+
+    function loadHolidayHighlights() {
+      try {
+        const raw = safeStorageGet(STORAGE_HOLIDAY_HL);
+        if (raw) {
+          const arr = JSON.parse(raw);
+          if (Array.isArray(arr)) {
+            const s = new Set(arr.map((x) => String(x || "").trim()).filter(Boolean));
+            if (!s.has("727")) s.add("727");
+            return s;
+          }
+        }
+      } catch (_e) {}
+      return new Set(["727"]);
+    }
+
+    function saveHolidayHighlights() {
+      safeStorageSet(STORAGE_HOLIDAY_HL, JSON.stringify(Array.from(state.holidayHighlights)));
+    }
+
+    function isTruckHighlighted(truckStr) {
+      const t = String(truckStr || "").trim();
+      if (!t) return false;
+      if (state.holidayHighlights.has(t)) return true;
+      if (state.holidayHighlights.has("727") && isTruck727(t)) return true;
+      return false;
+    }
+
+    function toggleHolidayHighlight(truckStr) {
+      const t = String(truckStr || "").trim();
+      if (!t) return;
+      if (isTruck727(t)) {
+        showToast("727 為默認醒目標記車輛");
+        return;
+      }
+      if (state.holidayHighlights.has(t)) {
+        state.holidayHighlights.delete(t);
+        showToast(`已取消 ${t} 醒目標記`);
+      } else {
+        state.holidayHighlights.add(t);
+        showToast(`⭐ 已將 ${t} 加入醒目標記及倒數`);
+      }
+      saveHolidayHighlights();
+      updateTopbarHolidayPill();
+      renderHolidayModal();
+    }
+
+    function saveHolidayDataToStorage(data) {
+      try {
+        safeStorageSet(STORAGE_HOLIDAY_DATA, JSON.stringify(data));
+      } catch (_e) {}
+    }
+
+    function loadHolidayDataFromStorage() {
+      try {
+        const raw = safeStorageGet(STORAGE_HOLIDAY_DATA);
+        if (!raw) return null;
+        const obj = JSON.parse(raw);
+        if (obj && Array.isArray(obj.entries)) return obj;
+      } catch (_e) {}
+      return null;
+    }
+
+    async function saveHolidayWorkbookBytes(fileName, arrayBuffer, sheetName) {
+      const u8 = toUint8Copy(arrayBuffer);
+      if (!u8 || !u8.byteLength) return;
+      try {
+        const db = await openFileDb();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(IDB_STORE, "readwrite");
+          tx.objectStore(IDB_STORE).put({ name: fileName, data: u8, sheetName: sheetName || "", savedAt: Date.now() }, IDB_HOLIDAY_KEY);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      } catch (_e) {}
+    }
+
+    async function loadHolidayWorkbookBytes() {
+      try {
+        const db = await openFileDb();
+        return await new Promise((resolve, reject) => {
+          const tx = db.transaction(IDB_STORE, "readonly");
+          const req = tx.objectStore(IDB_STORE).get(IDB_HOLIDAY_KEY);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => reject(req.error);
+        });
+      } catch (_e) { return null; }
+    }
+
+    // ---- Smart Multi-Layout Holiday Excel Parser ----
+    const EN_MONTH_MAP = {
+      jan: 1, january: 1, feb: 2, february: 2, mar: 3, march: 3, apr: 4, april: 4,
+      may: 5, jun: 6, june: 6, jul: 7, july: 7, aug: 8, august: 8,
+      sep: 9, sept: 9, september: 9, oct: 10, october: 10, nov: 11, november: 11, dec: 12, december: 12,
+    };
+
+    function inferHolidayYearMonth(rows, sheetName, fileName) {
+      const now = new Date();
+      let year = now.getFullYear();
+      let month = now.getMonth() + 1;
+      const probes = [String(sheetName || ""), String(fileName || "")];
+      for (let i = 0; i < Math.min(rows.length, 6); i++) {
+        const rowTxt = (rows[i].cells || []).filter(Boolean).slice(0, 12).join(" ");
+        if (rowTxt) probes.push(rowTxt);
+      }
+      for (const p of probes) {
+        let m = p.match(/(20\d{2})\s*[-/年._]\s*(1[0-2]|0?[1-9])(?:\s*月|$|[^\d])/);
+        if (m) return { year: parseInt(m[1], 10), month: parseInt(m[2], 10) };
+        m = p.match(/(20\d{2})(1[0-2]|0[1-9])(?!\d)/);
+        if (m) return { year: parseInt(m[1], 10), month: parseInt(m[2], 10) };
+        m = p.match(/\b(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\b[\s\-_/]*(20\d{2})?/i);
+        if (m) {
+          month = EN_MONTH_MAP[m[1].toLowerCase()] || month;
+          if (m[2]) year = parseInt(m[2], 10);
+          return { year, month };
+        }
+        m = p.match(/(?:^|[^\d])(1[0-2]|0?[1-9])\s*月/);
+        if (m) {
+          month = parseInt(m[1], 10);
+          const ym = p.match(/(20\d{2})/);
+          if (ym) year = parseInt(ym[1], 10);
+          return { year, month };
+        }
+      }
+      return { year, month };
+    }
+
+    function validIsoDate(y, m, d) {
+      if (!Number.isFinite(y) || !Number.isFinite(m) || !Number.isFinite(d)) return "";
+      if (y < 2000 || y > 2099 || m < 1 || m > 12 || d < 1 || d > 31) return "";
+      const dt = new Date(Date.UTC(y, m - 1, d));
+      if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== m - 1 || dt.getUTCDate() !== d) return "";
+      return `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+    }
+
+    function parseHolidayDateVal(raw, fbYear, fbMonth, allowBareDay = false) {
+      const s = String(raw == null ? "" : raw).trim();
+      if (!s) return "";
+      // Excel serial date (roughly 2000..2099 -> 36526..73050)
+      if (/^\d{5}(?:\.\d+)?$/.test(s)) {
+        const num = Number(s);
+        if (num >= 36526 && num <= 73050) {
+          const dt = new Date(Date.UTC(1899, 11, 30) + Math.floor(num) * 86400000);
+          return validIsoDate(dt.getUTCFullYear(), dt.getUTCMonth() + 1, dt.getUTCDate());
+        }
+      }
+      // YYYY-MM-DD or YYYY/MM/DD or YYYY年M月D日
+      let m = s.match(/(20\d{2})\s*[-/年.]\s*(\d{1,2})\s*[-/月.]\s*(\d{1,2})/);
+      if (m) return validIsoDate(parseInt(m[1], 10), parseInt(m[2], 10), parseInt(m[3], 10));
+      // DD/MM/YYYY or DD-MM-YYYY (HK style)
+      m = s.match(/^(\d{1,2})\s*[-/.]\s*(\d{1,2})\s*[-/.]\s*(20\d{2})/);
+      if (m) {
+        const a = parseInt(m[1], 10), b = parseInt(m[2], 10), y = parseInt(m[3], 10);
+        if (a > 12) return validIsoDate(y, b, a);
+        if (b > 12) return validIsoDate(y, a, b);
+        return validIsoDate(y, b, a);
+      }
+      // M月D日
+      m = s.match(/(\d{1,2})\s*月\s*(\d{1,2})\s*日?/);
+      if (m) return validIsoDate(fbYear, parseInt(m[1], 10), parseInt(m[2], 10));
+      // D-MMM or MMM-D (e.g. 25-Dec, Dec 25)
+      m = s.match(/^(\d{1,2})[\s\-/]+(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*(?:[\s\-/]+(20\d{2}))?/i);
+      if (m) return validIsoDate(m[3] ? parseInt(m[3], 10) : fbYear, EN_MONTH_MAP[m[2].toLowerCase()], parseInt(m[1], 10));
+      m = s.match(/^(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*[\s\-/]+(\d{1,2})(?:[\s,]+(20\d{2}))?/i);
+      if (m) return validIsoDate(m[3] ? parseInt(m[3], 10) : fbYear, EN_MONTH_MAP[m[1].toLowerCase()], parseInt(m[2], 10));
+      // M/D or D/M without year
+      m = s.match(/^(\d{1,2})\s*[-/]\s*(\d{1,2})(?:\s*[\(（].*[\)）])?$/);
+      if (m) {
+        const a = parseInt(m[1], 10), b = parseInt(m[2], 10);
+        if (a === fbMonth && b >= 1 && b <= 31) return validIsoDate(fbYear, a, b);
+        if (b === fbMonth && a >= 1 && a <= 31) return validIsoDate(fbYear, b, a);
+        if (a > 12) return validIsoDate(fbYear, b, a);
+        return validIsoDate(fbYear, a, b);
+      }
+      // Bare day number 1..31 (for matrix headers)
+      if (allowBareDay) {
+        m = s.match(/^(\d{1,2})(?:\s*(?:日|號|号|\([日一二三四五六]\)|（[日一二三四五六]）))?$/);
+        if (m) {
+          const d = parseInt(m[1], 10);
+          if (d >= 1 && d <= 31) return validIsoDate(fbYear, fbMonth, d);
+        }
+      }
+      return "";
+    }
+
+    function cleanHolidayTruckLabel(raw) {
+      let s = String(raw == null ? "" : raw).trim().replace(/\.0+$/, "");
+      if (!s) return "";
+      if (/^(?:total|sum|count|合計|總計|小計|備註|remark|date|日期|星期|week|mon|tue|wed|thu|fri|sat|sun|車號|truck|driver|司機|名單|假期)$/i.test(s)) return "";
+      s = s.replace(/^(?:truck\s*(?:no\.?)?|車號|車輛)\s*[:：#]?\s*/i, "").trim();
+      return s;
+    }
+
+    function classifyLeaveCell(raw) {
+      const s = String(raw == null ? "" : raw).trim();
+      if (!s) return "";
+      const u = s.toUpperCase();
+      // Ignore obvious working / empty / non-leave indicators
+      if (/^(?:0|-|—|–|_|\/|\\|N\/A|NA|NIL|ON|W|WORK|WORKING|DUTY|SHIFT|AM|PM|FULL|返|工|返工|上班|出車|正常|開工)$/.test(u)) return "";
+      // Pure numbers > 1 are usually counts/totals, not leave markers
+      if (/^\d+(?:\.\d+)?$/.test(s) && s !== "1") return "";
+      // Explicit leave / holiday keywords
+      if (/(?:OFF|AL|SL|SH|PH|RD|VL|ML|CL|PL|NPL|HL|REST|LEAVE|HOL|休|假|放|紅日|例|年|病|補|事假|大假|勞工|公眾|✓|✔|√|●|★|^O$|^R$|^X$|^1$)/i.test(s)) {
+        if (/^(?:✓|✔|√|●|★|X|1|O)$/i.test(s)) return "放假";
+        return s;
+      }
+      return "";
+    }
+
+    function parseHolidaySheetRows(rows, sheetName, fileName) {
+      const { year: fbYear, month: fbMonth } = inferHolidayYearMonth(rows, sheetName, fileName);
+      const rawEntries = [];
+      const addEntry = (truck, date, type) => {
+        const t = cleanHolidayTruckLabel(truck);
+        if (!t || !date) return;
+        rawEntries.push({ truck: t, date, type: String(type || "放假").trim() || "放假" });
+      };
+
+      // ---- Strategy 1: Record Table (Truck col + Date col) ----
+      let recBest = null;
+      for (let i = 0; i < Math.min(rows.length, 10); i++) {
+        const cells = rows[i].cells || [];
+        let truckCol = -1, dateCol = -1, endDateCol = -1, typeCol = -1;
+        for (let c = 0; c < cells.length; c++) {
+          const h = normHeader(cells[c]);
+          if (!h) continue;
+          if (truckCol < 0 && /^(?:truck|truck no\.?|車號|車牌|車輛|司機|driver|fleet|車隊)/.test(h)) truckCol = c;
+          else if (dateCol < 0 && /^(?:date|holiday date|leave date|start date|日期|假期日期|放假日期|開始日期|由)/.test(h)) dateCol = c;
+          else if (endDateCol < 0 && /^(?:end date|to|結束日期|至|完結日期)/.test(h)) endDateCol = c;
+          else if (typeCol < 0 && /^(?:type|leave type|status|remark|remarks|類型|假別|備註|假期類型|原因)/.test(h)) typeCol = c;
+        }
+        if (truckCol >= 0 && dateCol >= 0) {
+          recBest = { headerIdx: i, truckCol, dateCol, endDateCol, typeCol };
+          break;
+        }
+      }
+
+      if (recBest) {
+        for (let i = recBest.headerIdx + 1; i < rows.length; i++) {
+          const cells = rows[i].cells || [];
+          const d1 = parseHolidayDateVal(cells[recBest.dateCol], fbYear, fbMonth, false);
+          const rawTruck = String(cells[recBest.truckCol] || "").trim();
+          if (!d1 || !rawTruck) continue;
+          const typeVal = recBest.typeCol >= 0 ? String(cells[recBest.typeCol] || "").trim() : "放假";
+          const d2 = recBest.endDateCol >= 0 ? parseHolidayDateVal(cells[recBest.endDateCol], fbYear, fbMonth, false) : "";
+          const trucksInCell = rawTruck.split(/[,，、/;\s]+/).map(cleanHolidayTruckLabel).filter(Boolean);
+          const datesToAdd = [d1];
+          if (d2 && d2 >= d1) {
+            const span = Math.min(60, diffCalendarDays(d1, d2));
+            const [y, m, d] = d1.split("-").map(Number);
+            for (let k = 1; k <= span; k++) {
+              const dt = new Date(Date.UTC(y, m - 1, d + k));
+              datesToAdd.push(validIsoDate(dt.getUTCFullYear(), dt.getUTCMonth() + 1, dt.getUTCDate()));
+            }
+          }
+          for (const tk of trucksInCell) {
+            for (const dt of datesToAdd) addEntry(tk, dt, typeVal || "放假");
+          }
+        }
+      }
+
+      // ---- Strategy 2: Matrix Grid (Trucks as Rows × Dates as Columns) ----
+      if (!rawEntries.length) {
+        let bestDateRowIdx = -1;
+        let bestDateCols = [];
+        for (let i = 0; i < Math.min(rows.length, 10); i++) {
+          const cells = rows[i].cells || [];
+          const cols = [];
+          for (let c = 0; c < cells.length; c++) {
+            const iso = parseHolidayDateVal(cells[c], fbYear, fbMonth, true);
+            if (iso) cols.push({ col: c, date: iso });
+          }
+          if (cols.length >= 4 && cols.length > bestDateCols.length) {
+            bestDateCols = cols;
+            bestDateRowIdx = i;
+          }
+        }
+
+        if (bestDateRowIdx >= 0 && bestDateCols.length >= 4) {
+          const firstDateCol = bestDateCols[0].col;
+          // Pick the best truck-label column left of firstDateCol
+          let truckCol = 0;
+          if (firstDateCol > 1) {
+            let bestScore = -1;
+            for (let c = 0; c < firstDateCol; c++) {
+              let sc = 0;
+              for (let r = bestDateRowIdx + 1; r < Math.min(rows.length, bestDateRowIdx + 30); r++) {
+                const v = String((rows[r].cells || [])[c] || "").trim();
+                if (/\d{2,4}/.test(v)) sc += 3;
+                else if (v) sc += 1;
+              }
+              if (sc > bestScore) { bestScore = sc; truckCol = c; }
+            }
+          }
+
+          for (let r = bestDateRowIdx + 1; r < rows.length; r++) {
+            const cells = rows[r].cells || [];
+            const truckRaw = cleanHolidayTruckLabel(cells[truckCol]);
+            if (!truckRaw) continue;
+            // Skip weekday sub-header row (一 二 三 四 五 六 日)
+            if (/^(?:星期|day|week|mon|tue|wed|thu|fri|sat|sun)$/i.test(truckRaw)) continue;
+            for (const { col, date } of bestDateCols) {
+              const lv = classifyLeaveCell(cells[col]);
+              if (lv) addEntry(truckRaw, date, lv);
+            }
+          }
+        }
+      }
+
+      // ---- Strategy 3: Inverse Matrix / Date-per-Row (Dates in Col A/B, Trucks in Header OR Truck Numbers in Row Cells) ----
+      if (!rawEntries.length) {
+        const dateRows = [];
+        for (let r = 0; r < rows.length; r++) {
+          const cells = rows[r].cells || [];
+          for (let c = 0; c < Math.min(3, cells.length); c++) {
+            const iso = parseHolidayDateVal(cells[c], fbYear, fbMonth, false);
+            if (iso) { dateRows.push({ r, dateCol: c, date: iso }); break; }
+          }
+        }
+        if (dateRows.length >= 2) {
+          const firstR = dateRows[0].r;
+          const dCol = dateRows[0].dateCol;
+          // Check if row above has truck headers
+          const hdrCells = firstR > 0 ? (rows[firstR - 1].cells || []) : [];
+          const truckCols = [];
+          for (let c = dCol + 1; c < hdrCells.length; c++) {
+            const tk = cleanHolidayTruckLabel(hdrCells[c]);
+            if (tk && /\d{2,4}/.test(tk)) truckCols.push({ col: c, truck: tk });
+          }
+          if (truckCols.length >= 2) {
+            for (const { r, date } of dateRows) {
+              const cells = rows[r].cells || [];
+              for (const { col, truck } of truckCols) {
+                const lv = classifyLeaveCell(cells[col]);
+                if (lv) addEntry(truck, date, lv);
+              }
+            }
+          } else {
+            // Cells right of the date list the off truck numbers directly (e.g. "727, 728" or one truck per cell)
+            for (const { r, dateCol, date } of dateRows) {
+              const cells = rows[r].cells || [];
+              for (let c = dateCol + 1; c < cells.length; c++) {
+                const txt = String(cells[c] || "").trim();
+                if (!txt) continue;
+                const tokens = txt.split(/[,，、/;\s]+/).map(cleanHolidayTruckLabel).filter((x) => x && /\d{2,4}/.test(x));
+                for (const tk of tokens) addEntry(tk, date, "放假");
+              }
+            }
+          }
+        }
+      }
+
+      // Deduplicate & sort
+      const dedupMap = new Map();
+      for (const e of rawEntries) {
+        const key = `${e.truck}__${e.date}`;
+        if (!dedupMap.has(key)) dedupMap.set(key, e);
+      }
+      const entries = Array.from(dedupMap.values()).sort((a, b) => a.date.localeCompare(b.date) || a.truck.localeCompare(b.truck, undefined, { numeric: true }));
+      const trucks = Array.from(new Set(entries.map((e) => e.truck))).sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" }));
+      const months = Array.from(new Set(entries.map((e) => e.date.slice(0, 7)))).sort();
+
+      return { entries, trucks, months };
+    }
+
+    function getTruckHolidayStats(truckKey, entries) {
+      const today = getLocalTodayIso();
+      const list = (entries || []).filter((e) => e.truck === truckKey).sort((a, b) => a.date.localeCompare(b.date));
+      const upcoming = list.filter((e) => e.date >= today);
+      const next = upcoming.length ? upcoming[0] : null;
+      const daysLeft = next ? diffCalendarDays(today, next.date) : null;
+      const past = list.filter((e) => e.date < today);
+      const lastPast = past.length ? past[past.length - 1] : null;
+      return { truck: truckKey, all: list, upcoming, next, daysLeft, lastPast };
+    }
+
+    function getHighlightedTruckList(data) {
+      const trucksInData = (data && Array.isArray(data.trucks)) ? data.trucks : [];
+      const out = [];
+      const seen = new Set();
+      // 1) 727 (or matching 727 code in table) ALWAYS first
+      const match727 = trucksInData.filter((t) => isTruck727(t));
+      if (match727.length) {
+        for (const t of match727) { out.push(t); seen.add(t); }
+      } else {
+        out.push("727");
+        seen.add("727");
+      }
+      // 2) User-selected highlighted trucks
+      for (const t of state.holidayHighlights) {
+        if (seen.has(t) || isTruck727(t)) continue;
+        out.push(t);
+        seen.add(t);
+      }
+      return out;
+    }
+
+    function updateTopbarHolidayPill() {
+      if (!el.topbarHolidayPill) return;
+      const data = state.holidayData;
+      if (!data || !data.entries || !data.entries.length) {
+        el.topbarHolidayPill.classList.add("hidden");
+        el.topbarHolidayPill.textContent = "";
+        return;
+      }
+      const hlTrucks = getHighlightedTruckList(data);
+      const primary = hlTrucks[0] || "727";
+      const st = getTruckHolidayStats(primary, data.entries);
+      el.topbarHolidayPill.classList.remove("hidden");
+      if (st.daysLeft === 0) {
+        el.topbarHolidayPill.classList.add("is-today");
+        el.topbarHolidayPill.textContent = `${primary} 今日放假!`;
+      } else if (st.daysLeft !== null) {
+        el.topbarHolidayPill.classList.remove("is-today");
+        el.topbarHolidayPill.textContent = `${primary} 仲有${st.daysLeft}日`;
+      } else {
+        el.topbarHolidayPill.classList.remove("is-today");
+        el.topbarHolidayPill.textContent = `${primary} 無剩餘假`;
+      }
+    }
+
+    function renderHolidayModal() {
+      if (!el.holidayContent) return;
+      const data = state.holidayData;
+      const today = getLocalTodayIso();
+
+      if (!data || !data.entries) {
+        el.holidayContent.innerHTML =
+          `<div class="h-empty-box">` +
+            `<div style="font-size:38px;margin-bottom:8px;">📅</div>` +
+            `<div style="font-size:16px;font-weight:800;color:var(--navy);margin-bottom:5px;">未匯入車隊假期表 Excel</div>` +
+            `<div style="font-size:12.5px;line-height:1.5;margin-bottom:14px;">支援自動辨識「車號×日期矩陣表」、「日期＋車號紀錄表」及「月曆排假表」，自動醒目標示 <strong>727</strong> 假期並計算倒數日數。<br/>匯入後關閉重啟唔會清空，直至匯入新表格先會覆蓋。</div>` +
+            `<button type="button" class="btn btn-orange" id="holidayEmptyImportBtn">📅 揀選假期表 Excel</button>` +
+          `</div>`;
+        const b = document.getElementById("holidayEmptyImportBtn");
+        if (b) b.addEventListener("click", () => el.holidayFileInput.click());
+        return;
+      }
+
+      // 1) Import status & sheet selector bar
+      const sheetOpts = (data.sheetNames && data.sheetNames.length > 1)
+        ? `<select id="holidaySheetSel" class="holiday-sheet-sel" aria-label="切換假期表工作表">${data.sheetNames.map((sn) => `<option value="${htmlEsc(sn)}"${sn === data.sheetName ? " selected" : ""}>${htmlEsc(sn)}</option>`).join("")}</select>`
+        : "";
+      const importBarHtml =
+        `<div class="holiday-import-bar">` +
+          `<div class="holiday-import-meta">` +
+            `<span>📅 ${htmlEsc(data.fileName || "假期表.xlsx")}</span>` +
+            `<span class="meta-tag">${data.trucks.length} 車・${data.entries.length} 筆假期</span>` +
+          `</div>` +
+          `<div class="holiday-import-actions">` +
+            sheetOpts +
+            `<button type="button" class="btn btn-outline btn-sm" id="holidayReimportBtn">📅 換新表</button>` +
+          `</div>` +
+        `</div>`;
+
+      // 2) Countdown cards for 727 + highlighted trucks
+      const hlTrucks = getHighlightedTruckList(data);
+      const cdCardsHtml = hlTrucks.map((tk) => {
+        const st = getTruckHolidayStats(tk, data.entries);
+        const is727 = isTruck727(tk);
+        let cardCls = "h-cd-card";
+        let bigTxt = "";
+        let subTxt = "";
+        if (st.daysLeft === 0) {
+          cardCls += " is-today";
+          bigTxt = "🎉 今日放假！";
+          subTxt = `${formatShortDateMd(st.next.date)} (${isoWeekdayZh(st.next.date)}) · ${st.next.type}${st.upcoming.length > 1 ? `｜餘 ${st.upcoming.length - 1} 日` : ""}`;
+        } else if (st.daysLeft === 1) {
+          bigTxt = "🔥 仲有 1 日放假";
+          subTxt = `明日 ${formatShortDateMd(st.next.date)} (${isoWeekdayZh(st.next.date)}) · ${st.next.type}｜共餘 ${st.upcoming.length} 日`;
+        } else if (st.daysLeft !== null) {
+          bigTxt = `⏳ 仲有 ${st.daysLeft} 日放假`;
+          subTxt = `下次 ${formatShortDateMd(st.next.date)} (${isoWeekdayZh(st.next.date)}) · ${st.next.type}｜共餘 ${st.upcoming.length} 日`;
+        } else {
+          cardCls += " is-none";
+          bigTxt = st.all.length ? "本表已無未來假期" : "本表未見此車假期";
+          subTxt = st.lastPast ? `上次：${formatShortDateMd(st.lastPast.date)} (${isoWeekdayZh(st.lastPast.date)})` : "請確認表格或切換工作表";
+        }
+        return `<div class="${cardCls}">` +
+          `<div class="h-cd-top">` +
+            `<span>⭐ ${htmlEsc(tk)}${is727 ? "（默認）" : ""}</span>` +
+            `<span>共 ${st.all.length} 日</span>` +
+          `</div>` +
+          `<div class="h-cd-big">${bigTxt}</div>` +
+          `<div class="h-cd-sub">${htmlEsc(subTxt)}</div>` +
+        `</div>`;
+      }).join("");
+
+      // 3) Search + View Toggle + Truck Chips
+      const q = String(state.holidaySearch || "").trim().toLowerCase();
+      const sortedTrucks = data.trucks.slice().sort((a, b) => {
+        const a727 = isTruck727(a) ? 0 : 1, b727 = isTruck727(b) ? 0 : 1;
+        if (a727 !== b727) return a727 - b727;
+        const aH = isTruckHighlighted(a) ? 0 : 1, bH = isTruckHighlighted(b) ? 0 : 1;
+        if (aH !== bH) return aH - bH;
+        return a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" });
+      });
+      const filteredTrucks = sortedTrucks.filter((t) => !q || t.toLowerCase().includes(q));
+
+      const controlsHtml =
+        `<div class="holiday-controls">` +
+          `<input id="holidaySearchInp" type="search" class="holiday-search-inp" value="${htmlEsc(state.holidaySearch)}" placeholder="搜尋其他車號（例：727、728…）" autocomplete="off" />` +
+          `<div class="seg-group">` +
+            `<button type="button" class="seg-btn${state.holidayView === "list" ? " active" : ""}" data-hview="list">📋 列表</button>` +
+            `<button type="button" class="seg-btn${state.holidayView === "cal" ? " active" : ""}" data-hview="cal">🗓 月曆</button>` +
+          `</div>` +
+        `</div>`;
+
+      const chipsHtml =
+        `<div class="holiday-chip-bar">` +
+          `<button type="button" class="h-truck-chip${!state.holidaySelectedTruck ? " active" : ""}" data-hchip="">全部 (${filteredTrucks.length})</button>` +
+          filteredTrucks.map((t) => {
+            const hl = isTruckHighlighted(t);
+            const act = state.holidaySelectedTruck === t;
+            return `<button type="button" class="h-truck-chip${hl ? " is-hl" : ""}${act ? " active" : ""}" data-hchip="${htmlEsc(t)}">${hl ? "⭐ " : ""}${htmlEsc(t)}</button>`;
+          }).join("") +
+        `</div>`;
+
+      // 4) Main Body: List View or Calendar View
+      let mainViewHtml = "";
+      if (state.holidayView === "list") {
+        const displayTrucks = state.holidaySelectedTruck
+          ? filteredTrucks.filter((t) => t === state.holidaySelectedTruck)
+          : filteredTrucks;
+        if (!displayTrucks.length) {
+          mainViewHtml = `<div class="h-empty-box" style="padding:18px;">搵唔到符合「${htmlEsc(state.holidaySearch)}」嘅車號假期紀錄。</div>`;
+        } else {
+          mainViewHtml = displayTrucks.map((tk) => {
+            const st = getTruckHolidayStats(tk, data.entries);
+            const is727 = isTruck727(tk);
+            const isHl = isTruckHighlighted(tk);
+            const cdTag = st.daysLeft === 0
+              ? `<span class="mini-prog unload full">🎉 今日放假</span>`
+              : (st.daysLeft !== null
+                ? `<span class="mini-prog load${isHl ? "" : ""}">⏳ 仲有 ${st.daysLeft} 日</span>`
+                : `<span class="mini-prog exempt">已過完</span>`);
+            const hlBtn = is727
+              ? `<span class="h-hl-btn is-on" title="727 默認醒目標記">⭐ 默認醒目</span>`
+              : `<button type="button" class="h-hl-btn${isHl ? " is-on" : ""}" data-h-hl="${htmlEsc(tk)}">${isHl ? "⭐ 已醒目標記" : "☆ 加入醒目標記"}</button>`;
+            const datePills = st.all.map((e) => {
+              const dDiff = diffCalendarDays(today, e.date);
+              let pCls = "h-date-pill";
+              let relTxt = "";
+              if (dDiff === 0) { pCls += " is-today"; relTxt = "今日"; }
+              else if (dDiff === 1) { pCls += isHl ? " is-hl-item" : ""; relTxt = "明日"; }
+              else if (dDiff > 1) { pCls += isHl ? " is-hl-item" : ""; relTxt = `${dDiff}日後`; }
+              else { pCls += " is-past"; relTxt = "已過"; }
+              const typeSub = (e.type && e.type !== "放假") ? ` ${e.type}` : "";
+              return `<span class="${pCls}">${formatShortDateMd(e.date)} (${isoWeekdayZh(e.date)})${htmlEsc(typeSub)} <span class="h-date-rel">${relTxt}</span></span>`;
+            }).join("");
+
+            return `<div class="h-truck-card${isHl ? " is-hl" : ""}${is727 ? " is-727" : ""}">` +
+              `<div class="h-truck-head">` +
+                `<div class="h-truck-title">` +
+                  `<span>${isHl ? "⭐ " : "🚚 "}${htmlEsc(tk)}</span>` +
+                  cdTag +
+                  `<span class="meta-tag">${st.all.length} 日</span>` +
+                `</div>` +
+                hlBtn +
+              `</div>` +
+              `<div class="h-dates-wrap">${datePills}</div>` +
+            `</div>`;
+          }).join("");
+        }
+      } else {
+        // Calendar View
+        const months = data.months && data.months.length ? data.months : [today.slice(0, 7)];
+        if (!state.holidayCalMonth || !months.includes(state.holidayCalMonth)) {
+          state.holidayCalMonth = months.includes(today.slice(0, 7)) ? today.slice(0, 7) : months[0];
+        }
+        const mIdx = months.indexOf(state.holidayCalMonth);
+        const [cy, cm] = state.holidayCalMonth.split("-").map(Number);
+        const firstDow = new Date(Date.UTC(cy, cm - 1, 1)).getUTCDay();
+        const daysInMonth = new Date(Date.UTC(cy, cm, 0)).getUTCDate();
+
+        const dayMap = new Map();
+        const visibleSet = new Set(state.holidaySelectedTruck ? [state.holidaySelectedTruck] : filteredTrucks);
+        for (const e of data.entries) {
+          if (!e.date.startsWith(state.holidayCalMonth + "-")) continue;
+          if (!visibleSet.has(e.truck)) continue;
+          if (!dayMap.has(e.date)) dayMap.set(e.date, []);
+          dayMap.get(e.date).push(e);
+        }
+
+        let cellsHtml = WK_ZH.map((w) => `<div class="h-cal-dow">${w}</div>`).join("");
+        for (let b = 0; b < firstDow; b++) cellsHtml += `<div class="h-cal-cell empty"></div>`;
+        for (let d = 1; d <= daysInMonth; d++) {
+          const iso = validIsoDate(cy, cm, d);
+          const list = dayMap.get(iso) || [];
+          const hlList = list.filter((x) => isTruckHighlighted(x.truck));
+          const cls = `h-cal-cell${iso === today ? " is-today" : ""}${hlList.length ? " has-hl" : ""}${state.holidayCalSelectedDate === iso ? " is-selected" : ""}`;
+          let tagsHtml = "";
+          if (hlList.length) {
+            tagsHtml += hlList.slice(0, 2).map((x) => `<span class="h-cal-tag is-hl">${htmlEsc(x.truck)}</span>`).join("");
+          }
+          const othersCnt = list.length - hlList.length;
+          if (othersCnt > 0) {
+            tagsHtml += `<span class="h-cal-tag">+${othersCnt}車</span>`;
+          }
+          cellsHtml += `<div class="${cls}" data-hcal-date="${iso}"><span class="h-cal-day">${d}</span>${tagsHtml}</div>`;
+        }
+
+        let selDetailHtml = "";
+        if (state.holidayCalSelectedDate && state.holidayCalSelectedDate.startsWith(state.holidayCalMonth + "-")) {
+          const selList = (dayMap.get(state.holidayCalSelectedDate) || []).slice().sort((a, b) => (isTruckHighlighted(a.truck) ? 0 : 1) - (isTruckHighlighted(b.truck) ? 0 : 1));
+          const selDate = state.holidayCalSelectedDate;
+          const dDiff = diffCalendarDays(today, selDate);
+          const relLbl = dDiff === 0 ? "今日" : (dDiff > 0 ? `${dDiff}日後` : `${Math.abs(dDiff)}日前`);
+          selDetailHtml =
+            `<div class="h-truck-card" style="margin-top:8px;">` +
+              `<div class="h-truck-head">` +
+                `<div class="h-truck-title">📅 ${selDate} (星期${isoWeekdayZh(selDate)}・${relLbl})</div>` +
+                `<span class="meta-tag">${selList.length} 車放假</span>` +
+              `</div>` +
+              `<div class="h-dates-wrap">` +
+                (selList.length
+                  ? selList.map((e) => {
+                      const hl = isTruckHighlighted(e.truck);
+                      return `<span class="h-date-pill${hl ? " is-hl-item" : ""}">${hl ? "⭐ " : ""}${htmlEsc(e.truck)}${e.type && e.type !== "放假" ? ` (${htmlEsc(e.type)})` : ""}</span>`;
+                    }).join("")
+                  : `<span style="font-size:12.5px;color:#64748b;">當日無符合篩選嘅放假車輛</span>`) +
+              `</div>` +
+            `</div>`;
+        }
+
+        mainViewHtml =
+          `<div class="h-cal-box">` +
+            `<div class="h-cal-nav">` +
+              `<button type="button" class="btn btn-outline btn-sm" id="hCalPrevBtn"${mIdx <= 0 ? " disabled" : ""}>◀ 上月</button>` +
+              `<span>${cy}年${cm}月</span>` +
+              `<button type="button" class="btn btn-outline btn-sm" id="hCalNextBtn"${mIdx >= months.length - 1 ? " disabled" : ""}>下月 ▶</button>` +
+            `</div>` +
+            `<div class="h-cal-grid">${cellsHtml}</div>` +
+          `</div>` +
+          selDetailHtml;
+      }
+
+      el.holidayContent.innerHTML =
+        importBarHtml +
+        `<div class="holiday-countdown-grid">${cdCardsHtml}</div>` +
+        controlsHtml +
+        chipsHtml +
+        mainViewHtml;
+
+      // Bind events inside Holiday Modal
+      const reimp = document.getElementById("holidayReimportBtn");
+      if (reimp) reimp.addEventListener("click", () => el.holidayFileInput.click());
+
+      const shSel = document.getElementById("holidaySheetSel");
+      if (shSel) {
+        shSel.addEventListener("change", async () => {
+          await switchHolidaySheet(shSel.value);
+        });
+      }
+
+      const sInp = document.getElementById("holidaySearchInp");
+      if (sInp) {
+        sInp.addEventListener("input", () => {
+          state.holidaySearch = sInp.value;
+          const pos = sInp.selectionStart;
+          renderHolidayModal();
+          const refreshed = document.getElementById("holidaySearchInp");
+          if (refreshed) {
+            refreshed.focus();
+            try { refreshed.setSelectionRange(pos, pos); } catch (_e) {}
+          }
+        });
+      }
+
+      el.holidayContent.querySelectorAll("[data-hview]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.holidayView = btn.getAttribute("data-hview") || "list";
+          renderHolidayModal();
+        });
+      });
+
+      el.holidayContent.querySelectorAll("[data-hchip]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const v = btn.getAttribute("data-hchip") || "";
+          state.holidaySelectedTruck = (state.holidaySelectedTruck === v) ? "" : v;
+          renderHolidayModal();
+        });
+      });
+
+      el.holidayContent.querySelectorAll("[data-h-hl]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          toggleHolidayHighlight(btn.getAttribute("data-h-hl"));
+        });
+      });
+
+      el.holidayContent.querySelectorAll("[data-hcal-date]").forEach((cell) => {
+        cell.addEventListener("click", () => {
+          const iso = cell.getAttribute("data-hcal-date");
+          state.holidayCalSelectedDate = (state.holidayCalSelectedDate === iso) ? "" : iso;
+          renderHolidayModal();
+        });
+      });
+
+      const prevBtn = document.getElementById("hCalPrevBtn");
+      const nextBtn = document.getElementById("hCalNextBtn");
+      if (prevBtn || nextBtn) {
+        const months = data.months || [];
+        const curIdx = months.indexOf(state.holidayCalMonth);
+        if (prevBtn) prevBtn.addEventListener("click", () => {
+          if (curIdx > 0) { state.holidayCalMonth = months[curIdx - 1]; state.holidayCalSelectedDate = ""; renderHolidayModal(); }
+        });
+        if (nextBtn) nextBtn.addEventListener("click", () => {
+          if (curIdx < months.length - 1) { state.holidayCalMonth = months[curIdx + 1]; state.holidayCalSelectedDate = ""; renderHolidayModal(); }
+        });
+      }
+    }
+
+    async function loadHolidaySheetByName(wb, sheetName, fileName) {
+      const sheetObj = wb.sheets.find((s) => s.name === sheetName) || wb.sheets[0];
+      if (!sheetObj) return null;
+      const rows = await wb.loadSheetRows(sheetObj);
+      const parsed = parseHolidaySheetRows(rows, sheetObj.name, fileName);
+      return {
+        fileName,
+        sheetName: sheetObj.name,
+        sheetNames: wb.sheets.map((s) => s.name),
+        importedAt: Date.now(),
+        entries: parsed.entries,
+        trucks: parsed.trucks,
+        months: parsed.months,
+      };
+    }
+
+    async function switchHolidaySheet(sheetName) {
+      try {
+        if (!state.holidayWb) {
+          const saved = await loadHolidayWorkbookBytes();
+          if (saved && saved.data) {
+            const u8 = toUint8Copy(saved.data);
+            const isLegacyXls = /\.xls$/i.test(saved.name) && !/\.xlsx$/i.test(saved.name);
+            state.holidayWb = isLegacyXls ? await readWithSheetJsFallback(u8.buffer) : await readXlsxWorkbook(u8.buffer);
+          }
+        }
+        if (!state.holidayWb) { showToast("請重新匯入假期表以切換工作表"); return; }
+        const data = await loadHolidaySheetByName(state.holidayWb, sheetName, (state.holidayData && state.holidayData.fileName) || "假期表.xlsx");
+        if (!data) return;
+        state.holidayData = data;
+        state.holidaySelectedTruck = "";
+        state.holidayCalMonth = "";
+        state.holidayCalSelectedDate = "";
+        saveHolidayDataToStorage(data);
+        updateTopbarHolidayPill();
+        renderHolidayModal();
+        showToast(`已切換工作表：${sheetName}（${data.entries.length} 筆假期）`);
+      } catch (err) {
+        console.error(err);
+        showToast("切換工作表失敗");
+      }
+    }
+
+    async function handleHolidayFile(file) {
+      if (!file) return;
+      try {
+        showToast(`正在解析假期表：${file.name}…`);
+        const ab = await file.arrayBuffer();
+        const isLegacyXls = /\.xls$/i.test(file.name) && !/\.xlsx$/i.test(file.name);
+        let wb;
+        if (isLegacyXls) wb = await readWithSheetJsFallback(ab);
+        else {
+          try { wb = await readXlsxWorkbook(ab); }
+          catch (err) {
+            if (err && err.message === "NO_DECOMPRESSION_STREAM") wb = await readWithSheetJsFallback(ab);
+            else throw err;
+          }
+        }
+        state.holidayWb = wb;
+
+        // Pick the sheet with the most parsed holiday entries
+        let bestData = null;
+        for (const sh of wb.sheets) {
+          const cand = await loadHolidaySheetByName(wb, sh.name, file.name);
+          if (cand && (!bestData || cand.entries.length > bestData.entries.length)) {
+            bestData = cand;
+          }
+        }
+        if (!bestData || !bestData.entries.length) {
+          showToast("未喺表格中識別到假期紀錄，請確認包含車號同日期");
+          return;
+        }
+        state.holidayData = bestData;
+        state.holidaySelectedTruck = "";
+        state.holidaySearch = "";
+        state.holidayCalMonth = "";
+        state.holidayCalSelectedDate = "";
+        saveHolidayDataToStorage(bestData);
+        saveHolidayWorkbookBytes(file.name, ab, bestData.sheetName);
+        updateTopbarHolidayPill();
+        renderHolidayModal();
+        showToast(`✅ 已匯入假期表：${bestData.trucks.length} 車・${bestData.entries.length} 筆假期（已永久保存）`);
+      } catch (err) {
+        console.error(err);
+        showToast("讀取假期表失敗：" + (err && err.message ? err.message : "請確認係有效 .xlsx"));
+      } finally {
+        if (el.holidayFileInput) el.holidayFileInput.value = "";
+      }
+    }
+
+    let holidaySwipeCloseTimer = null;
+    function resetHolidaySheetMotion() {
+      if (holidaySwipeCloseTimer) { clearTimeout(holidaySwipeCloseTimer); holidaySwipeCloseTimer = null; }
+      const sheet = el.holidayOverlay.querySelector(".holiday-sheet");
+      if (sheet) {
+        sheet.classList.remove("is-swiping", "is-returning", "is-closing");
+        sheet.style.transform = "";
+      }
+      el.holidayOverlay.style.background = "";
+    }
+
+    function openHolidayModal() {
+      stopActiveVoiceRec(true);
+      state.holidayModalOpen = true;
+      el.holidayOverlay.classList.remove("hidden");
+      syncModalBodyLock();
+      renderHolidayModal();
+    }
+
+    function closeHolidayModal() {
+      resetHolidaySheetMotion();
+      state.holidayModalOpen = false;
+      el.holidayOverlay.classList.add("hidden");
+      syncModalBodyLock();
+    }
+
+    el.openHolidayBtn.addEventListener("click", openHolidayModal);
+    el.holidayCloseBtn.addEventListener("click", closeHolidayModal);
+    el.holidayImportHeadBtn.addEventListener("click", () => el.holidayFileInput.click());
+    el.holidayFileInput.addEventListener("change", (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (f) handleHolidayFile(f);
+    });
+    el.holidayOverlay.addEventListener("click", (e) => { if (e.target === el.holidayOverlay) closeHolidayModal(); });
+    attachLeftToRightSwipe({
+      overlay: el.holidayOverlay,
+      sheet: el.holidayOverlay.querySelector(".holiday-sheet"),
+      isOpenFn: () => state.holidayModalOpen,
+      onClose: closeHolidayModal,
+      setTimer: (t) => { holidaySwipeCloseTimer = t; },
+    });
+
+    // Restore persisted holiday schedule & highlights immediately on startup (never cleared until new file imported)
+    state.holidayHighlights = loadHolidayHighlights();
+    state.holidayData = loadHolidayDataFromStorage();
+    updateTopbarHolidayPill();
+
+        applyViewMode();
       if (state.focusStopKey) renderFocusModal();
       if (state.stockModalOpen) renderStockModal();
     }
@@ -10737,6 +12050,7 @@
         if (voiceRecState) stopActiveVoiceRec(true);
         else if (dragState) finishDrag(false);
         else if (state.reportToolOpen) closeReportToolModal();
+        else if (state.holidayModalOpen) closeHolidayModal();
         else if (state.ikeaToolOpen) closeIkeaToolModal();
         else if (state.focusStopKey) closeFocusModal();
         else if (state.stockModalOpen) closeStockModal();
