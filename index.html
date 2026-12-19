@@ -10,7 +10,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#0f2c4c" />
   <link rel="apple-touch-icon" href="IMG_1523.jpeg" />
-  <title>MoMo Tools (v12.45 補丁)</title>
+  <title>MoMo Tools (v12.47 補丁)</title>
   <style>
     :root {
       --navy: #0f2c4c;
@@ -1378,7 +1378,7 @@
       font-family: inherit; cursor: pointer; touch-action: manipulation;
     }
     .m-pill-btn.call { background: #eff6ff; border-color: #93c5fd; color: #1d4ed8; }
-    /* ========= v12.45 Called Phone (Grey) & Voice Appointment Time Bar ========= */
+    /* ========= v12.47 Called Phone (Grey) & Voice Appointment Time Bar ========= */
     .call-btn-group {
       display: inline-flex;
       align-items: center;
@@ -1728,7 +1728,7 @@
       animation: jumpFlashPulse 0.95s ease-out;
     }
 
-    /* ========= v12.45 Focus & Stock Modal Swipe Left-to-Right Exit ========= */
+    /* ========= v12.47 Focus & Stock Modal Swipe Left-to-Right Exit ========= */
     .focus-sheet,
     .stock-sheet {
       will-change: transform;
@@ -1846,7 +1846,7 @@
     }
     .item-load-btn.lg svg { width: 16px; height: 16px; }
 
-    /* ========= v12.45 Per-Item Stock-Check Quantity Box (0/3, 0/1) ========= */
+    /* ========= v12.47 Per-Item Stock-Check Quantity Box (0/3, 0/1) ========= */
     .item-load-ctrl {
       display: inline-flex;
       align-items: center;
@@ -2013,7 +2013,7 @@
     .mini-prog.exempt { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
     .mini-prog.exempt-asa { background: #eef2ff; color: #3730a3; border: 1px solid #c7d2fe; }
 
-    /* ========= v12.45 SR (收貨) & ASA (客屋存貨) Exempt Badges ========= */
+    /* ========= v12.47 SR (收貨) & ASA (客屋存貨) Exempt Badges ========= */
     .no-load-badge {
       display: inline-flex;
       align-items: center;
@@ -2453,7 +2453,7 @@
     .stock-item-sub { margin-top: 2px; font-size: 11.5px; color: #475569; display: flex; flex-wrap: wrap; gap: 6px; }
 
 
-    /* ========= v12.45 Per-Order 🧸 IKEA Quick-Lookup Tool Button & Modal ========= */
+    /* ========= v12.47 Per-Order 🧸 IKEA Quick-Lookup Tool Button & Modal ========= */
     .ikea-tool-btn {
       font-family: inherit;
       display: inline-flex;
@@ -2683,7 +2683,7 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <h1>MoMo Tools (v12.45 補丁)</h1>
+        <h1>MoMo Tools (v12.47 補丁)</h1>
         <p>@排單路線優化 → 電話已打變灰防重覆 → 錄音轉約客時間（12:00-12:30）→ SR/ASA 免點貨 → 上貨／落貨 → 拖動排序</p>
       </div>
       <div class="badges-row">
@@ -2995,7 +2995,13 @@
       { keys: ["fo tan", "火炭"], lat: 22.3955, lng: 114.1980 },
       { keys: ["tai wai", "大圍"], lat: 22.3728, lng: 114.1782 },
       { keys: ["sha tin", "shatin", "沙田"], lat: 22.3820, lng: 114.1880 },
-      { keys: ["ma on shan", "馬鞍山"], lat: 22.4246, lng: 114.2314 },
+      { keys: ["altissimo", "泓碧", "yiu sha", "耀沙路"], lat: 22.4335, lng: 114.2435 },
+      { keys: ["wu kai sha", "烏溪沙", "lok wo sha", "落禾沙", "double cove", "迎海", "silversands"], lat: 22.4292, lng: 114.2438 },
+      { keys: ["ma on shan", "馬鞍山", "whitehead", "白石", "cloudview", "st. barths", "雲海"], lat: 22.4246, lng: 114.2314 },
+      { keys: ["pak shek kok", "白石角", "mayfair by the sea", "逸瓏灣", "providence", "天賦海灣", "ontolo", "朗濤", "st. martin", "雲滙", "solaria", "嘉熙", "the horizon", "海日灣"], lat: 22.4275, lng: 114.2035 },
+      { keys: ["kai tak", "啟德", "cullinan sky", "天璽", "miami quay", "monaco", "the henley", "henley park", "pano harbour", "澐璟", "pavilia forest", "柏蔚森"], lat: 22.3268, lng: 114.2032 },
+      { keys: ["lohas park", "日出康城", "villa garda", "凱柏峰", "wings at sea", "晉海", "sea to sky", "marini", "montara", "malibu", "seasons place"], lat: 22.2955, lng: 114.2712 },
+      { keys: ["so kwun wat", "掃管笏", "grand jete", "飛揚", "oma oma", "oma by the sea", "le pont", "上源", "napa", "starfront", "帝御"], lat: 22.3745, lng: 114.0045 },
       { keys: ["sham tseng", "深井", "碧堤半島"], lat: 22.3672, lng: 114.0615 },
       { keys: ["tsuen wan", "荃灣", "尚翠苑", "樂悠居", "綠楊", "福來", "德華"], lat: 22.3707, lng: 114.1112 },
       { keys: ["tsing yi", "青衣", "mayfiar", "villa esplanada", "偉景", "灝景灣"], lat: 22.3526, lng: 114.1072 },
@@ -3542,6 +3548,167 @@
       ["MUI WO", "梅窩"],
       ["PUI O", "貝澳"],
       ["MA TIN", "馬田"],
+      // Ma On Shan / Wu Kai Sha / Sha Tin / Tai Wai / Pak Shek Kok
+      ["ALTISSIMO", "泓碧"],
+      ["WU KAI SHA", "烏溪沙"],
+      ["LOK WO SHA", "落禾沙"],
+      ["YIU SHA ROAD", "耀沙路"],
+      ["YIU SHA RD", "耀沙路"],
+      ["SAI SHA ROAD", "西沙路"],
+      ["SAI SHA RD", "西沙路"],
+      ["CHOI SHA STREET", "彩沙街"],
+      ["MA ON SHAN ROAD", "馬鞍山路"],
+      ["NING TAI ROAD", "寧泰路"],
+      ["ON LUK STREET", "鞍祿街"],
+      ["ON CHUN STREET", "鞍駿街"],
+      ["ON YUEN STREET", "鞍源街"],
+      ["HANG TAI ROAD", "恆泰路"],
+      ["HANG HONG STREET", "恆康街"],
+      ["HANG MING STREET", "恆明街"],
+      ["PO TAI STREET", "保泰街"],
+      ["WHITEHEAD", "白石"],
+      ["PAK SHEK KOK", "白石角"],
+      ["FO CHUN ROAD", "科進路"],
+      ["CHONG SAN ROAD", "創新路"],
+      ["FOR SHING ROAD", "科城路"],
+      ["POOK HONG", "博康"],
+      ["VILLA ATHENA", "雅典居"],
+      ["VISTA PARADISO", "聽濤雅苑"],
+      ["MONTE VISTA", "聽濤雅苑"],
+      ["THE WATERSIDE", "雅濤居"],
+      ["VILLA OCEANA", "海濤居"],
+      ["THE WOODSVILLE", "翠擁華庭"],
+      ["THE MET. BLOSSOM", "薈晴"],
+      ["THE MET. ACAPELLA", "薈朗"],
+      ["THE MET. PRISM", "薈蕎"],
+      ["THE MET. SUBLIME", "薈臻"],
+      ["THE MET. DELIGHT", "薈悅"],
+      ["THE MET. FOCUS", "薈點"],
+      ["CASTELLO", "帝堡城"],
+      ["SUI WO COURT", "穗禾苑"],
+      ["KAM CHUN COURT", "錦駿苑"],
+      ["CHUN YEUNG ESTATE", "駿洋邨"],
+      ["SHEK MUN", "石門"],
+      ["SIU LEK YUEN", "小瀝源"],
+      ["YUEN CHAU KOK", "圓洲角"],
+      ["HIN TIN", "顯田"],
+      // Tai Po / North District
+      ["FU TIP ESTATE", "富蝶邨"],
+      ["QUEEN'S HILL ESTATE", "皇后山邨"],
+      ["QUEENS HILL ESTATE", "皇后山邨"],
+      ["SHAN LAI COURT", "山麗苑"],
+      ["PO SHEK WU ESTATE", "寶石湖邨"],
+      ["CHEUNG LUNG WAI ESTATE", "祥龍圍邨"],
+      ["YAN SHING COURT", "欣盛苑"],
+      ["KA SHING COURT", "嘉盛苑"],
+      ["KING SHING COURT", "景盛苑"],
+      ["CHEONG SHING COURT", "昌盛苑"],
+      ["YUNG SHING COURT", "雍盛苑"],
+      ["WING FUK CENTRE", "榮福中心"],
+      ["WING FAI CENTRE", "榮輝中心"],
+      ["LOO WU", "羅湖"],
+      ["KAI TAK", "啟德"],
+      // Tuen Mun / Yuen Long / Tin Shui Wai / Tsuen Wan / Kwai Tsing / Lantau
+      ["GRAND JETE", "飛揚"],
+      ["STARFRONT ROYALE", "帝御"],
+      ["THE CARMEL", "上源"],
+      ["SKYEHI", "上嵐"],
+      ["SIU HONG COURT", "兆康苑"],
+      ["SIU LUN COURT", "兆麟苑"],
+      ["SIU HIN COURT", "兆軒苑"],
+      ["SIU PONG COURT", "兆邦苑"],
+      ["SIU ON COURT", "兆安苑"],
+      ["SIU KWAI COURT", "兆畦苑"],
+      ["SIU WU COURT", "兆湖苑"],
+      ["PO TIN ESTATE", "寶田邨"],
+      ["LUNG YAT ESTATE", "龍逸邨"],
+      ["LONG TIN COURT", "朗天苑"],
+      ["REACH SUMMIT", "尚悅·嶺"],
+      ["YING TUNG ESTATE", "迎東邨"],
+      ["MUN TUNG ESTATE", "滿東邨"],
+      ["YU NGA COURT", "裕雅苑"],
+      ["MA WAN", "馬灣"],
+      ["TING KAU", "汀九"],
+      ["TSING LUNG TAU", "青龍頭"],
+      ["SO KWUN WAT", "掃管笏"],
+      // Kai Tak / Kowloon / Tseung Kwan O / HK Island
+      ["CULLINAN SKY", "天璽·天"],
+      ["THE CULLINAN", "天璽"],
+      ["PANO HARBOUR", "澐璟"],
+      ["THE PAVILIA FOREST", "柏蔚森"],
+      ["PAVILIA FOREST", "柏蔚森"],
+      ["KT MARINA", "啟德海灣"],
+      ["KAI LONG COURT", "啟朗苑"],
+      ["KAI YAN COURT", "啟欣苑"],
+      ["VILLA GARDA", "凱柏峰"],
+      ["WINGS AT SEA", "晉海"],
+      ["CHIU MING COURT", "昭明苑"],
+      ["ON SAU COURT", "安秀苑"],
+      ["ON PAK COURT", "安柏苑"],
+      ["HOI LOK COURT", "凱樂苑"],
+      ["HOI TAT ESTATE", "海達邨"],
+      ["IN ONE", "瑜一"],
+      ["MANTIN HEIGHTS", "皓畋"],
+      ["ULTIMA", "天鑄"],
+      ["CELESTIAL HEIGHTS", "半山壹號"],
+      ["ONE BEACON HILL", "畢架山一號"],
+      ["BAKER CIRCLE", "必嘉坊"],
+      ["THE ARCH", "凱旋門"],
+      ["THE HARBOURSIDE", "君臨天下"],
+      ["SORRENTO", "擎天半島"],
+      ["THE WATERFRONT", "漾日居"],
+      ["THE CORONATION", "御金·國峯"],
+      ["IMPERIAL CULLINAN", "瓏璽"],
+      ["HAMPTON PLACE", "凱帆軒"],
+      ["THE VERTEX", "睿峰"],
+      ["KWUN SHAN COURT", "冠山苑"],
+      ["SOUTHLAND", "晉環"],
+      ["LA MARINA", "揚海"],
+      ["LA MONTAGNE", "海盈山"],
+      ["THE PAVILIA HILL", "柏傲山"],
+      ["VICTORIA HARBOUR", "海璇"],
+      ["MOUNT PAVILIA", "傲瀧"],
+      ["KEI WAH COURT", "驥華苑"],
+      ["TSEUNG KWAN O", "將軍澳"],
+      ["HANG HAU", "坑口"],
+      ["PO LAM", "寶琳"],
+      ["TIU KENG LENG", "調景嶺"],
+      ["SAI KUNG", "西貢"],
+      ["KWUN TONG", "觀塘"],
+      ["LAM TIN", "藍田"],
+      ["YAU TONG", "油塘"],
+      ["KOWLOON BAY", "九龍灣"],
+      ["HUNG HOM", "紅磡"],
+      ["TO KWA WAN", "土瓜灣"],
+      ["HO MAN TIN", "何文田"],
+      ["MONG KOK", "旺角"],
+      ["TAI KOK TSUI", "大角咀"],
+      ["SHAM SHUI PO", "深水埗"],
+      ["CHEUNG SHA WAN", "長沙灣"],
+      ["LAI CHI KOK", "荔枝角"],
+      ["MEI FOO", "美孚"],
+      ["KOWLOON TONG", "九龍塘"],
+      ["WONG TAI SIN", "黃大仙"],
+      ["DIAMOND HILL", "鑽石山"],
+      ["SAN PO KONG", "新蒲崗"],
+      ["TSIM SHA TSUI", "尖沙咀"],
+      ["JORDAN", "佐敦"],
+      ["YAU MA TEI", "油麻地"],
+      ["KENNEDY TOWN", "堅尼地城"],
+      ["SAI YING PUN", "西營盤"],
+      ["SHEUNG WAN", "上環"],
+      ["CENTRAL", "中環"],
+      ["WAN CHAI", "灣仔"],
+      ["CAUSEWAY BAY", "銅鑼灣"],
+      ["TIN HAU", "天后"],
+      ["NORTH POINT", "北角"],
+      ["QUARRY BAY", "鰂魚涌"],
+      ["SAI WAN HO", "西灣河"],
+      ["SHAU KEI WAN", "筲箕灣"],
+      ["CHAI WAN", "柴灣"],
+      ["ABERDEEN", "香港仔"],
+      ["AP LEI CHAU", "鴨脷洲"],
+      ["WONG CHUK HANG", "黃竹坑"],
       ["HONG KONG", "香港"],
     ].sort((a, b) => b[0].length - a[0].length);
 
@@ -3553,6 +3720,10 @@
       "LANTAU RESTRICTED AREA": "大嶼山", "LANTAU": "大嶼山", "DISCOVERY BAY": "愉景灣",
       "KAM TIN": "錦田", "PAT HEUNG": "八鄉", "LAM TEI": "藍地", "SIU LAM": "小欖",
       "PING SHAN": "屏山", "HUNG SHUI KIU": "洪水橋",
+      "MA ON SHAN": "馬鞍山", "WU KAI SHA": "烏溪沙", "PAK SHEK KOK": "白石角",
+      "SAI KUNG": "西貢", "TSEUNG KWAN O": "將軍澳", "LOHAS PARK": "日出康城",
+      "KAI TAK": "啟德", "KWUN TONG": "觀塘", "KOWLOON BAY": "九龍灣",
+      "SO KWUN WAT": "掃管笏", "SHEK MUN": "石門",
     };
     const SHORT_DIST_MAP = {
       TW: "荃灣", YL: "元朗", TM: "屯門", TSW: "天水圍", ST: "沙田", TP: "大埔", SS: "上水", KC: "葵涌", TY: "青衣",
@@ -3703,8 +3874,32 @@
     const ESTATE_KW_RE = /(?:苑|邨|村|花園|廣場|中心|半島|山莊|居|閣|軒|坊|豪庭|名城|天鑄|洋樓|大廈|別墅|樓|薈|岸|灣|峰|悅|築|山|然|頌|御|禧|柏|朗|海|匯|翠|雅)/;
 
     // Filter HK_EN_TO_ZH down to estate/building/village names (excluding pure roads/districts)
-    const HK_NON_ESTATE_ZH_RE = /^(?:香港|新界|九龍|港島|大埔|元朗|屯門|荃灣|青衣|葵涌|葵芳|大窩口|上水|粉嶺|沙田|大圍|火炭|馬鞍山|深井|東涌|西貢|將軍澳|大嶼山|大嶼山南部|洪水橋|天水圍|錦田|八鄉|藍地|小欖|愉景灣|青山灣|梅窩|貝澳|馬田|香港島)$|(?:路|街|道|徑|里|大道|公路)$/;
+    const HK_NON_ESTATE_ZH_RE = /^(?:香港|新界|九龍|港島|香港島|大埔|元朗|屯門|荃灣|青衣|葵涌|葵芳|大窩口|上水|粉嶺|沙田|大圍|火炭|馬鞍山|烏溪沙|落禾沙|白石|白石角|石門|小瀝源|圓洲角|顯田|深井|汀九|青龍頭|馬灣|掃管笏|東涌|西貢|將軍澳|坑口|寶琳|調景嶺|大嶼山|大嶼山南部|洪水橋|天水圍|錦田|八鄉|藍地|小欖|愉景灣|青山灣|梅窩|貝澳|馬田|啟德|觀塘|藍田|油塘|九龍灣|紅磡|土瓜灣|何文田|旺角|大角咀|深水埗|長沙灣|荔枝角|美孚|九龍塘|黃大仙|鑽石山|新蒲崗|尖沙咀|佐敦|油麻地|堅尼地城|西營盤|上環|中環|灣仔|銅鑼灣|天后|北角|鰂魚涌|西灣河|筲箕灣|柴灣|香港仔|鴨脷洲|黃竹坑|羅湖)$|(?:路|街|道|徑|里|大道|公路)$/;
     const HK_ESTATE_EN_TO_ZH = HK_EN_TO_ZH.filter(([, zh]) => !HK_NON_ESTATE_ZH_RE.test(zh));
+
+    const STORAGE_ZH_ESTATE_CACHE = "dispatch_v12_zh_estate_cache";
+    const ZH_ESTATE_CACHE = (() => {
+      try {
+        const raw = safeStorageGet(STORAGE_ZH_ESTATE_CACHE);
+        const obj = raw ? JSON.parse(raw) : {};
+        return (obj && typeof obj === "object") ? obj : {};
+      } catch (_e) { return {}; }
+    })();
+    const zhEstateInFlight = new Set();
+
+    function saveZhEstateCache() {
+      try { safeStorageSet(STORAGE_ZH_ESTATE_CACHE, JSON.stringify(ZH_ESTATE_CACHE)); } catch (_e) {}
+    }
+
+    function getCachedZhEstate(enText) {
+      const k = String(enText || "").trim().toLowerCase();
+      if (!k) return null;
+      const hit = ZH_ESTATE_CACHE[k];
+      if (!hit) return null;
+      if (typeof hit === "string") return { zh: hit, lat: null, lng: null };
+      if (hit && typeof hit.zh === "string" && hit.zh) return hit;
+      return null;
+    }
 
     function translateEstateNameToZh(text) {
       const raw = String(text || "").trim();
@@ -3714,7 +3909,158 @@
           return zh;
         }
       }
+      const cached = getCachedZhEstate(raw);
+      if (cached && cached.zh) return cached.zh;
       return "";
+    }
+
+    async function fetchHkZhEstateOnline(estateName, fullAddr) {
+      const cleanFull = String(fullAddr || "")
+        .replace(/\|?\s*852[-\s]?[2-9]\d{3}[-\s]?\d{4}/g, " ")
+        .replace(/[\(（][^\)）]*[\)）]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+      const queries = Array.from(new Set([
+        cleanFull,
+        String(estateName || "").trim(),
+      ].filter((q) => q.length >= 2)));
+
+      let bestZh = "";
+      let bestLat = null;
+      let bestLng = null;
+
+      // 1) Official Hong Kong Government OGCIO Address Lookup Service (ALS)
+      for (const q of queries) {
+        try {
+          const res = await fetch(`https://www.als.ogcio.gov.hk/lookup?q=${encodeURIComponent(q)}&n=1`, {
+            headers: { Accept: "application/json" },
+          });
+          if (!res.ok) continue;
+          const data = await res.json();
+          const addrObj = data && data.SuggestedAddress && data.SuggestedAddress[0] && data.SuggestedAddress[0].Address;
+          const chi = addrObj && addrObj.PremisesAddress && addrObj.PremisesAddress.ChiPremisesAddress;
+          const geoRaw = addrObj && addrObj.PremisesAddress && addrObj.PremisesAddress.GeospatialInformation;
+          const geoInfo = Array.isArray(geoRaw) ? geoRaw[0] : geoRaw;
+          const lat = geoInfo && Number.isFinite(Number(geoInfo.Latitude)) ? Number(geoInfo.Latitude) : null;
+          const lng = geoInfo && Number.isFinite(Number(geoInfo.Longitude)) ? Number(geoInfo.Longitude) : null;
+          if (lat !== null && lng !== null && lat > 22.1 && lat < 22.6 && lng > 113.8 && lng < 114.5) {
+            bestLat = lat;
+            bestLng = lng;
+          }
+          if (chi && !bestZh) {
+            let zh = "";
+            if (chi.ChiEstate && chi.ChiEstate.EstateName) zh = String(chi.ChiEstate.EstateName).trim();
+            else if (chi.BuildingName) zh = String(chi.BuildingName).trim();
+            else if (chi.ChiVillage && chi.ChiVillage.VillageName) zh = String(chi.ChiVillage.VillageName).trim();
+            zh = zh.replace(/第?[0-9一二三四五六七八九十A-Za-z]+座$/, "").trim();
+            if (zh && /[\u4e00-\u9fff]/.test(zh) && !HK_NON_ESTATE_ZH_RE.test(zh)) {
+              bestZh = zh;
+            }
+          }
+          if (bestLat !== null && bestLng !== null && (bestZh || /[\u4e00-\u9fff]/.test(estateName))) {
+            return { zh: bestZh, lat: bestLat, lng: bestLng };
+          }
+        } catch (_e) {}
+      }
+
+      // 2) Fallback: OpenStreetMap Nominatim (zh-HK)
+      for (const qBase of [String(estateName || "").trim(), cleanFull].filter((x) => x.length >= 2)) {
+        try {
+          const qNom = /(?:香港|Hong Kong)/i.test(qBase) ? qBase : `${qBase} Hong Kong`;
+          const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&accept-language=zh-HK&countrycodes=hk&limit=1&q=${encodeURIComponent(qNom)}`, {
+            headers: { Accept: "application/json" },
+          });
+          if (res.ok) {
+            const arr = await res.json();
+            const item = Array.isArray(arr) && arr[0];
+            if (item) {
+              const cand = String(item.name || (item.display_name || "").split(",")[0] || "").trim();
+              const lat = Number.isFinite(Number(item.lat)) ? Number(item.lat) : null;
+              const lng = Number.isFinite(Number(item.lon)) ? Number(item.lon) : null;
+              if (bestLat === null && lat !== null && lng !== null && lat > 22.1 && lat < 22.6 && lng > 113.8 && lng < 114.5) {
+                bestLat = lat;
+                bestLng = lng;
+              }
+              if (!bestZh && cand && /[\u4e00-\u9fff]/.test(cand) && !HK_NON_ESTATE_ZH_RE.test(cand)) {
+                bestZh = cand;
+              }
+              if (bestLat !== null && bestLng !== null) break;
+            }
+          }
+        } catch (_e) {}
+      }
+
+      if (bestZh || (bestLat !== null && bestLng !== null)) {
+        return { zh: bestZh, lat: bestLat, lng: bestLng };
+      }
+      return null;
+    }
+
+    async function enrichEnglishEstatesAsync(model) {
+      if (!model || !Array.isArray(model.allStops)) return;
+      const targets = model.allStops.filter((s) => {
+        if (!s || !s.geo || !s.geo.label) return false;
+        const needsZh = !/[\u4e00-\u9fff]/.test(s.geo.label) && /[A-Za-z]{2,}/.test(s.geo.label);
+        const needsExactCoords = !s.geo.exactCoords;
+        return needsZh || needsExactCoords;
+      });
+      if (!targets.length) return;
+
+      let updatedAny = false;
+      await Promise.all(targets.map(async (s) => {
+        const origLabel = s.geo.label;
+        const isCustom = Boolean(state.customGeoMap && state.customGeoMap.has(s.key));
+        const cacheKey = origLabel.trim().toLowerCase();
+        const addrCacheKey = `addr::${String(s.addr || "").trim().toLowerCase()}`;
+        if (zhEstateInFlight.has(cacheKey)) return;
+
+        let resolved = getCachedZhEstate(origLabel) || getCachedZhEstate(addrCacheKey);
+        const hasCachedCoords = Boolean(resolved && Number.isFinite(resolved.lat) && Number.isFinite(resolved.lng));
+        if (!resolved || !hasCachedCoords) {
+          zhEstateInFlight.add(cacheKey);
+          try {
+            const fresh = await fetchHkZhEstateOnline(origLabel, isCustom ? origLabel : s.addr);
+            if (fresh && (fresh.zh || (Number.isFinite(fresh.lat) && Number.isFinite(fresh.lng)))) {
+              resolved = {
+                zh: fresh.zh || (resolved && resolved.zh) || "",
+                lat: Number.isFinite(fresh.lat) ? fresh.lat : (resolved ? resolved.lat : null),
+                lng: Number.isFinite(fresh.lng) ? fresh.lng : (resolved ? resolved.lng : null),
+              };
+              ZH_ESTATE_CACHE[cacheKey] = resolved;
+              if (!isCustom) ZH_ESTATE_CACHE[addrCacheKey] = resolved;
+              saveZhEstateCache();
+            }
+          } finally {
+            zhEstateInFlight.delete(cacheKey);
+          }
+        }
+
+        if (resolved && state.baseModel === model) {
+          const gotCoords = Number.isFinite(resolved.lat) && Number.isFinite(resolved.lng);
+          const newLat = gotCoords ? resolved.lat : s.geo.lat;
+          const newLng = gotCoords ? resolved.lng : s.geo.lng;
+          const applyZh = Boolean(!isCustom && resolved.zh && !/[\u4e00-\u9fff]/.test(origLabel));
+          const finalLabel = applyZh ? resolved.zh : s.geo.label;
+          const finalQuery = applyZh ? resolved.zh : s.geo.query;
+          if (gotCoords || applyZh) {
+            s.geo = { ...s.geo, query: finalQuery, label: finalLabel, lat: newLat, lng: newLng, exactCoords: gotCoords || Boolean(s.geo.exactCoords) };
+            if (!isCustom) s.origGeo = { ...s.geo };
+            s.mapUrl = buildPinUrl(s.geo);
+            if (applyZh && s.addrZh) {
+              s.addrZh = s.addrZh.replace(new RegExp(escapeRegExp(origLabel), "gi"), resolved.zh);
+              s.addrFull = `${s.addr}\n（${s.addrZh}）`;
+            }
+            updatedAny = true;
+          }
+        }
+      }));
+
+      if (updatedAny && state.baseModel === model) {
+        model.autoKeys = autoArrangeByPaiDan(model.allStops);
+        model.fastestKeys = autoArrangeFastestNoSlot(model.allStops);
+        renderResultPanel();
+        if (state.focusStopKey) renderFocusModal();
+      }
     }
 
     function extractEstateForMaps(addr, zone) {
@@ -3725,7 +4071,7 @@
       // 1) Verified exact estate match (exact place_id + coords)
       for (const vp of VERIFIED_PLACES) {
         if (vp.keys.some((k) => low.includes(k))) {
-          return { query: vp.name, label: vp.short, place_id: vp.place_id, lat: vp.lat, lng: vp.lng };
+          return { query: vp.name, label: vp.short, place_id: vp.place_id, lat: vp.lat, lng: vp.lng, exactCoords: true };
         }
       }
 
@@ -3999,33 +4345,42 @@
       return encodeURIComponent(String(str || "").trim()).replace(/%20/g, "+");
     }
 
-    function cleanMapsPathSegment(raw) {
-      let s = String(raw || "")
-        .replace(/[\/\\]+/g, " ")
-        .replace(/[·•‧・]/g, "")
-        .replace(/[#?&=|]+/g, " ")
-        .replace(/\s+/g, " ")
-        .trim();
-      if (!s) return "";
-      if (!/(?:香港|Hong Kong)/i.test(s)) {
-        s = /[\u4e00-\u9fff]/.test(s) ? `${s} 香港` : `${s}, Hong Kong`;
+    function formatUniqueCoordParam(pt, usedCoords) {
+      if (!pt) return "";
+      if (Number.isFinite(pt.lat) && Number.isFinite(pt.lng)) {
+        let lat = Number(pt.lat);
+        let lng = Number(pt.lng);
+        // iOS Google Maps fails to render multi-stop routes if two waypoints share identical coordinates.
+        // Nudge collisions by ~18m so every stop resolves uniquely and immediately draws the route + 編輯中途點.
+        let key = `${lat.toFixed(5)},${lng.toFixed(5)}`;
+        let step = 0;
+        while (usedCoords.has(key) && step < 20) {
+          step++;
+          lat += 0.00016;
+          lng += 0.00011;
+          key = `${lat.toFixed(5)},${lng.toFixed(5)}`;
+        }
+        usedCoords.add(key);
+        return `${lat.toFixed(6)}%2C${lng.toFixed(6)}`;
       }
-      return encodeURIComponent(s);
+      const name = String(pt.name || "").trim();
+      if (!name) return "";
+      const q = /(?:香港|Hong Kong)/i.test(name) ? name : `${name} Hong Kong`;
+      return fmtPlus(q);
     }
 
     function buildDirUrl(origin, dest, waypoints) {
-      const stops = [origin, ...(waypoints || []), dest].filter((x) => x && x.name);
-      const segs = [];
-      for (const st of stops) {
-        const seg = cleanMapsPathSegment(st.name);
-        if (!seg) continue;
-        if (segs.length && segs[segs.length - 1] === seg) continue;
-        segs.push(seg);
+      const usedCoords = new Set();
+      const origVal = formatUniqueCoordParam(origin, usedCoords);
+      const destVal = formatUniqueCoordParam(dest, usedCoords);
+      if (!origVal || !destVal) return "";
+      const p = ["api=1", `origin=${origVal}`, `destination=${destVal}`];
+      const wpList = (waypoints || []).map((w) => formatUniqueCoordParam(w, usedCoords)).filter(Boolean);
+      if (wpList.length) {
+        p.push(`waypoints=${wpList.join("%7C")}`);
       }
-      if (segs.length < 2) return "";
-      // Path-based /maps/dir/.../data=!4m2!4m1!3e0 forces iOS Google Maps to render the full driving route
-      // directly with editable waypoints (avoiding the ?api=1 multi-stop search-screen stall on iOS).
-      return `https://www.google.com/maps/dir/${segs.join("/")}/data=!4m2!4m1!3e0`;
+      p.push("travelmode=driving");
+      return "https://www.google.com/maps/dir/?" + p.join("&");
     }
     function buildGpsToTargetDirUrl(gpsCoords, targetPt) {
       const p = ["api=1"];
@@ -4050,6 +4405,8 @@
       const pts = orderedStops.map((s) => ({
         name: s.geo.query || s.geo.label || "",
         place_id: s.geo.place_id || "",
+        lat: s.geo.lat,
+        lng: s.geo.lng,
         short: s.geo.label || s.geo.query,
         seqNo: s.seqNo,
       }));
@@ -5377,7 +5734,7 @@
     function saveApptMap() { if (state.baseModel) safeStorageSet(apptKey(state.baseModel), JSON.stringify(Object.fromEntries(state.apptMap))); }
     function saveCustomGeoMap() { if (state.baseModel) safeStorageSet(geoKey(state.baseModel), JSON.stringify(Object.fromEntries(state.customGeoMap))); }
 
-    // ===================== v12.45 Custom Estate (定位屋苑) Voice & Manual Editor =====================
+    // ===================== v12.47 Custom Estate (定位屋苑) Voice & Manual Editor =====================
     let geoFlashKey = "";
     let geoFlashClearTimer = null;
 
@@ -5423,7 +5780,7 @@
           }
         }
       }
-      stop.geo = { query: clean, label: clean, place_id, lat, lng, isCustom: true };
+      stop.geo = { query: clean, label: clean, place_id, lat, lng, isCustom: true, exactCoords: matchedVerified };
       stop.mapUrl = buildPinUrl(stop.geo);
     }
 
@@ -5475,6 +5832,7 @@
       geoFlashClearTimer = setTimeout(() => { geoFlashKey = ""; }, 1400);
 
       renderResultPanel();
+      enrichEnglishEstatesAsync(state.baseModel);
       if (clean) {
         showToast(`${fromVoice ? "🔖 " : ""}已修改 #${stop.seqNo} 定位屋苑：${clean}`);
       } else {
@@ -5597,7 +5955,7 @@
       });
     }
 
-    // ===================== v12.45 Call Tracking (Grey When Dialed) =====================
+    // ===================== v12.47 Call Tracking (Grey When Dialed) =====================
     function makeCallKey(stopKey, rawDigits) {
       const d = String(rawDigits || "").replace(/\D/g, "");
       return `${stopKey}__${d || "main"}`;
@@ -5669,7 +6027,7 @@
       });
     }
 
-    // ===================== v12.45 Spoken Cantonese/Chinese Time Parser & Real-Time Overwrite Voice Recorder =====================
+    // ===================== v12.47 Spoken Cantonese/Chinese Time Parser & Real-Time Overwrite Voice Recorder =====================
     function zhNumToInt(str) {
       const s = String(str || "").trim();
       if (!s) return NaN;
@@ -5889,7 +6247,7 @@
     let apptFlashKey = "";
     let apptFlashClearTimer = null;
 
-    // ===================== v12.45 Bulletproof Native SpeechRecognition Lifecycle Engine =====================
+    // ===================== v12.47 Bulletproof Native SpeechRecognition Lifecycle Engine =====================
     // Fixes iOS Safari "only 1st recording recognizes" bug:
     // - Never calls stop/abort re-entrantly inside onresult
     // - Tracks native WebKit SpeechRecognition state until onend ACTUALLY fires (strong refs prevent premature GC)
@@ -7532,6 +7890,7 @@
       safeStorageSet(STORAGE_KEY_TRUCK, truckName);
       renderTruckChips();
       renderResultPanel();
+      enrichEnglishEstatesAsync(state.baseModel);
     }
 
     // ===================== Enhanced Drag-and-Drop (Ghost Card + Drop Insertion Bar + Edge Scroll Glow) =====================
