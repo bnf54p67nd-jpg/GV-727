@@ -685,6 +685,15 @@
       flex-direction: column;
       background: #22c7dc;
     }
+    body.reorder-dragging,
+    body.reorder-dragging * {
+      user-select: none !important;
+      -webkit-user-select: none !important;
+      -webkit-touch-callout: none !important;
+    }
+    body.reorder-dragging .reorder-body {
+      overscroll-behavior: contain;
+    }
     .reorder-item {
       background: #22c7dc;
       border-bottom: 1px solid #0e9eb2;
@@ -695,11 +704,15 @@
       gap: 10px;
       user-select: none;
       -webkit-user-select: none;
-      transition: opacity 0.12s, background 0.12s;
+      -webkit-touch-callout: none;
+      transition: opacity 0.12s, background 0.12s, box-shadow 0.12s;
+      will-change: transform;
     }
     .reorder-item.is-rdrag-src {
-      opacity: 0.28;
-      background: #bae6fd;
+      opacity: 0.26;
+      background: #e0f2fe;
+      outline: 2px dashed #0369a1;
+      outline-offset: -3px;
     }
     .reorder-left {
       flex: 1;
@@ -790,38 +803,43 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 44px;
-      height: 54px;
+      width: 50px;
+      min-height: 58px;
       color: #dc2626;
       background: transparent;
       border: none;
       cursor: grab;
       touch-action: none;
+      -webkit-user-select: none;
+      user-select: none;
       flex-shrink: 0;
-      border-radius: 10px;
+      border-radius: 11px;
+      transition: background 0.12s, color 0.12s, transform 0.1s;
     }
-    .reorder-handle:active {
+    .reorder-handle:active,
+    .reorder-handle.is-active-rhandle {
       cursor: grabbing;
-      background: rgba(255, 255, 255, 0.28);
-    }
-    .reorder-drop-line {
-      height: 5px;
-      background: #dc2626;
-      box-shadow: 0 0 0 2px #ffffff, 0 2px 10px rgba(220, 38, 38, 0.6);
-      position: relative;
-      z-index: 20;
-      pointer-events: none;
+      background: rgba(255, 255, 255, 0.38);
+      color: #b91c1c;
+      transform: scale(1.06);
     }
     .reorder-ghost {
       position: fixed;
+      left: 0;
+      top: 0;
       z-index: 9999;
       pointer-events: none;
-      background: #1ebcd0;
+      background: #19b8cc;
       border: 2px solid #ffffff;
-      border-radius: 8px;
-      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.36);
-      opacity: 0.96;
-      will-change: top;
+      border-radius: 10px;
+      box-shadow: 0 18px 38px rgba(15, 23, 42, 0.38), 0 0 0 1px rgba(14, 158, 178, 0.35);
+      opacity: 0.97;
+      will-change: transform;
+      transform-origin: center center;
+    }
+    .reorder-ghost .reorder-handle {
+      background: rgba(255, 255, 255, 0.32);
+      color: #b91c1c;
     }
     .reorder-done-note {
       margin: 12px 14px 0;
@@ -15689,17 +15707,32 @@
       window.removeEventListener("pointermove", ds.onMove);
       window.removeEventListener("pointerup", ds.onUp);
       window.removeEventListener("pointercancel", ds.onCancel);
+      window.removeEventListener("touchmove", ds.onTouchBlock);
+      document.body.classList.remove("reorder-dragging");
+      try {
+        if (ds.handle && ds.handle.hasPointerCapture && ds.handle.hasPointerCapture(ds.pointerId)) {
+          ds.handle.releasePointerCapture(ds.pointerId);
+        }
+      } catch (_e) {}
+      if (ds.handle) ds.handle.classList.remove("is-active-rhandle");
       ds.ghost.remove();
-      ds.dropLine.remove();
       ds.srcRow.classList.remove("is-rdrag-src");
-      if (commit && ds.targetKey && ds.targetKey !== ds.fromKey) {
-        const next = state.reorderDraftKeys.filter((k) => k !== ds.fromKey);
-        let ins = next.indexOf(ds.targetKey);
-        if (ins < 0) ins = next.length;
-        else if (!ds.placeBefore) ins += 1;
-        next.splice(ins, 0, ds.fromKey);
-        state.reorderDraftKeys = next;
-        renderReorderModal();
+      if (ds.listEl) {
+        ds.listEl.querySelectorAll(".reorder-item").forEach((r) => {
+          r.style.transition = "";
+          r.style.transform = "";
+        });
+        if (commit) {
+          const domKeys = Array.from(ds.listEl.querySelectorAll(".reorder-item"))
+            .map((r) => r.getAttribute("data-rkey"))
+            .filter(Boolean);
+          if (domKeys.length === state.reorderDraftKeys.length) {
+            state.reorderDraftKeys = domKeys;
+          }
+        } else if (Array.isArray(ds.origKeys)) {
+          state.reorderDraftKeys = ds.origKeys.slice();
+          renderReorderModal();
+        }
       }
     }
 
@@ -15795,8 +15828,47 @@
       const listEl = el.reorderBody.querySelector("#reorderList");
       if (!listEl) return;
 
+      const updateReorderSeqLabels = () => {
+        const rows = listEl.querySelectorAll(".reorder-item");
+        rows.forEach((r, idx) => {
+          const lbl = r.querySelector(".reorder-wp-lbl");
+          if (lbl) lbl.textContent = `中途點 ${idx + 1}`;
+        });
+      };
+
+      const flipSwapRow = (srcRow, targetRow, insertBefore) => {
+        const prevRects = new Map();
+        const allRows = Array.from(listEl.querySelectorAll(".reorder-item"));
+        for (const r of allRows) {
+          if (r === srcRow) continue;
+          prevRects.set(r, r.getBoundingClientRect().top);
+        }
+        if (insertBefore) listEl.insertBefore(srcRow, targetRow);
+        else listEl.insertBefore(srcRow, targetRow.nextSibling);
+
+        for (const r of allRows) {
+          if (r === srcRow) continue;
+          const oldTop = prevRects.get(r);
+          const newTop = r.getBoundingClientRect().top;
+          const dy = oldTop - newTop;
+          if (Math.abs(dy) < 0.5) continue;
+          r.style.transition = "none";
+          r.style.transform = `translate3d(0, ${dy}px, 0)`;
+          r.getBoundingClientRect();
+          r.style.transition = "transform 0.17s cubic-bezier(0.22, 1, 0.36, 1)";
+          r.style.transform = "translate3d(0, 0, 0)";
+        }
+        updateReorderSeqLabels();
+        if (rDrag && rDrag.ghost) {
+          const idxNow = Array.from(listEl.querySelectorAll(".reorder-item")).indexOf(srcRow);
+          const gLbl = rDrag.ghost.querySelector(".reorder-wp-lbl");
+          if (gLbl && idxNow >= 0) gLbl.textContent = `中途點 ${idxNow + 1}`;
+        }
+      };
+
       listEl.querySelectorAll("[data-rhandle]").forEach((handle) => {
         handle.addEventListener("pointerdown", (e) => {
+          if (rDrag) return;
           if (e.button && e.button !== 0) return;
           e.preventDefault();
           e.stopPropagation();
@@ -15807,74 +15879,119 @@
           const rect = srcRow.getBoundingClientRect();
           const ghost = srcRow.cloneNode(true);
           ghost.classList.add("reorder-ghost");
-          ghost.style.left = rect.left + "px";
-          ghost.style.top = rect.top + "px";
           ghost.style.width = rect.width + "px";
+          ghost.style.transform = `translate3d(${rect.left}px, ${rect.top}px, 0) scale(1.025)`;
           document.body.appendChild(ghost);
 
-          const dropLine = document.createElement("div");
-          dropLine.className = "reorder-drop-line";
-
+          document.body.classList.add("reorder-dragging");
           srcRow.classList.add("is-rdrag-src");
-          try { if (navigator.vibrate) navigator.vibrate(12); } catch (_e) {}
+          handle.classList.add("is-active-rhandle");
+          try { if (handle.setPointerCapture) handle.setPointerCapture(e.pointerId); } catch (_e) {}
+          try { if (navigator.vibrate) navigator.vibrate(10); } catch (_e) {}
 
           const updateTargetAtY = (clientY) => {
             if (!rDrag) return;
             const rows = Array.from(listEl.querySelectorAll(".reorder-item"));
-            let bestRow = null, bestBefore = true, bestDist = Infinity;
-            for (const r of rows) {
-              const rr = r.getBoundingClientRect();
-              const mid = rr.top + rr.height / 2;
-              const d = Math.abs(clientY - mid);
-              if (d < bestDist) { bestDist = d; bestRow = r; bestBefore = clientY < mid; }
+            if (rows.length <= 1) return;
+            const srcIdx = rows.indexOf(rDrag.srcRow);
+            const ghostCenterY = clientY - rDrag.offsetY + rDrag.height / 2;
+
+            let moved = false;
+            if (srcIdx > 0) {
+              const prevRow = rows[srcIdx - 1];
+              const pr = prevRow.getBoundingClientRect();
+              if (ghostCenterY < pr.top + pr.height * 0.55) {
+                flipSwapRow(rDrag.srcRow, prevRow, true);
+                moved = true;
+              }
             }
-            if (bestRow) {
-              rDrag.targetKey = bestRow.getAttribute("data-rkey");
-              rDrag.placeBefore = bestBefore;
-              if (bestBefore) listEl.insertBefore(rDrag.dropLine, bestRow);
-              else listEl.insertBefore(rDrag.dropLine, bestRow.nextSibling);
+            if (!moved && srcIdx < rows.length - 1) {
+              const nextRow = rows[srcIdx + 1];
+              const nr = nextRow.getBoundingClientRect();
+              if (ghostCenterY > nr.top + nr.height * 0.45) {
+                flipSwapRow(rDrag.srcRow, nextRow, false);
+                moved = true;
+              }
             }
+            if (moved) {
+              try { if (navigator.vibrate) navigator.vibrate(6); } catch (_e) {}
+              // Handle fast flicks across multiple rows in one frame
+              if (!rDrag.recurseGuard) {
+                rDrag.recurseGuard = true;
+                updateTargetAtY(clientY);
+                rDrag.recurseGuard = false;
+              }
+            }
+          };
+
+          const positionGhost = (clientY) => {
+            if (!rDrag) return;
+            const bRect = el.reorderBody.getBoundingClientRect();
+            const minTop = bRect.top - 10;
+            const maxTop = bRect.bottom - rDrag.height + 10;
+            const rawTop = clientY - rDrag.offsetY;
+            const clampedTop = Math.max(minTop, Math.min(maxTop, rawTop));
+            rDrag.ghost.style.transform = `translate3d(${rDrag.left}px, ${clampedTop}px, 0) scale(1.025)`;
           };
 
           const autoScrollStep = () => {
             if (!rDrag) return;
             const bRect = el.reorderBody.getBoundingClientRect();
-            const edge = 70;
+            const edge = 84;
             let delta = 0;
             if (rDrag.lastY < bRect.top + edge) {
-              delta = -Math.ceil(((bRect.top + edge - rDrag.lastY) / edge) * 14);
+              const t = Math.min(1, (bRect.top + edge - rDrag.lastY) / edge);
+              delta = -Math.ceil(t * t * 18 + 2);
             } else if (rDrag.lastY > bRect.bottom - edge) {
-              delta = Math.ceil(((rDrag.lastY - (bRect.bottom - edge)) / edge) * 14);
+              const t = Math.min(1, (rDrag.lastY - (bRect.bottom - edge)) / edge);
+              delta = Math.ceil(t * t * 18 + 2);
             }
             if (delta !== 0) {
+              const prevScroll = el.reorderBody.scrollTop;
               el.reorderBody.scrollTop += delta;
-              updateTargetAtY(rDrag.lastY);
+              if (el.reorderBody.scrollTop !== prevScroll) {
+                updateTargetAtY(rDrag.lastY);
+              }
             }
             rDrag.rafId = requestAnimationFrame(autoScrollStep);
           };
 
           const onMove = (ev) => {
-            if (!rDrag) return;
+            if (!rDrag || ev.pointerId !== rDrag.pointerId) return;
             ev.preventDefault();
             rDrag.lastY = ev.clientY;
-            rDrag.ghost.style.top = (ev.clientY - rDrag.offsetY) + "px";
+            positionGhost(ev.clientY);
             updateTargetAtY(ev.clientY);
           };
-          const onUp = () => stopReorderDrag(true);
-          const onCancel = () => stopReorderDrag(false);
+          const onUp = (ev) => {
+            if (!rDrag || ev.pointerId !== rDrag.pointerId) return;
+            stopReorderDrag(true);
+          };
+          const onCancel = (ev) => {
+            if (!rDrag || ev.pointerId !== rDrag.pointerId) return;
+            stopReorderDrag(true);
+          };
+          const onTouchBlock = (ev) => {
+            if (rDrag) ev.preventDefault();
+          };
 
           rDrag = {
+            pointerId: e.pointerId,
+            handle,
+            listEl,
             fromKey,
             srcRow,
             ghost,
-            dropLine,
+            left: rect.left,
+            height: rect.height,
             offsetY: e.clientY - rect.top,
             lastY: e.clientY,
-            targetKey: fromKey,
-            placeBefore: true,
+            origKeys: state.reorderDraftKeys.slice(),
+            recurseGuard: false,
             onMove,
             onUp,
             onCancel,
+            onTouchBlock,
             rafId: 0,
           };
           rDrag.rafId = requestAnimationFrame(autoScrollStep);
@@ -15882,6 +15999,7 @@
           window.addEventListener("pointermove", onMove, { passive: false });
           window.addEventListener("pointerup", onUp);
           window.addEventListener("pointercancel", onCancel);
+          window.addEventListener("touchmove", onTouchBlock, { passive: false });
         });
       });
     }
