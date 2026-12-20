@@ -4597,6 +4597,9 @@
     }
     .mem-order-card {
       font-family: inherit;
+      position: relative;
+      z-index: 2;
+      pointer-events: auto !important;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -10610,7 +10613,8 @@
       }
 
       el.routeDynamicRows.querySelectorAll("[data-rtool]").forEach((btn) => {
-        btn.addEventListener("click", () => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
           const act = btn.getAttribute("data-rtool");
           if (act === "stock") openStockModal();
           else if (act === "autoSort") {
@@ -10821,7 +10825,24 @@
           if (act === "stock") openStockModal();
           else if (act === "reorder") openReorderModal();
           else if (act === "restoreMemOrder") {
-            if (!state.baseModel || !state.memOrderKeys || !state.memOrderKeys.length) return;
+            if (!state.baseModel) return;
+            let memKeys = Array.isArray(state.memOrderKeys) ? state.memOrderKeys.filter((k) => state.baseModel.stopMap.has(k)) : [];
+            if (!memKeys.length) {
+              try {
+                const memParsed = JSON.parse(safeStorageGet(memOrderKey(state.baseModel)) || "null");
+                if (memParsed && Array.isArray(memParsed.keys)) {
+                  memKeys = memParsed.keys.filter((k) => state.baseModel.stopMap.has(k));
+                  if (memParsed.savedAt) state.memOrderSavedAt = String(memParsed.savedAt);
+                }
+              } catch (_e) {}
+            }
+            if (!memKeys.length) {
+              showToast("未搵到可回復嘅記憶排序");
+              return;
+            }
+            const seen = new Set(memKeys);
+            const rest = state.baseModel.allStops.map((s) => s.key).filter((k) => !seen.has(k));
+            state.memOrderKeys = memKeys.concat(rest);
             state.orderedKeys = state.memOrderKeys.slice();
             state.orderMode = "memory";
             saveOrder();
