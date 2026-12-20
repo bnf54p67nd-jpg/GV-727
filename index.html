@@ -10,7 +10,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#0f2c4c" />
   <link rel="apple-touch-icon" href="IMG_1523.jpeg" />
-  <title>MoMo Tools (v12.59 補丁)</title>
+  <title>MoMo Tools (v12.60 補丁)</title>
   <style>
     :root {
       --navy: #0f2c4c;
@@ -1345,7 +1345,7 @@
       font-family: inherit; cursor: pointer; touch-action: manipulation;
     }
     .m-pill-btn.call { background: #eff6ff; border-color: #93c5fd; color: #1d4ed8; }
-    /* ========= v12.59 Called Phone (Grey) & Voice Appointment Time Bar ========= */
+    /* ========= v12.60 Called Phone (Grey) & Voice Appointment Time Bar ========= */
     .call-btn-group {
       display: inline-flex;
       align-items: center;
@@ -1695,7 +1695,7 @@
       animation: jumpFlashPulse 0.95s ease-out;
     }
 
-    /* ========= v12.59 Focus & Stock Modal Swipe Left-to-Right Exit ========= */
+    /* ========= v12.60 Focus & Stock Modal Swipe Left-to-Right Exit ========= */
     .focus-sheet,
     .stock-sheet {
       will-change: transform;
@@ -1813,7 +1813,7 @@
     }
     .item-load-btn.lg svg { width: 16px; height: 16px; }
 
-    /* ========= v12.59 Per-Item Stock-Check Quantity Box (0/3, 0/1) ========= */
+    /* ========= v12.60 Per-Item Stock-Check Quantity Box (0/3, 0/1) ========= */
     .item-load-ctrl {
       display: inline-flex;
       align-items: center;
@@ -1958,7 +1958,7 @@
     .item-name-text { flex: 1; min-width: 0; line-height: 1.32; }
     .item-is-unloaded .item-name-text { color: #15803d; }
 
-    /* ========= v12.59 P1 Mandatory Product Name Highlight (Red Text Only, No Border) ========= */
+    /* ========= v12.60 P1 Mandatory Product Name Highlight (Red Text Only, No Border) ========= */
     .is-p1-item {
       color: #dc2626 !important;
     }
@@ -1986,7 +1986,7 @@
     .mini-prog.exempt { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
     .mini-prog.exempt-asa { background: #eef2ff; color: #3730a3; border: 1px solid #c7d2fe; }
 
-    /* ========= v12.59 SR (收貨) & ASA (客屋存貨) Exempt Badges ========= */
+    /* ========= v12.60 SR (收貨) & ASA (客屋存貨) Exempt Badges ========= */
     .no-load-badge {
       display: inline-flex;
       align-items: center;
@@ -2424,9 +2424,68 @@
     .stock-item-name { font-size: 14px; font-weight: 700; color: #0f172a; line-height: 1.3; word-break: break-word; }
     .stock-item.is-loaded .stock-item-name { color: #1e40af; }
     .stock-item-sub { margin-top: 2px; font-size: 11.5px; color: #475569; display: flex; flex-wrap: wrap; gap: 6px; }
+    .stock-search-bar {
+      background: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+    .stock-search-wrap {
+      position: relative;
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+    }
+    .stock-search-wrap input#stockCodeInput {
+      width: 100%;
+      min-height: 38px;
+      height: 38px;
+      padding: 6px 32px 6px 10px;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      font-variant-numeric: tabular-nums;
+      border-radius: 9px;
+      border: 1.5px solid #93c5fd;
+      background: #ffffff;
+    }
+    .stock-search-wrap input#stockCodeInput:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
+    }
+    .stock-search-clear {
+      position: absolute;
+      right: 6px;
+      width: 24px;
+      height: 24px;
+      border: none;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: #475569;
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      touch-action: manipulation;
+      padding: 0;
+    }
+    @keyframes stockJumpFlash {
+      0%   { background: #fef08a; box-shadow: inset 0 0 0 2.5px #eab308; }
+      55%  { background: #fef9c3; box-shadow: inset 0 0 0 2px #f59e0b; }
+      100% { box-shadow: none; }
+    }
+    .stock-item.stock-jump-flash {
+      animation: stockJumpFlash 1.5s ease-out;
+    }
 
 
-    /* ========= v12.59 Per-Order 🧸 IKEA Quick-Lookup Tool Button & Modal ========= */
+    /* ========= v12.60 Per-Order 🧸 IKEA Quick-Lookup Tool Button & Modal ========= */
     .ikea-tool-btn {
       font-family: inherit;
       display: inline-flex;
@@ -2652,7 +2711,7 @@
       display: block;
     }
 
-    /* ========= v12.59 Fleet Report 2-Step Picker & Auto-Fill Helper ========= */
+    /* ========= v12.60 Fleet Report 2-Step Picker & Auto-Fill Helper ========= */
     .report-pick-wrap {
       flex: 1;
       display: flex;
@@ -2928,7 +2987,7 @@
 
     .hidden { display: none !important; }
     
-    /* ========= v12.59 Holiday Schedule (📅 假期表) ========= */
+    /* ========= v12.60 Holiday Schedule (📅 假期表) ========= */
     .holiday-entry-btn {
       font-family: inherit;
       display: inline-flex;
@@ -3344,7 +3403,7 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <h1>MoMo Tools (v12.59 補丁)</h1>
+        <h1>MoMo Tools (v12.60 補丁)</h1>
         <p>@排單路線優化 → 電話已打變灰防重覆 → 錄音轉約客時間（12:00-12:30）→ SR/ASA 免點貨 → 上貨／落貨 → 拖動排序</p>
       </div>
       <div class="badges-row">
@@ -3533,6 +3592,13 @@
           <button type="button" class="seg-btn" data-sfilter="DONE">已點貨</button>
         </div>
         <button id="stockCheckAllBtn" type="button" class="btn btn-red btn-sm">全部點齊</button>
+      </div>
+      <div class="stock-search-bar">
+        <div class="stock-search-wrap">
+          <input id="stockCodeInput" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="12" autocomplete="off" enterkeyhint="search" placeholder="🔍 輸入8位產品編號點貨（如 00162097）" aria-label="輸入8位產品編號點貨" />
+          <button id="stockCodeClearBtn" type="button" class="stock-search-clear hidden" aria-label="清除編號">✕</button>
+        </div>
+        <button id="stockCodeGoBtn" type="button" class="btn btn-primary btn-sm" style="min-height:38px;">點貨+1</button>
       </div>
       <div id="stockBody" class="modal-body"></div>
     </div>
@@ -6325,7 +6391,7 @@
     const SUPPORTS_FILE_SHARE = canNativeShareFile();
 
 
-    // ===================== v12.59 IKEA 必須 P1 清單（內建 368 筆 + 自動同步 ikea_master_tool.html） =====================
+    // ===================== v12.60 IKEA 必須 P1 清單（內建 368 筆 + 自動同步 ikea_master_tool.html） =====================
     const BUILTIN_P1_CODES = "00162097 00169560 00178994 00182750 00210343 00216905 00217679 00245960 00247412 00248119 00254884 00267607 00270935 00270940 00271015 00271020 00275928 00308702 00330425 00334758 00345634 00349948 00351352 00351432 00351564 00351601 00355109 00355133 00360733 00366117 00392319 00399660 00421067 00477375 00492899 00508701 00516008 00516094 10210328 10217669 10217674 10247416 10253068 10268003 10270930 10270968 10271005 10328672 10332117 10334606 10355123 10355137 10396642 10404294 10440579 10481616 10483880 10492752 10492827 10508668 10508710 10530264 10550898 20161209 20165165 20165170 20228714 20248118 20248123 20251894 20254883 20270939 20271019 20271024 20281099 20296171 20329794 20334286 20334757 20346939 20346963 20351431 20352567 20355108 20355113 20355132 20360732 20361878 20368832 20404279 20417309 20440574 20451609 20462962 20466267 20481611 20492756 20492902 20525276 20530230 20531654 30178092 30178172 30192578 30210365 30242738 30256179 30258668 30267998 30270934 30271009 30271014 30271028 30275559 30275620 30322853 30332121 30334281 30346948 30351586 30351591 30352883 30355122 30355136 30373705 30373734 30404293 30409889 30421056 30428840 30433484 30440583 30460892 30477369 30480376 30481601 30481615 30492751 30516097 30516101 30538594 40161208 40164909 40165169 40240673 40245920 40245958 40248122 40254882 40264013 40267605 40270938 40270943 40271004 40271018 40271023 40282187 40304354 40319973 40323649 40328675 40330433 40334285 40334563 40346957 40351350 40351430 40351562 40351604 40352566 40355112 40368831 40430593 40440573 40440592 40440629 40470862 40476524 40477359 40481610 40481629 40494028 40508676 40508704 40530253 40530267 40538598 50214999 50217525 50217672 50217686 50254886 50270933 50270966 50271008 50271013 50271027 50271032 50330423 50342082 50344062 50351585 50355121 50355135 50368835 50373728 50392246 50396640 50404292 50417299 50465493 50483982 50492750 50492892 50497333 50530219 50530257 60204928 60217681 60242204 60254881 60270937 60270942 60271017 60271022 60275685 60296169 60321022 60330427 60344066 60346942 60351349 60351429 60351537 60351599 60351603 60355111 60355125 60372224 60373704 60385617 60386990 60394221 60396649 60399662 60404277 60433487 60440572 60440586 60480394 60481628 60483986 60484778 60492759 60492896 60516091 60525279 70165163 70178995 70210354 70219000 70226185 70245947 70268000 70270932 70271012 70271026 70271031 70275618 70279758 70299450 70334279 70334284 70342081 70351508 70351594 70352904 70354861 70355120 70391000 70392245 70404291 70409887 70411244 70440576 70454568 70477372 70483882 70492749 70492834 70496479 70508665 70517245 70538592 80189026 80217680 80242203 80245843 80245918 80248375 80254880 80256450 80270936 80270941 80271016 80271021 80317533 80319136 80330431 80334759 80344070 80351353 80351433 80351536 80351602 80352871 80355110 80355134 80360734 80368834 80372223 80392278 80415604 80433523 80440632 80472703 80477362 80481627 80484089 80492758 80494267 80530227 80573170 90210334 90211041 90230228 90242740 90268004 90270931 90270969 90271011 90271025 90279738 90304356 90318179 90322850 90332123 90334278 90344060 90346945 90351588 90352903 90355124 90362450 90364454 90365793 90396638 90404290 90430595 90460889 90477366 90481603 90492753 90496478 90508914 90528506 90530222 90530260".split(" ");
     const P1_CODE_SET = new Set(BUILTIN_P1_CODES);
 
@@ -6510,6 +6576,9 @@
       stockResetBtn: document.getElementById("stockResetBtn"),
       stockFilterTabs: document.getElementById("stockFilterTabs"),
       stockCheckAllBtn: document.getElementById("stockCheckAllBtn"),
+      stockCodeInput: document.getElementById("stockCodeInput"),
+      stockCodeClearBtn: document.getElementById("stockCodeClearBtn"),
+      stockCodeGoBtn: document.getElementById("stockCodeGoBtn"),
       stockBody: document.getElementById("stockBody"),
       ikeaToolOverlay: document.getElementById("ikeaToolOverlay"),
       ikeaToolBackBtn: document.getElementById("ikeaToolBackBtn"),
@@ -6685,7 +6754,7 @@
     function saveApptMap() { if (state.baseModel) safeStorageSet(apptKey(state.baseModel), JSON.stringify(Object.fromEntries(state.apptMap))); }
     function saveCustomGeoMap() { if (state.baseModel) safeStorageSet(geoKey(state.baseModel), JSON.stringify(Object.fromEntries(state.customGeoMap))); }
 
-    // ===================== v12.59 Custom Estate (定位屋苑) Voice & Manual Editor =====================
+    // ===================== v12.60 Custom Estate (定位屋苑) Voice & Manual Editor =====================
     let geoFlashKey = "";
     let geoFlashClearTimer = null;
 
@@ -6906,7 +6975,7 @@
       });
     }
 
-    // ===================== v12.59 Call Tracking (Grey When Dialed) =====================
+    // ===================== v12.60 Call Tracking (Grey When Dialed) =====================
     function makeCallKey(stopKey, rawDigits) {
       const d = String(rawDigits || "").replace(/\D/g, "");
       return `${stopKey}__${d || "main"}`;
@@ -6978,7 +7047,7 @@
       });
     }
 
-    // ===================== v12.59 Spoken Cantonese/Chinese Time Parser & Real-Time Overwrite Voice Recorder =====================
+    // ===================== v12.60 Spoken Cantonese/Chinese Time Parser & Real-Time Overwrite Voice Recorder =====================
     function zhNumToInt(str) {
       const s = String(str || "").trim();
       if (!s) return NaN;
@@ -7198,7 +7267,7 @@
     let apptFlashKey = "";
     let apptFlashClearTimer = null;
 
-    // ===================== v12.59 Bulletproof Native SpeechRecognition Lifecycle Engine =====================
+    // ===================== v12.60 Bulletproof Native SpeechRecognition Lifecycle Engine =====================
     // Fixes iOS Safari "only 1st recording recognizes" bug:
     // - Never calls stop/abort re-entrantly inside onresult
     // - Tracks native WebKit SpeechRecognition state until onend ACTUALLY fires (strong refs prevent premature GC)
@@ -8478,7 +8547,6 @@
             cancelLoadQtyBlurRender();
             inp.blur();
             renderResultPanel();
-            if (!wasLoaded) showToast(`已點齊（${n}/${target}），自動完成點貨`);
           }
         });
 
@@ -8527,7 +8595,6 @@
           const isNowLoaded = setItemLoadedQty(it, next);
           saveLoadedSet();
           renderResultPanel();
-          if (isNowLoaded && !wasLoaded) showToast(`已點齊（${next}/${target}），自動完成點貨`);
         });
       });
     }
@@ -10338,7 +10405,7 @@
 
       if (el.legendNote) el.legendNote.textContent = base.legendText;
   
-    // ===================== v12.59 Holiday Schedule (📅 假期表) Engine =====================
+    // ===================== v12.60 Holiday Schedule (📅 假期表) Engine =====================
     const STORAGE_HOLIDAY_DATA = "dispatch_v12_holiday_data";
     const STORAGE_HOLIDAY_HL   = "dispatch_v12_holiday_highlights";
     const IDB_HOLIDAY_KEY      = "last_holiday_workbook";
@@ -11559,7 +11626,7 @@
             `</div>` +
             filtered.map((it) => {
               const isL = state.loadedSet.has(it.itemKey);
-              return `<div class="stock-item${isL ? " is-loaded" : ""}">` +
+              return `<div class="stock-item${isL ? " is-loaded" : ""}" data-stock-item-key="${htmlEsc(it.itemKey)}">` +
                 `<div class="stock-item-main">` +
                   `<div class="stock-item-name${isP1Item(it) ? " is-p1-item" : ""}"${isP1Item(it) ? " title=\"必須 P1 貨品\"" : ""}>${htmlEsc(it.itemDesc)}</div>` +
                   `<div class="stock-item-sub">` +
@@ -12003,6 +12070,8 @@
     function openStockModal() {
       if (!state.baseModel) return;
       stopActiveVoiceRec(true);
+      if (el.stockCodeInput) el.stockCodeInput.value = "";
+      if (el.stockCodeClearBtn) el.stockCodeClearBtn.classList.add("hidden");
       state.stockModalOpen = true;
       state.stockFilter = "ALL";
       syncModalBodyLock();
@@ -12093,6 +12162,104 @@
       sheet.addEventListener("touchcancel", () => finishStockSwipe(true), { passive: true });
     })();
     el.stockOverlay.addEventListener("click", (e) => { if (e.target === el.stockOverlay) closeStockModal(); });
+    function runStockCodeSearch(rawVal) {
+      if (!state.baseModel || !state.stockModalOpen) return;
+      const digits = String(rawVal || "").replace(/\D/g, "");
+      if (digits.length !== 8) {
+        if (digits.length > 0) showToast("請輸入完整 8 位數字產品編號");
+        return;
+      }
+      const { display: stockDisplay } = getDisplayStops(state.baseModel, state.orderedKeys, state.doneSet);
+      const loadableMatches = [];
+      const exemptMatches = [];
+      for (const s of stockDisplay) {
+        for (const it of s.items) {
+          const code8 = normIkeaArticleCode(it.itemNo) || String(it.itemNo || "").replace(/\D/g, "");
+          if (code8 === digits) {
+            if (itemNeedsLoad(it)) loadableMatches.push({ stop: s, it });
+            else exemptMatches.push({ stop: s, it });
+          }
+        }
+      }
+      if (!loadableMatches.length) {
+        if (exemptMatches.length) {
+          showToast(`編號 ${digits} 屬免點項目（SR/ASA），無需倉庫點貨`);
+        } else {
+          showToast(`清單中搵唔到產品編號：${digits}`);
+        }
+        if (el.stockCodeInput) {
+          el.stockCodeInput.focus();
+          try { el.stockCodeInput.select(); el.stockCodeInput.setSelectionRange(0, el.stockCodeInput.value.length); } catch (_e) {}
+        }
+        return;
+      }
+
+      // Prefer the first matching item not yet fully loaded; otherwise jump to the first match
+      const targetMatch = loadableMatches.find(({ it }) => getItemLoadedQty(it) < getItemTargetQty(it)) || loadableMatches[0];
+      const targetItem = targetMatch.it;
+      const targetQty = getItemTargetQty(targetItem);
+      const curQty = getItemLoadedQty(targetItem);
+      let isNowFull = curQty >= targetQty;
+      if (curQty < targetQty) {
+        isNowFull = setItemLoadedQty(targetItem, curQty + 1);
+        saveLoadedSet();
+      }
+
+      // Ensure the jumped-to item row is visible under the current filter tab
+      if ((state.stockFilter === "TODO" && isNowFull) || (state.stockFilter === "DONE" && !isNowFull)) {
+        state.stockFilter = "ALL";
+      }
+
+      if (el.stockCodeInput) {
+        el.stockCodeInput.value = "";
+        el.stockCodeInput.blur();
+      }
+      if (el.stockCodeClearBtn) el.stockCodeClearBtn.classList.add("hidden");
+
+      renderResultPanel();
+
+      requestAnimationFrame(() => {
+        const rowEl = el.stockBody.querySelector(`[data-stock-item-key="${CSS.escape(targetItem.itemKey)}"]`);
+        if (rowEl) {
+          rowEl.scrollIntoView({ behavior: "smooth", block: "center" });
+          rowEl.classList.remove("stock-jump-flash");
+          void rowEl.offsetWidth;
+          rowEl.classList.add("stock-jump-flash");
+        }
+      });
+    }
+
+    if (el.stockCodeInput) {
+      el.stockCodeInput.addEventListener("input", () => {
+        const digits = el.stockCodeInput.value.replace(/\D/g, "").slice(0, 8);
+        if (el.stockCodeInput.value !== digits) el.stockCodeInput.value = digits;
+        if (el.stockCodeClearBtn) el.stockCodeClearBtn.classList.toggle("hidden", !digits);
+        if (digits.length === 8) {
+          runStockCodeSearch(digits);
+        }
+      });
+      el.stockCodeInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          runStockCodeSearch(el.stockCodeInput.value);
+        }
+      });
+    }
+    if (el.stockCodeClearBtn) {
+      el.stockCodeClearBtn.addEventListener("click", () => {
+        if (el.stockCodeInput) {
+          el.stockCodeInput.value = "";
+          el.stockCodeInput.focus();
+        }
+        el.stockCodeClearBtn.classList.add("hidden");
+      });
+    }
+    if (el.stockCodeGoBtn) {
+      el.stockCodeGoBtn.addEventListener("click", () => {
+        if (el.stockCodeInput) runStockCodeSearch(el.stockCodeInput.value);
+      });
+    }
+
     el.stockFilterTabs.querySelectorAll(".seg-btn").forEach((b) => {
       b.addEventListener("click", () => {
         state.stockFilter = b.getAttribute("data-sfilter");
