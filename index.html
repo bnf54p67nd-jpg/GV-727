@@ -10636,6 +10636,29 @@
             saveOrder();
             renderResultPanel();
           } else if (act === "reorder") openReorderModal();
+          else if (act === "restoreMemOrder") {
+            if (!state.baseModel) return;
+            let memKeys = Array.isArray(state.memOrderKeys) ? state.memOrderKeys.filter((k) => state.baseModel.stopMap.has(k)) : [];
+            if (!memKeys.length) {
+              try {
+                const memParsed = JSON.parse(safeStorageGet(memOrderKey(state.baseModel)) || "null");
+                if (memParsed && Array.isArray(memParsed.keys)) {
+                  memKeys = memParsed.keys.filter((k) => state.baseModel.stopMap.has(k));
+                  if (memParsed.savedAt) state.memOrderSavedAt = String(memParsed.savedAt);
+                }
+              } catch (_e) {}
+            }
+            if (!memKeys.length) {
+              return;
+            }
+            const seen = new Set(memKeys);
+            const rest = state.baseModel.allStops.map((s) => s.key).filter((k) => !seen.has(k));
+            state.memOrderKeys = memKeys.concat(rest);
+            state.orderedKeys = state.memOrderKeys.slice();
+            state.orderMode = "memory";
+            saveOrder();
+            renderResultPanel();
+          }
           else if (act === "holiday") openHolidayModal();
           else if (act === "ikea") openIkeaToolModal();
           else if (act === "gps") requestCurrentGps(false);
@@ -10654,7 +10677,6 @@
           const lbl = chk.closest(".mem-order-chk-btn");
           if (lbl) lbl.classList.add("is-saved-flash");
           try { if (navigator.vibrate) navigator.vibrate(14); } catch (_e) {}
-          showToast(`⌛️ 已記憶目前排序（${state.memOrderSavedAt}）`);
           setTimeout(() => {
             chk.checked = false;
             if (lbl) lbl.classList.remove("is-saved-flash");
@@ -10837,7 +10859,6 @@
               } catch (_e) {}
             }
             if (!memKeys.length) {
-              showToast("未搵到可回復嘅記憶排序");
               return;
             }
             const seen = new Set(memKeys);
@@ -10847,7 +10868,6 @@
             state.orderMode = "memory";
             saveOrder();
             renderResultPanel();
-            showToast(`⌛️ 已回復記憶中的排序${state.memOrderSavedAt ? "（" + state.memOrderSavedAt + "）" : ""}`);
           }
           else if (act === "holiday") openHolidayModal();
           else if (act === "gps") requestCurrentGps(false);
