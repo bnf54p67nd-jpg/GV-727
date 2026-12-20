@@ -10,7 +10,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#0f2c4c" />
   <link rel="apple-touch-icon" href="IMG_1523.jpeg" />
-  <title>MoMo Tools (v12.67 補丁)</title>
+  <title>MoMo Tools (v12.68 補丁)</title>
   <style>
     :root {
       --navy: #0f2c4c;
@@ -1573,7 +1573,7 @@
       padding: 5px 12px;
     }
     .m-pill-btn.call-702:active { background: #dcfce7; }
-    /* ========= v12.67 Called Phone (Grey) & Voice Appointment Time Bar ========= */
+    /* ========= v12.68 Called Phone (Grey) & Voice Appointment Time Bar ========= */
     .call-btn-group {
       display: inline-flex;
       align-items: center;
@@ -1923,7 +1923,7 @@
       animation: jumpFlashPulse 0.95s ease-out;
     }
 
-    /* ========= v12.67 Focus & Stock Modal Swipe Left-to-Right Exit ========= */
+    /* ========= v12.68 Focus & Stock Modal Swipe Left-to-Right Exit ========= */
     .focus-sheet,
     .stock-sheet {
       will-change: transform;
@@ -2041,7 +2041,7 @@
     }
     .item-load-btn.lg svg { width: 16px; height: 16px; }
 
-    /* ========= v12.67 Per-Item Stock-Check Quantity Box (0/3, 0/1) ========= */
+    /* ========= v12.68 Per-Item Stock-Check Quantity Box (0/3, 0/1) ========= */
     .item-load-ctrl {
       display: inline-flex;
       align-items: center;
@@ -2186,7 +2186,7 @@
     .item-name-text { flex: 1; min-width: 0; line-height: 1.32; }
     .item-is-unloaded .item-name-text { color: #15803d; }
 
-    /* ========= v12.67 P1 Mandatory Product Name Highlight (Red Text Only, No Border) ========= */
+    /* ========= v12.68 P1 Mandatory Product Name Highlight (Red Text Only, No Border) ========= */
     .is-p1-item {
       color: #dc2626 !important;
     }
@@ -2214,7 +2214,7 @@
     .mini-prog.exempt { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
     .mini-prog.exempt-asa { background: #eef2ff; color: #3730a3; border: 1px solid #c7d2fe; }
 
-    /* ========= v12.67 SR (收貨) & ASA (客屋存貨) Exempt Badges ========= */
+    /* ========= v12.68 SR (收貨) & ASA (客屋存貨) Exempt Badges ========= */
     .no-load-badge {
       display: inline-flex;
       align-items: center;
@@ -2741,7 +2741,7 @@
     }
 
 
-    /* ========= v12.67 Per-Order 🧸 IKEA Quick-Lookup Tool Button & Modal ========= */
+    /* ========= v12.68 Per-Order 🧸 IKEA Quick-Lookup Tool Button & Modal ========= */
     .ikea-tool-btn {
       font-family: inherit;
       display: inline-flex;
@@ -2967,7 +2967,7 @@
       display: block;
     }
 
-    /* ========= v12.67 Fleet Report 2-Step Picker & Auto-Fill Helper ========= */
+    /* ========= v12.68 Fleet Report 2-Step Picker & Auto-Fill Helper ========= */
     .report-pick-wrap {
       flex: 1;
       display: flex;
@@ -3243,7 +3243,7 @@
 
     .hidden { display: none !important; }
     
-    /* ========= v12.67 Holiday Schedule (📅 假期表) ========= */
+    /* ========= v12.68 Holiday Schedule (📅 假期表) ========= */
     .holiday-entry-btn {
       font-family: inherit;
       display: inline-flex;
@@ -3645,6 +3645,317 @@
       color: #475569;
     }
 
+    /* ========= v12.68 Custom Layout & Icon Editor (⚙️ 自由調整排版) ========= */
+    .layout-entry-btn {
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-width: 38px;
+      min-height: 36px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1;
+      cursor: pointer;
+      touch-action: manipulation;
+      white-space: nowrap;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+      transition: transform 0.1s, background 0.15s;
+    }
+    .layout-entry-btn:active { transform: scale(0.93); background: rgba(255, 255, 255, 0.28); }
+    .custom-ico-img {
+      width: 20px;
+      height: 20px;
+      border-radius: 5px;
+      object-fit: cover;
+      display: inline-block;
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
+    .custom-ico-img.lg {
+      width: 100%;
+      height: 100%;
+      border-radius: 9px;
+    }
+    .custom-ico-emoji {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .pin-btn.is-custom-emoji {
+      background: #eff6ff;
+      border: 1.5px solid #93c5fd;
+      font-size: 21px;
+      color: #0f172a;
+    }
+    .ikea-tool-btn.has-photo {
+      padding: 0;
+      overflow: hidden;
+    }
+    .m-card-tool-btn {
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-height: 42px;
+      padding: 5px 11px;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      color: #0f172a;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      touch-action: manipulation;
+      white-space: nowrap;
+      text-decoration: none;
+      transition: transform 0.1s, background 0.12s;
+    }
+    .m-card-tool-btn:active { transform: scale(0.95); background: #e2e8f0; }
+    .m-card-tool-btn.is-report { background: #fef2f2; border-color: #f87171; color: #b91c1c; }
+    .m-card-tool-btn.is-stock { background: #fef2f2; border-color: #fca5a5; color: #b91c1c; }
+    .m-card-tool-btn.is-stock.all-ok { background: #2563eb; border-color: #1d4ed8; color: #ffffff; }
+    .m-card-tool-btn.is-holiday { background: #fffbeb; border-color: #f59e0b; color: #92400e; }
+    .m-card-tool-btn.is-gps { background: #f0fdf4; border-color: #4ade80; color: #15803d; }
+    .m-card-tool-btn.is-focus { background: #eff6ff; border-color: #93c5fd; color: #1d4ed8; }
+    .route-tools-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .layout-overlay { z-index: 360; }
+    .layout-sheet {
+      will-change: transform;
+      touch-action: pan-y;
+    }
+    .layout-sheet.is-swiping { transition: none !important; }
+    .layout-sheet.is-returning { transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
+    .layout-sheet.is-closing { transition: transform 0.18s ease-out; }
+    .layout-tabs-bar {
+      background: #ffffff;
+      border-bottom: 1px solid #cbd5e1;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .layout-preview-box {
+      background: #ffffff;
+      border: 1.5px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 11px;
+    }
+    .layout-sec-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #334155;
+      margin: 0 0 7px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .layout-preview-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+    .layout-preview-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 9px;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .layout-active-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+    .layout-row {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 11px;
+      overflow: hidden;
+      transition: opacity 0.12s, border-color 0.12s;
+    }
+    .layout-row.is-ldrag-src {
+      opacity: 0.3;
+      border: 2px dashed #2563eb;
+      background: #eff6ff;
+    }
+    .layout-row-main {
+      padding: 9px 10px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .layout-drag-handle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 38px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #dc2626;
+      cursor: grab;
+      touch-action: none;
+      flex-shrink: 0;
+    }
+    .layout-drag-handle:active { cursor: grabbing; background: #fee2e2; }
+    .layout-ico-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      background: #f1f5f9;
+      border: 1.5px solid #cbd5e1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .layout-row-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .layout-row-name {
+      font-size: 14px;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.25;
+    }
+    .layout-row-desc {
+      font-size: 11.5px;
+      color: #64748b;
+      line-height: 1.25;
+      margin-top: 1px;
+    }
+    .layout-row-btns {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .layout-mini-btn {
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      min-height: 34px;
+      padding: 4px 9px;
+      border-radius: 8px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: #1e293b;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      touch-action: manipulation;
+      white-space: nowrap;
+    }
+    .layout-mini-btn.edit { border-color: #93c5fd; background: #eff6ff; color: #1d4ed8; }
+    .layout-mini-btn.remove { border-color: #fca5a5; background: #fef2f2; color: #b91c1c; min-width: 34px; padding: 4px 8px; }
+    .layout-mini-btn.add { border-color: #4ade80; background: #f0fdf4; color: #15803d; }
+    .layout-mini-btn:active { transform: scale(0.94); }
+    .layout-icon-editor {
+      border-top: 1px solid #e2e8f0;
+      background: #f8fafc;
+      padding: 10px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .layout-icon-edit-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .layout-emoji-inp {
+      flex: 1 1 110px;
+      min-width: 90px;
+      min-height: 38px;
+      height: 38px;
+      padding: 4px 10px;
+      font-size: 18px;
+      font-weight: 700;
+      border-radius: 8px;
+      border: 1.5px solid #60a5fa;
+      background: #ffffff;
+    }
+    .layout-quick-emojis {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      gap: 5px;
+      padding-bottom: 2px;
+    }
+    .layout-qemoji-btn {
+      font-family: inherit;
+      flex: 0 0 auto;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      font-size: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .layout-qemoji-btn:active { background: #dbeafe; transform: scale(0.92); }
+    .layout-pool-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .layout-drop-line {
+      height: 5px;
+      border-radius: 999px;
+      background: #dc2626;
+      box-shadow: 0 0 0 2px #ffffff, 0 2px 8px rgba(220, 38, 38, 0.55);
+      pointer-events: none;
+    }
+    .layout-ghost {
+      position: fixed;
+      z-index: 9999;
+      pointer-events: none;
+      background: #ffffff;
+      border: 2px solid #2563eb;
+      border-radius: 11px;
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.3);
+      opacity: 0.96;
+    }
+
     .footer-hint { text-align: center; font-size: 12px; color: #64748b; margin: 12px 0 6px; }
   </style>
 </head>
@@ -3659,12 +3970,13 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <h1>MoMo Tools (v12.67 補丁)</h1>
+        <h1>MoMo Tools (v12.68 補丁)</h1>
         <p>@排單路線優化 → 電話已打變灰防重覆 → 錄音轉約客時間（12:00-12:30）→ SR/ASA 免點貨 → 上貨／落貨 → 拖動排序</p>
       </div>
       <div class="badges-row">
+        <button id="openLayoutBtn" type="button" class="layout-entry-btn" title="自由調整排版" aria-label="自由調整排版">⚙️</button>
         <button id="openHolidayBtn" type="button" class="holiday-entry-btn" aria-label="開啟假期表">
-          <span>📅 假期表</span>
+          <span id="topbarHolidayLbl">📅 假期表</span>
           <span id="topbarHolidayPill" class="holiday-entry-pill hidden"></span>
         </button>
         <span class="privacy-badge">本機離線處理・唔會上傳</span>
@@ -3742,19 +4054,9 @@
             <span>🗺 路線總覽</span>
             <span id="routeModeBadge" class="route-badge">自動排單</span>
           </div>
-          <div class="route-actions">
-            <button id="openStockBtn" type="button" class="btn btn-red-outline btn-sm">📦 點貨 <span id="stockBtnCount">0/0</span></button>
-            <button id="autoSortBtn" type="button" class="btn btn-primary btn-sm">@排單 按時段排單</button>
-            <button id="fastestSortBtn" type="button" class="btn btn-orange-soft btn-sm">⚡ 最快捷(不限時段)</button>
-            <button id="origSortBtn" type="button" class="btn btn-outline btn-sm">原表順序</button>
-          </div>
+          <button id="routeLayoutShortcutBtn" type="button" class="btn btn-outline btn-sm" title="自由調整排版" aria-label="自由調整排版">⚙️ 調整排版</button>
         </div>
-        <div class="route-opts-row">
-          <button id="openReorderBtn" type="button" class="route-reorder-btn" aria-label="開啟一鍵調單">
-            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
-            <span>一鍵調單</span>
-          </button>
-        </div>
+        <div id="routeToolsBar" class="route-tools-bar"></div>
 
         <div id="gpsFirstBox" class="gps-first-box">
           <div class="gps-first-main">
@@ -3934,6 +4236,31 @@
       <div id="reportFormView" class="report-form-wrap hidden">
         <div id="reportHelperBar" class="report-helper-bar"></div>
         <iframe id="reportToolFrame" class="ikea-tool-frame" title="車隊匯報表單"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Layout & Icon Editor Modal (⚙️ 自由調整排版) -->
+  <div id="layoutOverlay" class="modal-overlay layout-overlay hidden" role="dialog" aria-modal="true" aria-label="自由調整排版">
+    <div class="modal-sheet layout-sheet">
+      <div class="modal-head">
+        <button id="layoutCloseBtn" type="button" class="btn btn-outline btn-sm">← 返回</button>
+        <div class="modal-head-title">⚙️ 自由調整排版</div>
+        <button id="layoutResetBtn" type="button" class="btn btn-outline btn-sm">↺ 還原預設</button>
+      </div>
+      <div class="layout-tabs-bar">
+        <div class="seg-group" id="layoutZoneTabs">
+          <button type="button" class="seg-btn active" data-lzone="card">送貨單卡片列</button>
+          <button type="button" class="seg-btn" data-lzone="route">路線工具列</button>
+        </div>
+      </div>
+      <div id="layoutBody" class="modal-body">
+        <input id="layoutPhotoInput" type="file" accept="image/*" class="hidden" />
+        <div id="layoutEditorContent"></div>
+      </div>
+      <div class="modal-foot">
+        <span style="font-size:12px;font-weight:700;color:#475569;">改動已自動儲存至本機</span>
+        <button id="layoutDoneBtn" type="button" class="btn btn-primary btn-sm">完成</button>
       </div>
     </div>
   </div>
@@ -6750,7 +7077,7 @@
     const SUPPORTS_FILE_SHARE = canNativeShareFile();
 
 
-    // ===================== v12.67 IKEA 必須 P1 清單（內建 368 筆 + 自動同步 ikea_master_tool.html） =====================
+    // ===================== v12.68 IKEA 必須 P1 清單（內建 368 筆 + 自動同步 ikea_master_tool.html） =====================
     const BUILTIN_P1_CODES = "00162097 00169560 00178994 00182750 00210343 00216905 00217679 00245960 00247412 00248119 00254884 00267607 00270935 00270940 00271015 00271020 00275928 00308702 00330425 00334758 00345634 00349948 00351352 00351432 00351564 00351601 00355109 00355133 00360733 00366117 00392319 00399660 00421067 00477375 00492899 00508701 00516008 00516094 10210328 10217669 10217674 10247416 10253068 10268003 10270930 10270968 10271005 10328672 10332117 10334606 10355123 10355137 10396642 10404294 10440579 10481616 10483880 10492752 10492827 10508668 10508710 10530264 10550898 20161209 20165165 20165170 20228714 20248118 20248123 20251894 20254883 20270939 20271019 20271024 20281099 20296171 20329794 20334286 20334757 20346939 20346963 20351431 20352567 20355108 20355113 20355132 20360732 20361878 20368832 20404279 20417309 20440574 20451609 20462962 20466267 20481611 20492756 20492902 20525276 20530230 20531654 30178092 30178172 30192578 30210365 30242738 30256179 30258668 30267998 30270934 30271009 30271014 30271028 30275559 30275620 30322853 30332121 30334281 30346948 30351586 30351591 30352883 30355122 30355136 30373705 30373734 30404293 30409889 30421056 30428840 30433484 30440583 30460892 30477369 30480376 30481601 30481615 30492751 30516097 30516101 30538594 40161208 40164909 40165169 40240673 40245920 40245958 40248122 40254882 40264013 40267605 40270938 40270943 40271004 40271018 40271023 40282187 40304354 40319973 40323649 40328675 40330433 40334285 40334563 40346957 40351350 40351430 40351562 40351604 40352566 40355112 40368831 40430593 40440573 40440592 40440629 40470862 40476524 40477359 40481610 40481629 40494028 40508676 40508704 40530253 40530267 40538598 50214999 50217525 50217672 50217686 50254886 50270933 50270966 50271008 50271013 50271027 50271032 50330423 50342082 50344062 50351585 50355121 50355135 50368835 50373728 50392246 50396640 50404292 50417299 50465493 50483982 50492750 50492892 50497333 50530219 50530257 60204928 60217681 60242204 60254881 60270937 60270942 60271017 60271022 60275685 60296169 60321022 60330427 60344066 60346942 60351349 60351429 60351537 60351599 60351603 60355111 60355125 60372224 60373704 60385617 60386990 60394221 60396649 60399662 60404277 60433487 60440572 60440586 60480394 60481628 60483986 60484778 60492759 60492896 60516091 60525279 70165163 70178995 70210354 70219000 70226185 70245947 70268000 70270932 70271012 70271026 70271031 70275618 70279758 70299450 70334279 70334284 70342081 70351508 70351594 70352904 70354861 70355120 70391000 70392245 70404291 70409887 70411244 70440576 70454568 70477372 70483882 70492749 70492834 70496479 70508665 70517245 70538592 80189026 80217680 80242203 80245843 80245918 80248375 80254880 80256450 80270936 80270941 80271016 80271021 80317533 80319136 80330431 80334759 80344070 80351353 80351433 80351536 80351602 80352871 80355110 80355134 80360734 80368834 80372223 80392278 80415604 80433523 80440632 80472703 80477362 80481627 80484089 80492758 80494267 80530227 80573170 90210334 90211041 90230228 90242740 90268004 90270931 90270969 90271011 90271025 90279738 90304356 90318179 90322850 90332123 90334278 90344060 90346945 90351588 90352903 90355124 90362450 90364454 90365793 90396638 90404290 90430595 90460889 90477366 90481603 90492753 90496478 90508914 90528506 90530222 90530260".split(" ");
     const P1_CODE_SET = new Set(BUILTIN_P1_CODES);
 
@@ -6854,6 +7181,10 @@
       reportOrderVal: "",
       reportOrderEdited: false,
       reportCfgOpen: false,
+      layoutModalOpen: false,
+      layoutEditZone: "card",   // "card" | "route"
+      layoutEditingIconId: "",  // toolId currently expanding inline icon editor
+      layoutPhotoTargetId: "",  // toolId awaiting image upload
       holidayModalOpen: false,
       holidayWb: null,
       holidayData: null,        // { fileName, sheetName, sheetNames, importedAt, entries, trucks, months }
@@ -6971,6 +7302,18 @@
       reportFormView: document.getElementById("reportFormView"),
       reportHelperBar: document.getElementById("reportHelperBar"),
       reportToolFrame: document.getElementById("reportToolFrame"),
+      openLayoutBtn: document.getElementById("openLayoutBtn"),
+      routeLayoutShortcutBtn: document.getElementById("routeLayoutShortcutBtn"),
+      routeToolsBar: document.getElementById("routeToolsBar"),
+      topbarHolidayLbl: document.getElementById("topbarHolidayLbl"),
+      layoutOverlay: document.getElementById("layoutOverlay"),
+      layoutCloseBtn: document.getElementById("layoutCloseBtn"),
+      layoutResetBtn: document.getElementById("layoutResetBtn"),
+      layoutDoneBtn: document.getElementById("layoutDoneBtn"),
+      layoutZoneTabs: document.getElementById("layoutZoneTabs"),
+      layoutBody: document.getElementById("layoutBody"),
+      layoutPhotoInput: document.getElementById("layoutPhotoInput"),
+      layoutEditorContent: document.getElementById("layoutEditorContent"),
       openHolidayBtn: document.getElementById("openHolidayBtn"),
       topbarHolidayPill: document.getElementById("topbarHolidayPill"),
       holidayOverlay: document.getElementById("holidayOverlay"),
@@ -7141,7 +7484,7 @@
     function saveCustomGeoMap() { if (state.baseModel) safeStorageSet(geoKey(state.baseModel), JSON.stringify(Object.fromEntries(state.customGeoMap))); }
     function saveCustomPhoneMap() { if (state.baseModel) safeStorageSet(phoneKey(state.baseModel), JSON.stringify(Object.fromEntries(state.customPhoneMap))); }
 
-    // ===================== v12.67 Custom Estate (定位屋苑) Voice & Manual Editor =====================
+    // ===================== v12.68 Custom Estate (定位屋苑) Voice & Manual Editor =====================
     let geoFlashKey = "";
     let geoFlashClearTimer = null;
 
@@ -7356,7 +7699,7 @@
       });
     }
 
-    // ===================== v12.67 Call Tracking (Grey When Dialed) =====================
+    // ===================== v12.68 Call Tracking (Grey When Dialed) =====================
     function makeCallKey(stopKey, rawDigits) {
       const d = String(rawDigits || "").replace(/\D/g, "");
       return `${stopKey}__${d || "main"}`;
@@ -7457,7 +7800,7 @@
       });
     }
 
-    // ===================== v12.67 Spoken Cantonese/Chinese Time Parser & Real-Time Overwrite Voice Recorder =====================
+    // ===================== v12.68 Spoken Cantonese/Chinese Time Parser & Real-Time Overwrite Voice Recorder =====================
     function zhNumToInt(str) {
       const s = String(str || "").trim();
       if (!s) return NaN;
@@ -7677,7 +8020,7 @@
     let apptFlashKey = "";
     let apptFlashClearTimer = null;
 
-    // ===================== v12.67 Bulletproof Native SpeechRecognition Lifecycle Engine =====================
+    // ===================== v12.68 Bulletproof Native SpeechRecognition Lifecycle Engine =====================
     // Fixes iOS Safari "only 1st recording recognizes" bug:
     // - Never calls stop/abort re-entrantly inside onresult
     // - Tracks native WebKit SpeechRecognition state until onend ACTUALLY fires (strong refs prevent premature GC)
@@ -9004,9 +9347,735 @@
     const FLEET_REPORT_URL = "https://forms.cloud.microsoft/pages/responsepage.aspx?id=xdbAniWKj0GzhBx3xVWEwjStreXN2GhCi8-th--4uotURFdCWEc3WkpCVk5VUzdPNERDV0JKVzhVMy4u&route=shorturl";
 
     function syncModalBodyLock() {
-      const open = Boolean(state.focusStopKey) || Boolean(state.stockModalOpen) || Boolean(state.reorderModalOpen) || Boolean(state.ikeaToolOpen) || Boolean(state.reportToolOpen) || Boolean(state.holidayModalOpen);
+      const open = Boolean(state.focusStopKey) || Boolean(state.stockModalOpen) || Boolean(state.reorderModalOpen) || Boolean(state.ikeaToolOpen) || Boolean(state.reportToolOpen) || Boolean(state.holidayModalOpen) || Boolean(state.layoutModalOpen);
       document.body.classList.toggle("modal-open", open);
     }
+
+    // ===================== v12.68 Free Layout & Custom Icon Engine (⚙️ 自由調整排版) =====================
+    const STORAGE_LAYOUT_PREFS = "dispatch_v12_layout_prefs";
+    const QUICK_EMOJIS = ["🚚", "📦", "📞", "🗺️", "📍", "🧸", "🚨", "📋", "📅", "⚡", "↕️", "🔍", "⭐", "🔥", "❤️", "🏠", "🛋️", "🛠️", "✅", "🧭"];
+
+    const LAYOUT_TOOLS = {
+      phone:       { id: "phone",       name: "客人電話",       desc: "一鍵致電客人（打完自動變灰）", defaultEmoji: "📞", zones: ["card"] },
+      map:         { id: "map",         name: "地圖定位",       desc: "開啟 Google Maps 屋苑精準定位", defaultEmoji: "🗺️", isMapImg: true, zones: ["card"] },
+      ikea:        { id: "ikea",        name: "IKEA 速查工具",  desc: "開啟 IKEA 師傅常用資料速查", defaultEmoji: "🧸", zones: ["card", "route"] },
+      call702:     { id: "call702",     name: "聯絡 702",       desc: "一鍵直撥 31250702", defaultEmoji: "📞", zones: ["card", "route"] },
+      report:      { id: "report",      name: "車隊匯報",       desc: "揀選貨品件數進入匯報表單", defaultEmoji: "🚨", zones: ["card"] },
+      copy:        { id: "copy",        name: "複製本單",       desc: "一鍵複製本單地址與貨品明細", defaultEmoji: "📋", zones: ["card"] },
+      focus:       { id: "focus",       name: "單張專注頁",     desc: "進入該單落貨專注檢視", defaultEmoji: "🔍", zones: ["card"] },
+      stock:       { id: "stock",       name: "出車點貨",       desc: "開啟出車點貨清單及件數進度", defaultEmoji: "📦", zones: ["card", "route"] },
+      autoSort:    { id: "autoSort",    name: "@排單 按時段",   desc: "按送貨時段及香港路網排最順路線", defaultEmoji: "🗺️", zones: ["route"] },
+      fastestSort: { id: "fastestSort", name: "最快捷(不限時段)", desc: "忽略時段排最快總路線", defaultEmoji: "⚡", zones: ["route"] },
+      origSort:    { id: "origSort",    name: "原表順序",       desc: "還原 Excel 派車表原本排序", defaultEmoji: "📋", zones: ["route"] },
+      reorder:     { id: "reorder",     name: "一鍵調單",       desc: "開啟純拖動排列清單自訂順序", defaultEmoji: "↕️", zones: ["card", "route"] },
+      holiday:     { id: "holiday",     name: "假期表",         desc: "檢視車隊假期表及放假倒數", defaultEmoji: "📅", zones: ["card", "route"] },
+      gps:         { id: "gps",         name: "定位去 #1",      desc: "獲取當前 GPS 計算去 #1 需時", defaultEmoji: "📍", zones: ["card", "route"] },
+      jumpDone:    { id: "jumpDone",    name: "跳至完成單",     desc: "快速滾動至底部已完成單位置", defaultEmoji: "⬇️", zones: ["route"] },
+    };
+
+    const DEFAULT_LAYOUT_PREFS = {
+      card: ["phone", "map", "ikea", "call702"],
+      route: ["stock", "autoSort", "fastestSort", "origSort", "reorder"],
+      icons: {}, // toolId -> { type: "emoji"|"photo", val: string }
+    };
+
+    function loadLayoutPrefs() {
+      try {
+        const raw = JSON.parse(safeStorageGet(STORAGE_LAYOUT_PREFS) || "null");
+        if (raw && typeof raw === "object") {
+          const card = Array.isArray(raw.card)
+            ? raw.card.filter((id) => LAYOUT_TOOLS[id] && LAYOUT_TOOLS[id].zones.includes("card"))
+            : DEFAULT_LAYOUT_PREFS.card.slice();
+          const route = Array.isArray(raw.route)
+            ? raw.route.filter((id) => LAYOUT_TOOLS[id] && LAYOUT_TOOLS[id].zones.includes("route"))
+            : DEFAULT_LAYOUT_PREFS.route.slice();
+          const icons = (raw.icons && typeof raw.icons === "object") ? raw.icons : {};
+          return { card, route, icons };
+        }
+      } catch (_e) {}
+      return {
+        card: DEFAULT_LAYOUT_PREFS.card.slice(),
+        route: DEFAULT_LAYOUT_PREFS.route.slice(),
+        icons: {},
+      };
+    }
+
+    state.layoutPrefs = loadLayoutPrefs();
+
+    function saveLayoutPrefs() {
+      try {
+        safeStorageSet(STORAGE_LAYOUT_PREFS, JSON.stringify(state.layoutPrefs));
+      } catch (_e) {
+        showToast("儲存空間不足，請改用較細嘅相片或 Emoji 圖標");
+      }
+    }
+
+    function getToolIconSpec(toolId) {
+      const custom = state.layoutPrefs && state.layoutPrefs.icons ? state.layoutPrefs.icons[toolId] : null;
+      if (custom && custom.val) return custom;
+      const meta = LAYOUT_TOOLS[toolId];
+      if (meta && meta.isMapImg) return { type: "builtin_map", val: MAP_ICON_DATA_URL };
+      return { type: "emoji", val: (meta && meta.defaultEmoji) || "🔘" };
+    }
+
+    function renderToolIconHtml(toolId, { fullTile = false } = {}) {
+      const spec = getToolIconSpec(toolId);
+      if (spec.type === "photo" || spec.type === "builtin_map") {
+        const cls = fullTile ? "custom-ico-img lg" : "custom-ico-img";
+        return `<img class="${cls}" src="${spec.val}" alt="" decoding="async" />`;
+      }
+      return `<span class="custom-ico-emoji">${htmlEsc(spec.val)}</span>`;
+    }
+
+    function syncTopbarCustomIcons() {
+      if (el.topbarHolidayLbl) {
+        el.topbarHolidayLbl.innerHTML = `${renderToolIconHtml("holiday")} 假期表`;
+      }
+    }
+    syncTopbarCustomIcons();
+
+    function renderCustomCardActionsHtml(stop, { isDone = false, inFocus = false } = {}) {
+      const disAttr = isDone ? ' tabindex="-1" aria-disabled="true"' : "";
+      const list = (state.layoutPrefs && Array.isArray(state.layoutPrefs.card)) ? state.layoutPrefs.card : DEFAULT_LAYOUT_PREFS.card;
+      const altBtns = (stop.altPhones || []).map((p) =>
+        renderPhoneBtnHtml(stop, { digits: p.short8, label: p.short8, variant: "card", isDone, isAlt: true })
+      ).join("");
+
+      const parts = [];
+      for (const toolId of list) {
+        if (toolId === "phone") {
+          const phIcon = renderToolIconHtml("phone");
+          if (stop.telUrl) {
+            const cleanD = String(stop.phone || "").replace(/\D/g, "");
+            const cKey = makeCallKey(stop.key, cleanD);
+            const isCalled = state.calledSet.has(cKey);
+            const resetBtn = (isCalled && !isDone)
+              ? `<button type="button" class="call-reset-btn" data-uncall-key="${htmlEsc(cKey)}" title="取消已打標記" aria-label="取消已打標記">↺</button>`
+              : "";
+            const lblHtml = isCalled ? `✓ 已打 ${htmlEsc(stop.phone)}` : `${phIcon} ${htmlEsc(stop.phone)}`;
+            parts.push(`<span class="call-btn-group"><a class="m-pill-btn call${isCalled ? " is-called" : ""}" href="tel:${htmlEsc(cleanD)}" data-call-key="${htmlEsc(cKey)}" data-call-label="${htmlEsc(stop.phone)}"${disAttr}>${lblHtml}</a>${resetBtn}</span>${altBtns}`);
+          } else {
+            parts.push(`<button type="button" class="m-pill-btn call-empty" data-edit-phone="${htmlEsc(stop.key)}"${disAttr}>${phIcon} 補填客人電話</button>${altBtns}`);
+          }
+        } else if (toolId === "map") {
+          if (stop.mapUrl) {
+            const spec = getToolIconSpec("map");
+            const isEmo = spec.type === "emoji";
+            parts.push(`<a class="pin-btn${isEmo ? " is-custom-emoji" : ""}" href="${htmlEsc(stop.mapUrl)}" aria-label="${htmlEsc(stop.geo.label)}"${disAttr}>${renderToolIconHtml("map", { fullTile: !isEmo })}</a>`);
+          }
+        } else if (toolId === "ikea") {
+          const spec = getToolIconSpec("ikea");
+          const isPhoto = spec.type === "photo";
+          parts.push(`<button type="button" class="ikea-tool-btn${isPhoto ? " has-photo" : ""}" data-open-ikea-tool="1" title="開啟 IKEA 師傅速查工具" aria-label="開啟 IKEA 師傅速查工具"${disAttr}>${renderToolIconHtml("ikea", { fullTile: isPhoto })}</button>`);
+        } else if (toolId === "call702") {
+          parts.push(`<a class="m-pill-btn call-702" href="tel:31250702" data-call-702="1" title="一鍵聯絡702（31250702）" aria-label="一鍵聯絡702（31250702）"${disAttr}>${renderToolIconHtml("call702")} 聯絡702</a>`);
+        } else if (toolId === "report") {
+          parts.push(`<button type="button" class="m-card-tool-btn is-report" data-open-report-tool="${htmlEsc(stop.key)}" title="車隊匯報"${disAttr}>${renderToolIconHtml("report")} 匯報</button>`);
+        } else if (toolId === "copy") {
+          parts.push(`<button type="button" class="m-card-tool-btn" data-copy-stop="${htmlEsc(stop.key)}" title="複製本單資料"${disAttr}>${renderToolIconHtml("copy")} 複製</button>`);
+        } else if (toolId === "focus") {
+          if (!inFocus) {
+            parts.push(`<button type="button" class="m-card-tool-btn is-focus" data-open-focus-btn="${htmlEsc(stop.key)}" title="進入專注頁"${disAttr}>${renderToolIconHtml("focus")} 專注</button>`);
+          }
+        } else if (toolId === "stock") {
+          parts.push(`<button type="button" class="m-card-tool-btn is-stock" data-card-tool="stock" title="開啟出車點貨清單"${disAttr}>${renderToolIconHtml("stock")} 點貨</button>`);
+        } else if (toolId === "reorder") {
+          parts.push(`<button type="button" class="m-card-tool-btn" data-card-tool="reorder" title="開啟一鍵調單"${disAttr}>${renderToolIconHtml("reorder")} 調單</button>`);
+        } else if (toolId === "holiday") {
+          parts.push(`<button type="button" class="m-card-tool-btn is-holiday" data-card-tool="holiday" title="開啟假期表"${disAttr}>${renderToolIconHtml("holiday")} 假期表</button>`);
+        } else if (toolId === "gps") {
+          parts.push(`<button type="button" class="m-card-tool-btn is-gps" data-card-tool="gps" title="獲取定位去 #1"${disAttr}>${renderToolIconHtml("gps")} 定位</button>`);
+        }
+      }
+      if (inFocus && !list.includes("copy")) {
+        parts.push(`<button type="button" class="m-pill-btn" id="focusCopyBtn"${disAttr}>複製</button>`);
+      }
+      return parts.join("");
+    }
+
+    function bindExtraCardToolBtns(container) {
+      container.querySelectorAll("[data-open-focus-btn]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const key = btn.getAttribute("data-open-focus-btn");
+          if (key && !state.doneSet.has(key)) openFocusModal(key);
+        });
+      });
+      container.querySelectorAll("[data-card-tool]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const card = btn.closest("[data-stop-card]");
+          if (card && card.classList.contains("is-done-card")) return;
+          const act = btn.getAttribute("data-card-tool");
+          if (act === "stock") openStockModal();
+          else if (act === "reorder") openReorderModal();
+          else if (act === "holiday") openHolidayModal();
+          else if (act === "gps") requestDriverGps();
+        });
+      });
+    }
+
+    function renderRouteToolsBar(base, loadedCnt, loadableCnt, allLoaded) {
+      if (!el.routeToolsBar) return;
+      const list = (state.layoutPrefs && Array.isArray(state.layoutPrefs.route)) ? state.layoutPrefs.route : DEFAULT_LAYOUT_PREFS.route;
+      if (!list.length) {
+        el.routeToolsBar.innerHTML = `<span style="font-size:12px;color:#64748b;font-weight:700;">已隱藏全部工具，可按右上角「⚙️ 調整排版」加返圖標</span>`;
+        return;
+      }
+      const stockTxt = loadableCnt > 0 ? `${loadedCnt}/${loadableCnt}` : "免點";
+      const htmlParts = list.map((toolId) => {
+        const ico = renderToolIconHtml(toolId);
+        if (toolId === "stock") {
+          return `<button type="button" class="btn btn-red-outline btn-sm${allLoaded ? " all-ok" : ""}" data-rtool="stock">${ico} 點貨 <span>${htmlEsc(stockTxt)}</span></button>`;
+        }
+        if (toolId === "autoSort") {
+          const cls = state.orderMode === "auto" ? "btn btn-primary btn-sm" : "btn btn-outline btn-sm";
+          return `<button type="button" class="${cls}" data-rtool="autoSort">${ico} @排單 按時段</button>`;
+        }
+        if (toolId === "fastestSort") {
+          const cls = state.orderMode === "fastest" ? "btn btn-orange-soft btn-sm active" : "btn btn-orange-soft btn-sm";
+          return `<button type="button" class="${cls}" data-rtool="fastestSort">${ico} 最快捷(不限時段)</button>`;
+        }
+        if (toolId === "origSort") {
+          const cls = state.orderMode === "orig" ? "btn btn-primary btn-sm" : "btn btn-outline btn-sm";
+          return `<button type="button" class="${cls}" data-rtool="origSort">${ico} 原表順序</button>`;
+        }
+        if (toolId === "reorder") {
+          return `<button type="button" class="route-reorder-btn" data-rtool="reorder" aria-label="開啟一鍵調單">${ico} <span>一鍵調單</span></button>`;
+        }
+        if (toolId === "holiday") {
+          return `<button type="button" class="btn btn-outline btn-sm" data-rtool="holiday">${ico} 假期表</button>`;
+        }
+        if (toolId === "ikea") {
+          return `<button type="button" class="btn btn-outline btn-sm" data-rtool="ikea">${ico} IKEA 速查</button>`;
+        }
+        if (toolId === "call702") {
+          return `<a class="btn btn-sm" style="background:#f0fdf4;border:1.5px solid #4ade80;color:#15803d;" href="tel:31250702">${ico} 聯絡702</a>`;
+        }
+        if (toolId === "gps") {
+          return `<button type="button" class="btn btn-gps-soft btn-sm" data-rtool="gps">${ico} 定位去 #1</button>`;
+        }
+        if (toolId === "jumpDone") {
+          return `<button type="button" class="btn btn-outline btn-sm" data-rtool="jumpDone">${ico} 完成單</button>`;
+        }
+        return "";
+      });
+      el.routeToolsBar.innerHTML = htmlParts.join("");
+
+      el.routeToolsBar.querySelectorAll("[data-rtool]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const act = btn.getAttribute("data-rtool");
+          if (act === "stock") openStockModal();
+          else if (act === "autoSort") {
+            if (!state.baseModel) return;
+            state.orderedKeys = state.baseModel.autoKeys.slice();
+            state.orderMode = "auto";
+            saveOrder();
+            renderResultPanel();
+          } else if (act === "fastestSort") {
+            if (!state.baseModel) return;
+            state.orderedKeys = state.baseModel.fastestKeys.slice();
+            state.orderMode = "fastest";
+            saveOrder();
+            renderResultPanel();
+          } else if (act === "origSort") {
+            if (!state.baseModel) return;
+            state.orderedKeys = state.baseModel.origKeys.slice();
+            state.orderMode = "orig";
+            saveOrder();
+            renderResultPanel();
+          } else if (act === "reorder") openReorderModal();
+          else if (act === "holiday") openHolidayModal();
+          else if (act === "ikea") openIkeaToolModal();
+          else if (act === "gps") requestDriverGps();
+          else if (act === "jumpDone" && el.jumpDoneBtn) el.jumpDoneBtn.click();
+        });
+      });
+    }
+
+    function applyLayoutChangesLive() {
+      saveLayoutPrefs();
+      syncTopbarCustomIcons();
+      if (state.baseModel) {
+        renderResultPanel();
+        if (state.focusStopKey) renderFocusModal();
+      }
+      if (state.layoutModalOpen) renderLayoutEditorModal();
+    }
+
+    function compressPhotoFileToIconDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error("無法讀取相片"));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error("圖片格式唔支援"));
+          img.onload = () => {
+            const size = 96;
+            const canvas = document.createElement("canvas");
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext("2d");
+            const minSide = Math.min(img.width, img.height);
+            const sx = (img.width - minSide) / 2;
+            const sy = (img.height - minSide) / 2;
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, size, size);
+            ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+            let out = "";
+            try { out = canvas.toDataURL("image/webp", 0.84); } catch (_e) {}
+            if (!out || !out.startsWith("data:image/webp")) {
+              out = canvas.toDataURL("image/jpeg", 0.82);
+            }
+            resolve(out);
+          };
+          img.src = String(reader.result || "");
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    let layoutDrag = null;
+    let layoutSwipeCloseTimer = null;
+
+    function resetLayoutSheetMotion() {
+      if (layoutSwipeCloseTimer) { clearTimeout(layoutSwipeCloseTimer); layoutSwipeCloseTimer = null; }
+      const sheet = el.layoutOverlay ? el.layoutOverlay.querySelector(".layout-sheet") : null;
+      if (sheet) {
+        sheet.classList.remove("is-swiping", "is-returning", "is-closing");
+        sheet.style.transform = "";
+      }
+      if (el.layoutOverlay) el.layoutOverlay.style.background = "";
+    }
+
+    function stopLayoutDrag(commit) {
+      if (!layoutDrag) return;
+      const ds = layoutDrag;
+      layoutDrag = null;
+      if (ds.rafId) cancelAnimationFrame(ds.rafId);
+      window.removeEventListener("pointermove", ds.onMove);
+      window.removeEventListener("pointerup", ds.onUp);
+      window.removeEventListener("pointercancel", ds.onCancel);
+      ds.ghost.remove();
+      ds.dropLine.remove();
+      ds.srcRow.classList.remove("is-ldrag-src");
+      if (commit && ds.targetId && ds.targetId !== ds.fromId) {
+        const zone = state.layoutEditZone;
+        const curArr = (state.layoutPrefs[zone] || []).slice();
+        const next = curArr.filter((id) => id !== ds.fromId);
+        let ins = next.indexOf(ds.targetId);
+        if (ins < 0) ins = next.length;
+        else if (!ds.placeBefore) ins += 1;
+        next.splice(ins, 0, ds.fromId);
+        state.layoutPrefs[zone] = next;
+        applyLayoutChangesLive();
+      }
+    }
+
+    function openLayoutModal(defaultZone = "") {
+      stopActiveVoiceRec(true);
+      if (defaultZone === "card" || defaultZone === "route") {
+        state.layoutEditZone = defaultZone;
+      }
+      state.layoutEditingIconId = "";
+      state.layoutModalOpen = true;
+      syncModalBodyLock();
+      renderLayoutEditorModal();
+    }
+
+    function closeLayoutModal() {
+      stopLayoutDrag(false);
+      resetLayoutSheetMotion();
+      state.layoutModalOpen = false;
+      state.layoutEditingIconId = "";
+      if (el.layoutOverlay) el.layoutOverlay.classList.add("hidden");
+      syncModalBodyLock();
+    }
+
+    function renderLayoutEditorModal() {
+      if (!state.layoutModalOpen || !el.layoutOverlay || !el.layoutEditorContent) return;
+      resetLayoutSheetMotion();
+      el.layoutOverlay.classList.remove("hidden");
+
+      const zone = state.layoutEditZone;
+      if (el.layoutZoneTabs) {
+        el.layoutZoneTabs.querySelectorAll("[data-lzone]").forEach((b) => {
+          b.classList.toggle("active", b.getAttribute("data-lzone") === zone);
+        });
+      }
+
+      const activeIds = (state.layoutPrefs[zone] || []).slice();
+      const activeSet = new Set(activeIds);
+      const poolTools = Object.values(LAYOUT_TOOLS).filter((t) => t.zones.includes(zone) && !activeSet.has(t.id));
+
+      const previewHtml = activeIds.length
+        ? activeIds.map((id) => {
+            const t = LAYOUT_TOOLS[id];
+            if (!t) return "";
+            return `<span class="layout-preview-pill">${renderToolIconHtml(id)} <span>${htmlEsc(t.name)}</span></span>`;
+          }).join("")
+        : `<span style="font-size:12px;color:#64748b;">未放置任何圖標，可於下方按「＋ 加入」</span>`;
+
+      const activeRowsHtml = activeIds.length
+        ? activeIds.map((id) => {
+            const t = LAYOUT_TOOLS[id];
+            if (!t) return "";
+            const spec = getToolIconSpec(id);
+            const isEditing = state.layoutEditingIconId === id;
+            const curEmojiVal = spec.type === "emoji" ? spec.val : "";
+            const isCustom = Boolean(state.layoutPrefs.icons && state.layoutPrefs.icons[id]);
+
+            const editorHtml = isEditing
+              ? `<div class="layout-icon-editor">` +
+                  `<div class="layout-icon-edit-row">` +
+                    `<input type="text" class="layout-emoji-inp" data-lemoji-inp="${htmlEsc(id)}" value="${htmlEsc(curEmojiVal)}" placeholder="點此用 Emoji 鍵盤輸入新圖標" maxlength="8" autocomplete="off" />` +
+                    `<button type="button" class="btn btn-primary btn-sm" data-lemoji-save="${htmlEsc(id)}">套用</button>` +
+                  `</div>` +
+                  `<div class="layout-quick-emojis">` +
+                    QUICK_EMOJIS.map((em) => `<button type="button" class="layout-qemoji-btn" data-lqemoji="${htmlEsc(em)}" data-ltool="${htmlEsc(id)}">${em}</button>`).join("") +
+                  `</div>` +
+                  `<div class="layout-icon-edit-row">` +
+                    `<button type="button" class="btn btn-orange btn-sm" data-lphoto-btn="${htmlEsc(id)}">📷 揀相片做圖標</button>` +
+                    (isCustom ? `<button type="button" class="btn btn-outline btn-sm" data-licon-reset="${htmlEsc(id)}">還原預設圖標</button>` : "") +
+                    `<button type="button" class="btn btn-outline btn-sm" style="margin-left:auto;" data-licon-close="1">收起</button>` +
+                  `</div>` +
+                `</div>`
+              : "";
+
+            return `<div class="layout-row" data-lrow="${htmlEsc(id)}">` +
+              `<div class="layout-row-main">` +
+                `<div class="layout-drag-handle" data-lhandle="${htmlEsc(id)}" role="button" aria-label="按住上下拖動位置">${SVG_DRAG}</div>` +
+                `<div class="layout-ico-badge">${renderToolIconHtml(id, { fullTile: spec.type === "photo" || spec.type === "builtin_map" })}</div>` +
+                `<div class="layout-row-info">` +
+                  `<div class="layout-row-name">${htmlEsc(t.name)}</div>` +
+                  `<div class="layout-row-desc">${htmlEsc(t.desc)}</div>` +
+                `</div>` +
+                `<div class="layout-row-btns">` +
+                  `<button type="button" class="layout-mini-btn edit" data-ledit-icon="${htmlEsc(id)}">🎨 換圖標</button>` +
+                  `<button type="button" class="layout-mini-btn remove" data-lremove="${htmlEsc(id)}" title="移除此功能" aria-label="移除 ${htmlEsc(t.name)}">✕</button>` +
+                `</div>` +
+              `</div>` +
+              editorHtml +
+            `</div>`;
+          }).join("")
+        : `<div class="focus-empty-state" style="margin-bottom:14px;">目前排版未有圖標，請於下方揀選新增</div>`;
+
+      const poolHtml = poolTools.length
+        ? poolTools.map((t) => {
+            const spec = getToolIconSpec(t.id);
+            return `<div class="layout-row">` +
+              `<div class="layout-row-main">` +
+                `<div class="layout-ico-badge">${renderToolIconHtml(t.id, { fullTile: spec.type === "photo" || spec.type === "builtin_map" })}</div>` +
+                `<div class="layout-row-info">` +
+                  `<div class="layout-row-name">${htmlEsc(t.name)}</div>` +
+                  `<div class="layout-row-desc">${htmlEsc(t.desc)}</div>` +
+                `</div>` +
+                `<button type="button" class="layout-mini-btn add" data-ladd="${htmlEsc(t.id)}">＋ 加入</button>` +
+              `</div>` +
+            `</div>`;
+          }).join("")
+        : `<div style="font-size:12.5px;color:#64748b;text-align:center;padding:10px 0;font-weight:700;">✅ 呢個區域嘅所有現有功能都已經加入晒啦</div>`;
+
+      el.layoutEditorContent.innerHTML =
+        `<div class="layout-preview-box">` +
+          `<div class="layout-sec-title"><span>👀 即時排版預覽（左至右順序）</span><span>${activeIds.length} 個</span></div>` +
+          `<div class="layout-preview-strip">${previewHtml}</div>` +
+        `</div>` +
+        `<div class="layout-sec-title"><span>✋ 按住左側 ≡ 上下拖動改位置</span><span>可換圖標 / 移除</span></div>` +
+        `<div id="layoutActiveList" class="layout-active-list">${activeRowsHtml}</div>` +
+        `<div class="layout-sec-title"><span>➕ 可新增現有功能（${poolTools.length} 個）</span></div>` +
+        `<div class="layout-pool-grid">${poolHtml}</div>`;
+
+      // Bind remove
+      el.layoutEditorContent.querySelectorAll("[data-lremove]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-lremove");
+          state.layoutPrefs[zone] = (state.layoutPrefs[zone] || []).filter((x) => x !== id);
+          if (state.layoutEditingIconId === id) state.layoutEditingIconId = "";
+          applyLayoutChangesLive();
+        });
+      });
+
+      // Bind add
+      el.layoutEditorContent.querySelectorAll("[data-ladd]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-ladd");
+          const cur = state.layoutPrefs[zone] || [];
+          if (!cur.includes(id)) {
+            state.layoutPrefs[zone] = cur.concat(id);
+            applyLayoutChangesLive();
+          }
+        });
+      });
+
+      // Bind toggle icon editor
+      el.layoutEditorContent.querySelectorAll("[data-ledit-icon]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-ledit-icon");
+          state.layoutEditingIconId = (state.layoutEditingIconId === id) ? "" : id;
+          renderLayoutEditorModal();
+          if (state.layoutEditingIconId === id) {
+            const inp = el.layoutEditorContent.querySelector(`[data-lemoji-inp="${CSS.escape(id)}"]`);
+            if (inp) setTimeout(() => inp.focus(), 40);
+          }
+        });
+      });
+
+      el.layoutEditorContent.querySelectorAll("[data-licon-close]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.layoutEditingIconId = "";
+          renderLayoutEditorModal();
+        });
+      });
+
+      // Bind Emoji save
+      el.layoutEditorContent.querySelectorAll("[data-lemoji-save]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-lemoji-save");
+          const inp = el.layoutEditorContent.querySelector(`[data-lemoji-inp="${CSS.escape(id)}"]`);
+          const val = inp ? inp.value.trim() : "";
+          if (!val) {
+            showToast("請輸入 Emoji 或短字，或者按「📷 揀相片做圖標」");
+            return;
+          }
+          state.layoutPrefs.icons[id] = { type: "emoji", val };
+          state.layoutEditingIconId = "";
+          applyLayoutChangesLive();
+          showToast("✅ 已更新圖標");
+        });
+      });
+
+      el.layoutEditorContent.querySelectorAll("[data-lemoji-inp]").forEach((inp) => {
+        inp.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            const id = inp.getAttribute("data-lemoji-inp");
+            const saveBtn = el.layoutEditorContent.querySelector(`[data-lemoji-save="${CSS.escape(id)}"]`);
+            if (saveBtn) saveBtn.click();
+          }
+        });
+      });
+
+      // Bind quick emoji chips
+      el.layoutEditorContent.querySelectorAll("[data-lqemoji]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const em = btn.getAttribute("data-lqemoji");
+          const id = btn.getAttribute("data-ltool");
+          if (!em || !id) return;
+          state.layoutPrefs.icons[id] = { type: "emoji", val: em };
+          state.layoutEditingIconId = "";
+          applyLayoutChangesLive();
+          showToast(`✅ 已更換為 ${em}`);
+        });
+      });
+
+      // Bind photo picker button
+      el.layoutEditorContent.querySelectorAll("[data-lphoto-btn]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-lphoto-btn");
+          state.layoutPhotoTargetId = id;
+          if (el.layoutPhotoInput) {
+            el.layoutPhotoInput.value = "";
+            el.layoutPhotoInput.click();
+          }
+        });
+      });
+
+      // Bind reset single icon
+      el.layoutEditorContent.querySelectorAll("[data-licon-reset]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-licon-reset");
+          if (state.layoutPrefs.icons) delete state.layoutPrefs.icons[id];
+          state.layoutEditingIconId = "";
+          applyLayoutChangesLive();
+          showToast("↺ 已還原預設圖標");
+        });
+      });
+
+      // Bind drag-and-drop handles on active rows
+      const listEl = el.layoutEditorContent.querySelector("#layoutActiveList");
+      if (listEl) {
+        listEl.querySelectorAll("[data-lhandle]").forEach((handle) => {
+          handle.addEventListener("pointerdown", (e) => {
+            if (e.button && e.button !== 0) return;
+            e.preventDefault();
+            e.stopPropagation();
+            const fromId = handle.getAttribute("data-lhandle");
+            const srcRow = handle.closest(".layout-row");
+            if (!fromId || !srcRow) return;
+
+            const rect = srcRow.getBoundingClientRect();
+            const ghost = srcRow.cloneNode(true);
+            ghost.classList.add("layout-ghost");
+            ghost.style.left = rect.left + "px";
+            ghost.style.top = rect.top + "px";
+            ghost.style.width = rect.width + "px";
+            document.body.appendChild(ghost);
+
+            const dropLine = document.createElement("div");
+            dropLine.className = "layout-drop-line";
+            srcRow.classList.add("is-ldrag-src");
+            try { if (navigator.vibrate) navigator.vibrate(12); } catch (_e) {}
+
+            const updateTarget = (clientY) => {
+              if (!layoutDrag) return;
+              const rows = Array.from(listEl.querySelectorAll(".layout-row"));
+              let bestRow = null, bestBefore = true, bestDist = Infinity;
+              for (const r of rows) {
+                const rr = r.getBoundingClientRect();
+                const mid = rr.top + rr.height / 2;
+                const d = Math.abs(clientY - mid);
+                if (d < bestDist) { bestDist = d; bestRow = r; bestBefore = clientY < mid; }
+              }
+              if (bestRow) {
+                layoutDrag.targetId = bestRow.getAttribute("data-lrow");
+                layoutDrag.placeBefore = bestBefore;
+                if (bestBefore) listEl.insertBefore(layoutDrag.dropLine, bestRow);
+                else listEl.insertBefore(layoutDrag.dropLine, bestRow.nextSibling);
+              }
+            };
+
+            const autoScroll = () => {
+              if (!layoutDrag || !el.layoutBody) return;
+              const bRect = el.layoutBody.getBoundingClientRect();
+              const edge = 64;
+              let delta = 0;
+              if (layoutDrag.lastY < bRect.top + edge) delta = -Math.ceil(((bRect.top + edge - layoutDrag.lastY) / edge) * 12);
+              else if (layoutDrag.lastY > bRect.bottom - edge) delta = Math.ceil(((layoutDrag.lastY - (bRect.bottom - edge)) / edge) * 12);
+              if (delta !== 0) {
+                el.layoutBody.scrollTop += delta;
+                updateTarget(layoutDrag.lastY);
+              }
+              layoutDrag.rafId = requestAnimationFrame(autoScroll);
+            };
+
+            const onMove = (ev) => {
+              if (!layoutDrag) return;
+              ev.preventDefault();
+              layoutDrag.lastY = ev.clientY;
+              layoutDrag.ghost.style.top = (ev.clientY - layoutDrag.offsetY) + "px";
+              updateTarget(ev.clientY);
+            };
+            const onUp = () => stopLayoutDrag(true);
+            const onCancel = () => stopLayoutDrag(false);
+
+            layoutDrag = {
+              fromId,
+              srcRow,
+              ghost,
+              dropLine,
+              offsetY: e.clientY - rect.top,
+              lastY: e.clientY,
+              targetId: fromId,
+              placeBefore: true,
+              onMove,
+              onUp,
+              onCancel,
+              rafId: 0,
+            };
+            layoutDrag.rafId = requestAnimationFrame(autoScroll);
+
+            window.addEventListener("pointermove", onMove, { passive: false });
+            window.addEventListener("pointerup", onUp);
+            window.addEventListener("pointercancel", onCancel);
+          });
+        });
+      }
+    }
+
+    if (el.openLayoutBtn) el.openLayoutBtn.addEventListener("click", () => openLayoutModal());
+    if (el.routeLayoutShortcutBtn) el.routeLayoutShortcutBtn.addEventListener("click", () => openLayoutModal("route"));
+    if (el.layoutCloseBtn) el.layoutCloseBtn.addEventListener("click", closeLayoutModal);
+    if (el.layoutDoneBtn) el.layoutDoneBtn.addEventListener("click", closeLayoutModal);
+    if (el.layoutOverlay) el.layoutOverlay.addEventListener("click", (e) => { if (e.target === el.layoutOverlay) closeLayoutModal(); });
+    if (el.layoutZoneTabs) {
+      el.layoutZoneTabs.querySelectorAll("[data-lzone]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.layoutEditZone = btn.getAttribute("data-lzone") || "card";
+          state.layoutEditingIconId = "";
+          renderLayoutEditorModal();
+        });
+      });
+    }
+    if (el.layoutResetBtn) {
+      el.layoutResetBtn.addEventListener("click", () => {
+        if (!window.confirm("確定要還原全部預設排版同圖標？")) return;
+        state.layoutPrefs = {
+          card: DEFAULT_LAYOUT_PREFS.card.slice(),
+          route: DEFAULT_LAYOUT_PREFS.route.slice(),
+          icons: {},
+        };
+        state.layoutEditingIconId = "";
+        applyLayoutChangesLive();
+        showToast("↺ 已還原全部預設排版及圖標");
+      });
+    }
+    if (el.layoutPhotoInput) {
+      el.layoutPhotoInput.addEventListener("change", async (e) => {
+        const file = e.target.files && e.target.files[0];
+        const targetId = state.layoutPhotoTargetId;
+        if (!file || !targetId) return;
+        try {
+          const dataUrl = await compressPhotoFileToIconDataUrl(file);
+          state.layoutPrefs.icons[targetId] = { type: "photo", val: dataUrl };
+          state.layoutEditingIconId = "";
+          applyLayoutChangesLive();
+          showToast("✅ 已設定相片為新圖標");
+        } catch (err) {
+          showToast(err && err.message ? err.message : "相片處理失敗");
+        }
+      });
+    }
+    (() => {
+      const sheet = el.layoutOverlay ? el.layoutOverlay.querySelector(".layout-sheet") : null;
+      if (!sheet) return;
+      let sw = null;
+      sheet.addEventListener("touchstart", (e) => {
+        if (!state.layoutModalOpen || layoutDrag || e.touches.length !== 1 || e.target.closest(".layout-drag-handle, input, button")) { sw = null; return; }
+        const t = e.touches[0];
+        sw = { startX: t.clientX, startY: t.clientY, dx: 0, locked: false, active: false };
+      }, { passive: true });
+      sheet.addEventListener("touchmove", (e) => {
+        if (!sw || !state.layoutModalOpen || layoutDrag || e.touches.length !== 1) return;
+        const t = e.touches[0];
+        const dx = t.clientX - sw.startX;
+        const dy = t.clientY - sw.startY;
+        if (!sw.locked) {
+          if (Math.abs(dx) < 12 && Math.abs(dy) < 12) return;
+          if (dx > 0 && Math.abs(dx) > Math.abs(dy) * 1.35) {
+            sw.locked = true; sw.active = true;
+            sheet.classList.remove("is-returning", "is-closing");
+            sheet.classList.add("is-swiping");
+          } else { sw = null; return; }
+        }
+        if (sw.active) {
+          e.preventDefault();
+          sw.dx = Math.max(0, dx);
+          sheet.style.transform = `translate3d(${sw.dx}px, 0, 0)`;
+          const ratio = Math.min(1, sw.dx / Math.max(240, window.innerWidth));
+          el.layoutOverlay.style.background = `rgba(15, 23, 42, ${(0.58 * (1 - ratio * 0.72)).toFixed(3)})`;
+        }
+      }, { passive: false });
+      const endSw = (cancelled) => {
+        if (!sw) return;
+        const cur = sw; sw = null;
+        if (!cur.active) return;
+        sheet.classList.remove("is-swiping");
+        const thresh = Math.min(130, Math.max(85, window.innerWidth * 0.25));
+        if (!cancelled && cur.dx >= thresh) {
+          sheet.classList.add("is-closing");
+          sheet.style.transform = `translate3d(${window.innerWidth}px, 0, 0)`;
+          el.layoutOverlay.style.background = "rgba(15, 23, 42, 0)";
+          layoutSwipeCloseTimer = setTimeout(() => { layoutSwipeCloseTimer = null; closeLayoutModal(); }, 175);
+        } else {
+          sheet.classList.add("is-returning");
+          sheet.style.transform = "";
+          el.layoutOverlay.style.background = "";
+        }
+      };
+      sheet.addEventListener("touchend", () => endSw(false), { passive: true });
+      sheet.addEventListener("touchcancel", () => endSw(true), { passive: true });
+    })();
 
     const STORAGE_REPORT_PREFILL_CFG = "dispatch_v12_report_prefill_cfg";
 
@@ -10126,8 +11195,9 @@
 
       const allLoaded = loadableCnt > 0 && loadedCnt === loadableCnt;
       const allUnloaded = base.totalItems > 0 && unloadedCnt === base.totalItems;
-      el.stockBtnCount.textContent = loadableCnt > 0 ? `${loadedCnt}/${loadableCnt}` : "免點";
-      el.openStockBtn.classList.toggle("all-ok", allLoaded);
+      if (el.stockBtnCount) el.stockBtnCount.textContent = loadableCnt > 0 ? `${loadedCnt}/${loadableCnt}` : "免點";
+      if (el.openStockBtn) el.openStockBtn.classList.toggle("all-ok", allLoaded);
+      renderRouteToolsBar(base, loadedCnt, loadableCnt, allLoaded);
 
       // KPIs
       const allFleetItems = base.allStops.flatMap((s) => s.items || []);
@@ -10191,9 +11261,9 @@
       const modeLblMap = { auto: "按時段排單", fastest: "⚡ 最快捷(不限時段)", orig: "原表順序", custom: "手動拖動順序" };
       el.routeModeBadge.textContent = modeLblMap[state.orderMode] || "自動 @排單";
       el.routeModeBadge.className = "route-badge" + (state.orderMode === "custom" ? " manual" : (state.orderMode === "fastest" ? " fastest" : ""));
-      el.autoSortBtn.className = state.orderMode === "auto" ? "btn btn-primary btn-sm" : "btn btn-outline btn-sm";
-      el.fastestSortBtn.className = state.orderMode === "fastest" ? "btn btn-orange-soft btn-sm active" : "btn btn-orange-soft btn-sm";
-      el.origSortBtn.className = state.orderMode === "orig" ? "btn btn-primary btn-sm" : "btn btn-outline btn-sm";
+      if (el.autoSortBtn) el.autoSortBtn.className = state.orderMode === "auto" ? "btn btn-primary btn-sm" : "btn btn-outline btn-sm";
+      if (el.fastestSortBtn) el.fastestSortBtn.className = state.orderMode === "fastest" ? "btn btn-orange-soft btn-sm active" : "btn btn-orange-soft btn-sm";
+      if (el.origSortBtn) el.origSortBtn.className = state.orderMode === "orig" ? "btn btn-primary btn-sm" : "btn btn-outline btn-sm";
 
       // Compute & display full-route estimated driving time (ATL -> ordered stops -> Ching Ho)
       const etaStops = activeStops.length ? activeStops : orderedStops;
@@ -10553,11 +11623,7 @@
               `<div class="m-addr">${htmlEsc(stop.addr)}${stop.addrZh ? `<span class="addr-zh">（${htmlEsc(stop.addrZh)}）</span>` : ""} ${stairHtml}</div>` +
               renderMapHintRowHtml(stop, isDone) +
               `<div class="m-action-row">` +
-                (stop.telUrl ? renderPhoneBtnHtml(stop, { digits: stop.phone, label: stop.phone, variant: "card", isDone, isAlt: false }) : `<button type="button" class="m-pill-btn call-empty" data-edit-phone="${htmlEsc(stop.key)}"${disAttr}>📞 補填客人電話</button>`) +
-                altBtns +
-                (stop.mapUrl ? `<a class="pin-btn" href="${htmlEsc(stop.mapUrl)}" aria-label="${htmlEsc(stop.geo.label)}"${disAttr}>${MAP_ICON_HTML}</a>` : "") +
-                `<button type="button" class="ikea-tool-btn" data-open-ikea-tool="1" title="開啟 IKEA 師傅速查工具" aria-label="開啟 IKEA 師傅速查工具"${disAttr}>🧸</button>` +
-                `<a class="m-pill-btn call-702" href="tel:31250702" data-call-702="1" title="一鍵聯絡702（31250702）" aria-label="一鍵聯絡702（31250702）"${disAttr}>📞 聯絡702</a>` +
+                renderCustomCardActionsHtml(stop, { isDone, inFocus: false }) +
               `</div>` +
               renderSvcStateRowHtml(stop) +
               renderApptBarHtml(stop, { compact: false, isDone }) +
@@ -10590,7 +11656,8 @@
 
       // Bind copy buttons
       el.previewRoot.querySelectorAll("[data-copy-stop]").forEach((btn) => {
-        btn.addEventListener("click", () => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
           const key = btn.getAttribute("data-copy-stop");
           if (state.doneSet.has(key)) return;
           const st = base.stopMap.get(key);
@@ -10675,6 +11742,7 @@
 
       // Bind one-tap phone call (grey once dialed) & voice appointment controls
       bindCallButtons(el.previewRoot);
+      bindExtraCardToolBtns(el.previewRoot);
       bindApptControls(el.previewRoot, (node) => {
         const card = node.closest("[data-stop-card]");
         return Boolean(card && card.classList.contains("is-done-card"));
@@ -10763,7 +11831,7 @@
 
       if (el.legendNote) el.legendNote.textContent = base.legendText;
   
-    // ===================== v12.67 Holiday Schedule (📅 假期表) Engine =====================
+    // ===================== v12.68 Holiday Schedule (📅 假期表) Engine =====================
     const STORAGE_HOLIDAY_DATA = "dispatch_v12_holiday_data";
     const STORAGE_HOLIDAY_HL   = "dispatch_v12_holiday_highlights";
     const IDB_HOLIDAY_KEY      = "last_holiday_workbook";
@@ -11862,12 +12930,7 @@
             (stop.addrZh ? `<div class="focus-addr-zh">（${htmlEsc(stop.addrZh)}）</div>` : "") +
             `<div style="margin-top:7px;">${renderMapHintRowHtml(stop, isDone)}</div>` +
             `<div class="focus-actions">` +
-              (stop.telUrl ? renderPhoneBtnHtml(stop, { digits: stop.phone, label: stop.phone, variant: "card", isDone, isAlt: false }) : `<button type="button" class="m-pill-btn call-empty" data-edit-phone="${htmlEsc(stop.key)}"${disAttr}>📞 補填客人電話</button>`) +
-              altBtns +
-              (stop.mapUrl ? `<a class="pin-btn" href="${htmlEsc(stop.mapUrl)}" aria-label="${htmlEsc(stop.geo.label)}"${disAttr}>${MAP_ICON_HTML}</a>` : "") +
-              `<button type="button" class="ikea-tool-btn" data-open-ikea-tool="1" title="開啟 IKEA 師傅速查工具" aria-label="開啟 IKEA 師傅速查工具"${disAttr}>🧸</button>` +
-              `<a class="m-pill-btn call-702" href="tel:31250702" data-call-702="1" title="一鍵聯絡702（31250702）" aria-label="一鍵聯絡702（31250702）"${disAttr}>📞 聯絡702</a>` +
-              `<button type="button" class="m-pill-btn" id="focusCopyBtn"${disAttr}>複製</button>` +
+              renderCustomCardActionsHtml(stop, { isDone, inFocus: true }) +
             `</div>` +
             renderSvcStateRowHtml(stop, "margin-top:8px;margin-bottom:0;") +
             `<div style="margin-top:9px;">${renderApptBarHtml(stop, { compact: false, isDone })}</div>` +
@@ -11905,6 +12968,21 @@
       });
       bindFocusUnloadQtyInputs(el.focusBody, () => isDone);
       bindCallButtons(el.focusBody);
+      bindExtraCardToolBtns(el.focusBody);
+      el.focusBody.querySelectorAll("[data-open-report-tool]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          if (isDone) return;
+          openReportToolModal(btn.getAttribute("data-open-report-tool") || stop.key);
+        });
+      });
+      el.focusBody.querySelectorAll("[data-copy-stop]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          if (isDone) return;
+          copyText(buildStopCopyText(stop), `已複製 #${stop.seqNo}`);
+        });
+      });
       bindApptControls(el.focusBody, () => isDone);
       bindGeoControls(el.focusBody, () => isDone);
       el.focusBody.querySelectorAll("[data-open-ikea-tool]").forEach((btn) => {
@@ -12164,21 +13242,21 @@
     if (el.onlyLACheck) el.onlyLACheck.addEventListener("change", () => { state.onlyLA = el.onlyLACheck.checked; renderTruckChips(); });
     if (el.onlyPHDCheck) el.onlyPHDCheck.addEventListener("change", () => { state.onlyPHD = el.onlyPHDCheck.checked; renderTruckChips(); });
 
-    el.autoSortBtn.addEventListener("click", () => {
+    if (el.autoSortBtn) el.autoSortBtn.addEventListener("click", () => {
       if (!state.baseModel) return;
       state.orderedKeys = state.baseModel.autoKeys.slice();
       state.orderMode = "auto";
       saveOrder();
       renderResultPanel();
     });
-    el.fastestSortBtn.addEventListener("click", () => {
+    if (el.fastestSortBtn) el.fastestSortBtn.addEventListener("click", () => {
       if (!state.baseModel) return;
       state.orderedKeys = state.baseModel.fastestKeys.slice();
       state.orderMode = "fastest";
       saveOrder();
       renderResultPanel();
     });
-    el.origSortBtn.addEventListener("click", () => {
+    if (el.origSortBtn) el.origSortBtn.addEventListener("click", () => {
       if (!state.baseModel) return;
       state.orderedKeys = state.baseModel.origKeys.slice();
       state.orderMode = "orig";
